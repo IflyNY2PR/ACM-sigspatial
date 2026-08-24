@@ -1,9 +1,7 @@
 # Global Input Dataset Catalog
 
 This directory documents the three global input products used to construct
-natural-background and normal human-activity indicators. It contains previews,
-official source links, and reproducible download commands only. Raw data are
-excluded from Git because the complete products are large.
+natural-background and normal human-activity indicators.
 
 ## Dataset summary
 
@@ -74,16 +72,3 @@ bash dataset/download/download-g3p.sh
 
 See the [GFZ product record](https://doi.org/10.5880/G3P.2024.001) and the
 [GravIS viewer](https://gravis.gfz-potsdam.de/gws) for an interactive preview.
-
-## Interpretation limits
-
-- SoilGrids describes the upper 2 m and is not a deep-delta consolidation model.
-- WSF3D estimates aggregated building stock, not foundations, code compliance,
-  live load, or contact pressure.
-- G3P is a 0.5° storage-anomaly product filtered at 200 km; it is not local head,
-  pumping, recharge, or permitted-withdrawal data.
-
-The first two previews use project AOI subsets. The groundwater preview uses the
-December 2020 layer from the locally validated G3P v1.11 archive; downloads are
-pinned to the newer v1.12 release. Preview colors are for visual inspection and
-must not be interpreted as classification thresholds.
