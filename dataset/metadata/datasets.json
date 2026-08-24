@@ -1,0 +1,52 @@
+{
+  "catalog_version": "1.0.0",
+  "updated": "2026-08-24",
+  "catalog_only": true,
+  "raw_data_committed": false,
+  "datasets": [
+    {
+      "id": "isric-soilgrids-2.0",
+      "category": "soil",
+      "provider": "ISRIC - World Soil Information",
+      "coverage": "global land",
+      "spatial_resolution": "250 m",
+      "depths_cm": ["0-5", "5-15", "15-30", "30-60", "60-100", "100-200"],
+      "format": ["VRT", "GeoTIFF"],
+      "license": "CC BY 4.0",
+      "documentation_url": "https://docs.isric.org/globaldata/soilgrids/",
+      "download_catalog_url": "https://files.isric.org/soilgrids/latest/data/",
+      "download_script": "download/download-soilgrids-aoi.sh",
+      "preview": "previews/soilgrids-clay-yangtze.png"
+    },
+    {
+      "id": "dlr-wsf3d-v0.2",
+      "category": "buildings",
+      "provider": "DLR Earth Observation Center",
+      "coverage": "global settlements",
+      "spatial_resolution": "approximately 90 m",
+      "layers": ["BuildingArea", "BuildingFraction", "BuildingHeight", "BuildingVolume"],
+      "format": ["GeoTIFF"],
+      "license": "CC BY 4.0",
+      "product_url": "https://web.geoservice.dlr.de/web/datasets/wsf_3d",
+      "download_catalog_url": "https://download.geoservice.dlr.de/WSF3D/files/global/",
+      "download_script": "download/download-wsf3d.sh",
+      "preview": "previews/wsf3d-building-volume-yangtze.png"
+    },
+    {
+      "id": "gfz-g3p-v1.12",
+      "category": "groundwater",
+      "provider": "GFZ Data Services / G3P consortium",
+      "coverage": "global land excluding Greenland and Antarctica",
+      "spatial_resolution": "0.5 degree; Gaussian filter 200 km",
+      "temporal_resolution": "monthly",
+      "temporal_coverage": "2002-04 to 2023-09",
+      "format": ["NetCDF", "ZIP"],
+      "license": "CC BY 4.0",
+      "doi": "10.5880/G3P.2024.001",
+      "product_url": "https://doi.org/10.5880/G3P.2024.001",
+      "download_url": "https://datapub.gfz-potsdam.de/download/10.5880.G3P.2024.001-CWAniu/G3P_v1.12.zip",
+      "download_script": "download/download-g3p.sh",
+      "preview": "previews/g3p-gwsa-global-2020-12.png"
+    }
+  ]
+}
