@@ -1,0 +1,62 @@
+{
+  "catalog_version": "1.0.0",
+  "updated": "2026-08-25",
+  "category": "society data",
+  "raw_data_committed": true,
+  "storage": "Git LFS",
+  "datasets": [
+    {
+      "id": "nppviirs-like-ntl-v2",
+      "title": "NPP-VIIRS-like Nighttime Light Data Version 2",
+      "temporal_resolution": "annual",
+      "repository_years": [2020, 2021],
+      "full_product_temporal_coverage": "1992-2025",
+      "nominal_spatial_resolution": "500 m (15 arcsec)",
+      "crs": "EPSG:4326",
+      "spatial_resolution_degrees": 0.0044915763,
+      "dimensions": [80149, 31392],
+      "bands": 1,
+      "dtype": "float32",
+      "nodata": -3.4028234663852886e+38,
+      "bounds": [-179.999925, -64.999567, 179.995434, 76.0],
+      "format": "GeoTIFF inside ZIP",
+      "unit": "nW cm-2 sr-1",
+      "contributors": ["Bailang Yu", "Zuoqi Chen"],
+      "provider": "National Earth System Science Data Center",
+      "data_doi": "10.12009/YRDR.2026.3001.ver1.db",
+      "paper_doi": "10.34133/remotesensing.0874",
+      "data_url": "https://www.geodata.cn/main/face_science_detail?guid=193082946116421",
+      "method": "Cross-sensor DMSP-OLS and NPP-VIIRS calibration using a super-resolution Attention U-Net with skip connections and attention-gated residual feature fusion.",
+      "quality": {
+        "validation_reference_year": 2012,
+        "random_pixels": 100000,
+        "cities": 34000,
+        "provinces": 3000,
+        "pixel": {"r2": 0.66, "rmse": 2.01},
+        "city_total_ntl": {"r2": 0.91, "rmse": 4311},
+        "province_total_ntl": {"r2": 0.93, "rmse": 39225},
+        "dmsp_ols_saturated_area": {"r2": 0.54, "rmse": 20}
+      },
+      "source_documentation": "Official data page and associated Journal of Remote Sensing article",
+      "license": "No standard open-source license stated; attribution and citation required by the provider's data-use statement",
+      "files": [
+        {
+          "year": 2020,
+          "path": "raw/nppviirs_like_V2_2020.zip",
+          "zip_bytes": 82415922,
+          "geotiff_bytes": 10113341314,
+          "sha256": "2443968d95956ca3d97765a78e03aa065fbd47ed1cfd63102b7a5ae159230212"
+        },
+        {
+          "year": 2021,
+          "path": "raw/nppviirs_like_V2_2021.zip",
+          "zip_bytes": 85697228,
+          "geotiff_bytes": 10115810602,
+          "sha256": "02db58660c323237f2796275cebba8f62bf04387e0d882519847971961b63a0b"
+        }
+      ],
+      "preview": "previews/nppviirs-like-v2-2020-2021.png",
+      "preview_transform": "shared scale; mean log1p intensity over 64 x 64 source-pixel cells"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+dataset/society-data/raw/*.zip filter=lfs diff=lfs merge=lfs -text
