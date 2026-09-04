@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Complete instructions for the GridGuard four-stage workflow.">
+  <meta name="theme-color" content="#071416">
+  <title>GridGuard workflow</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="guide-page">
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Back to GridGuard"><span class="brand-mark" aria-hidden="true">G</span><span><strong>GridGuard</strong><small>Complete operating guide</small></span></a>
+    <a class="button primary" href="/">Open workspace</a>
+  </header>
+
+  <main class="guide-shell">
+    <header class="guide-hero">
+      <span class="eyebrow">GridGuard workflow</span>
+      <h1>Build a full response plan in four steps</h1>
+      <p>Prepare a 1 km area, compare four hazards, make the planning decision, then receive actions, routes, hub assignments, resources and a result map.</p>
+    </header>
+
+    <section class="guide-section" aria-labelledby="input-heading">
+      <h2 id="input-heading">Current analysis input</h2>
+      <ul class="guide-list">
+        <li><strong>Place:</strong> the 1 km × 1 km area around Somerset House in central London</li>
+        <li><strong>Map units:</strong> 16 blocks, each 250 m × 250 m</li>
+        <li><strong>Hazards:</strong> fire, flood, earthquake and storm</li>
+        <li><strong>Local evidence:</strong> LFB fire records, OSM buildings and surfaces, Census population, TfL access, housing values and the London street network</li>
+        <li><strong>Exercise conditions:</strong> soil properties, hazard intensity, assembly hubs, capacity, resources and protected places</li>
+      </ul>
+    </section>
+
+    <section class="guide-steps" aria-label="Four-stage workflow">
+      <article class="guide-step"><span class="step-number">1</span><h2>Spatial context</h2><p>Choose <strong>1 · Prepare area data</strong>. Wait until the card says Complete.</p><p>You will see the grid size, building volume, soil types, road sections and all data sources.</p></article>
+      <article class="guide-step"><span class="step-number">2</span><h2>Exposure assessment</h2><p>Choose <strong>2 · Run the assessment</strong>.</p><p>You will see the combined score, the first priority block, four hazard scores and an Agent explanation.</p></article>
+      <article class="guide-step"><span class="step-number">3</span><h2>Human decision</h2><p>Choose a goal, priority place and planning style. Enter the decision maker, tick Apply, then choose <strong>3 · Confirm parameters</strong>.</p></article>
+      <article class="guide-step"><span class="step-number">4</span><h2>Output package</h2><p>Choose <strong>4 · Generate outputs</strong>.</p><p>The plan returns a Level 1–4 response, routes, people-to-hub assignments, resources, protected places and downloadable files.</p></article>
+    </section>
+
+    <section class="guide-section">
+      <h2>Recommended complete example</h2>
+      <ol class="guide-list">
+        <li>Choose <strong>1 · Prepare area data</strong>.</li>
+        <li>Confirm that the page shows 16 blocks, 540 buildings, about 3,538 people and 1,047 past fires in the surrounding 2 km.</li>
+        <li>Choose <strong>2 · Run the assessment</strong>. The bundled case returns an area score of 56.8, marked High.</li>
+        <li>Set Main goal to <strong>Protect people first</strong>.</li>
+        <li>Set Priority place to <strong>Somerset House</strong>.</li>
+        <li>Set Planning style to <strong>Balanced</strong>.</li>
+        <li>Keep <strong>Demo Reviewer</strong> as the decision maker and tick Apply.</li>
+        <li>Choose <strong>3 · Confirm parameters</strong>, then <strong>4 · Generate outputs</strong>.</li>
+        <li>Confirm that the result shows Level 3, four routes, 361 people assigned, six resource types and three protected places.</li>
+        <li>Open <strong>Interactive map</strong>. Switch between Combined, Fire, Flood, Earthquake, Storm and People. Select any grid block to see its values.</li>
+      </ol>
+    </section>
+
+    <div class="guide-grid">
+      <section class="guide-section">
+        <h2>What each decision changes</h2>
+        <ul class="guide-list">
+          <li><strong>Main goal</strong> changes how GridGuard ranks the 16 blocks.</li>
+          <li><strong>Priority place</strong> moves protection work toward the selected asset.</li>
+          <li><strong>Planning style</strong> changes response thresholds and how strongly routes avoid higher-scoring blocks.</li>
+        </ul>
+      </section>
+      <section class="guide-section">
+        <h2>Use the Agent</h2>
+        <p>Choose Explain the area, Explain the risks, Explain the plan or List output files. You can also enter your own question.</p>
+        <p>Open “Data read by the agent” below an answer to inspect the exact tool result used for that answer.</p>
+      </section>
+      <section class="guide-section">
+        <h2>Read the result map</h2>
+        <ul class="guide-list">
+          <li>Blue-green blocks have lower scores; amber-red blocks have higher scores.</li>
+          <li>Dotted white lines are the generated hub routes.</li>
+          <li>Green circles are assembly hubs; amber diamonds are protected places.</li>
+        </ul>
+      </section>
+      <section class="guide-section">
+        <h2>Verify the run</h2>
+        <p>Choose List output files in the Agent panel. GridGuard reads the current session folder and returns each file size and digital fingerprint.</p>
+      </section>
+    </div>
+
+    <section class="guide-section guide-glossary" aria-labelledby="terms-heading">
+      <h2 id="terms-heading">Output files</h2>
+      <dl>
+        <div><dt>Interactive map</dt><dd>A visual terminal for the risk grid, routes, hubs and protected places.</dd></div>
+        <div><dt>Action guide</dt><dd>The active response level, actions, route assignments and protection work.</dd></div>
+        <div><dt>Response plan data</dt><dd>Structured routes, capacities, resource allocations and the full Level 1–4 guide.</dd></div>
+        <div><dt>Full result data</dt><dd>All four workflow stages in one JSON file.</dd></div>
+        <div><dt>GIS layers</dt><dd>Ten spatial layers for use in desktop GIS software.</dd></div>
+        <div><dt>Run manifest</dt><dd>Input and output file sizes plus SHA-256 digital fingerprints.</dd></div>
+      </dl>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-09-03T14:41:59+00:00",
+  "purpose": "Descriptive, time-sliceable LSOA fire-planning context; not a future probability, causal risk score, live spread model or dispatch product.",
+  "parameters": {
+    "complete_year_panel": [
+      2018,
+      2025
+    ],
+    "current_baseline_window": [
+      2023,
+      2025
+    ],
+    "current_baseline_years": 3,
+    "high_context_percentile": 0.8,
+    "percentile_method": "empirical rank; tied values receive mean rank"
+  },
+  "inputs": [
+    {
+      "path": "data/external/lfb/derived/lfb_fires_2018_onwards.gpkg",
+      "role": "privacy-minimised LFB fire points",
+      "bytes": 54382592,
+      "sha256": "de43e5582a7423fba65ca55664809be8d3d9dc192a15053ce47863e105edad22"
+    },
+    {
+      "path": "data/external/lfb/manifest.json",
+      "role": "pinned LFB lineage",
+      "bytes": 6911,
+      "sha256": "82cab31570b27be2eaed21928c4ea18fb621a9273dfb6e5e8bf4effbf8bbb375"
+    },
+    {
+      "path": "data/external/ons/derived/london_lsoa_2021_bgc_v5.gpkg",
+      "role": "canonical London LSOA21 geometry",
+      "bytes": 3944448,
+      "sha256": "e33f259fa674e00520bf5701c95c06a8ff4c843bbf625ca951b1e989b08ece6a"
+    },
+    {
+      "path": "data/external/ons/derived/london_census_2021_vulnerability.csv",
+      "role": "Census 2021 context indicators",
+      "bytes": 689267,
+      "sha256": "3c1146c1dc348c0517e7fae65cd035ad509e39549747748d0448c7641962dc1d"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "data/external/lfb/derived/lfb_fire_lsoa_complete_year.csv",
+      "role": "zero-filled LSOA complete-year count panel",
+      "bytes": 1669184,
+      "sha256": "d8335b92d9a4af00f8385ec659027210acf6c9e779f9d6b887f1ceccf16a59e7"
+    },
+    {
+      "path": "data/external/lfb/derived/lfb_lsoa_fire_planning_baseline.csv",
+      "role": "current non-spatial planning baseline",
+      "bytes": 984733,
+      "sha256": "0a62c8cf32207979bafafe99f19601d12b27fb7c789be56dee46f1ba700d249c"
+    },
+    {
+      "path": "data/external/lfb/derived/lfb_lsoa_fire_planning_baseline.gpkg",
+      "role": "current spatial planning baseline",
+      "bytes": 4624384,
+      "sha256": "88250f630ebba3a6652e7c00d12b0c2fdbab64edb5e78cd60e2c23e20e16c30b"
+    }
+  ],
+  "quality": {
+    "annual_rows": 39952,
+    "expected_annual_rows": 39952,
+    "current_lsoa_rows": 4994,
+    "complete_year_fire_records": 141117,
+    "complete_year_fire_records_joined_to_lsoa": 140749,
+    "complete_year_fire_records_outside_lsoa": 368,
+    "annual_panel_fire_count": 140749,
+    "current_window_fire_count": 51723,
+    "current_window_primary_dwelling_fire_count": 14244,
+    "missing_population_denominators": 0,
+    "invalid_geometries": 0
+  },
+  "limitations": [
+    "LFB points are rounded to a 50 m British National Grid location.",
+    "Incident attendance density is descriptive frequency, not fire probability.",
+    "Primary-dwelling-fire rates use Census 2021 population as a stable screening denominator, so numerator and denominator years differ.",
+    "The 80th-percentile flags are transparent review cues, not an operational classification; the threshold is configurable and no composite weights are applied.",
+    "A historical scenario must select only complete years before its event date from the annual panel."
+  ]
+}

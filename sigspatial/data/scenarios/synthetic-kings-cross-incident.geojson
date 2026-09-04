@@ -1,0 +1,47 @@
+{
+  "type": "Feature",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [-0.128, 51.527],
+        [-0.119, 51.527],
+        [-0.119, 51.534],
+        [-0.128, 51.534],
+        [-0.128, 51.527]
+      ]
+    ]
+  },
+  "properties": {
+    "incident_id": "syn-kx-transport-001",
+    "title": "Synthetic King's Cross transport disruption exercise",
+    "scenario_kind": "synthetic",
+    "hazard_type": "transport_disruption",
+    "status": "exercise",
+    "declared_severity": 2,
+    "valid_from": "2026-09-03T09:00:00Z",
+    "valid_until": "2026-09-03T12:00:00Z",
+    "confidence": 1.0,
+    "geometry_basis": {
+      "kind": "user_defined",
+      "source_geometry_type": "Polygon",
+      "buffer_radius_m": null,
+      "method": "Hand-drawn rectangular polygon used only as a deterministic exercise fixture."
+    },
+    "analysis": {
+      "grid_size_m": 1000,
+      "context_buffer_m": 1500
+    },
+    "source": {
+      "publisher": "GridGuard test fixture",
+      "source_url": null,
+      "retrieved_at": "2026-09-03T00:00:00Z",
+      "license": "CC0-1.0"
+    },
+    "assumptions": [
+      "The polygon and time window are synthetic and do not describe a real incident.",
+      "Declared severity is an exercise input, not a model inference."
+    ],
+    "notes": "Safe for repeatable demonstrations only."
+  }
+}

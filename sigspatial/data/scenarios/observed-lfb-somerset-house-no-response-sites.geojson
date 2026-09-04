@@ -1,0 +1,10 @@
+{
+  "type": "FeatureCollection",
+  "metadata": {
+    "generated_for_incident": "lfb-136884-17082024",
+    "scenario_kind": "observed",
+    "source": "No response-site dataset supplied",
+    "disclaimer": "No verified, open response site with declared capacity is available; operational shelter and routing recommendations are disabled."
+  },
+  "features": []
+}

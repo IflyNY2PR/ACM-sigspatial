@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "scenario_id": "somerset-house-resilience-demo",
+  "generated_at_utc": "2026-09-04T17:32:09+00:00",
+  "human_decision": {
+    "reviewer": "Demo Reviewer",
+    "approved_at_utc": "2026-09-04T17:32:09+00:00",
+    "objective": "protect_people",
+    "objective_label": "Protect people first",
+    "priority_asset_id": "A-SOMERSET",
+    "priority_asset_name": "Somerset House",
+    "risk_tolerance": "balanced",
+    "risk_tolerance_label": "Balanced",
+    "note": "Protect visitors first and keep access to Somerset House clear."
+  },
+  "inputs": [
+    {
+      "path": "data/scenarios/somerset-house-resilience-demo.json",
+      "role": "scenario, soil, hazards, hubs, resources and assets",
+      "input_kind": "exercise_input",
+      "bytes": 3829,
+      "sha256": "6b3e95417f88280e5ef2aefe21c229bc30c51133a917f697817f9435d1760e56"
+    },
+    {
+      "path": "data/external/osm/derived/gridguard_demo_osm_context.gpkg",
+      "role": "buildings and land surfaces",
+      "input_kind": "published_snapshot",
+      "bytes": 1122304,
+      "sha256": "42a1b6bf3a0b895f7c6f31c72934f1a880d98b0675dcfb6c5074fe1701d0114d"
+    },
+    {
+      "path": "data/external/ons/derived/london_lsoa_2021_bgc_v5.gpkg",
+      "role": "statistical-area geometry",
+      "input_kind": "published_snapshot",
+      "bytes": 3944448,
+      "sha256": "e33f259fa674e00520bf5701c95c06a8ff4c843bbf625ca951b1e989b08ece6a"
+    },
+    {
+      "path": "data/external/ons/derived/london_census_2021_vulnerability.csv",
+      "role": "population and social indicators",
+      "input_kind": "published_snapshot",
+      "bytes": 689267,
+      "sha256": "3c1146c1dc348c0517e7fae65cd035ad509e39549747748d0448c7641962dc1d"
+    },
+    {
+      "path": "data/external/tfl/derived/london_lsoa_ptal_2023.csv",
+      "role": "public transport accessibility",
+      "input_kind": "published_snapshot",
+      "bytes": 290792,
+      "sha256": "a6cb0520e6a1691d5186f221027b03748d974cd6b392c57983391bce61f3062b"
+    },
+    {
+      "path": "data/external/lfb/derived/lfb_fires_2018_onwards.gpkg",
+      "role": "historical fire incidents",
+      "input_kind": "published_snapshot",
+      "bytes": 54382592,
+      "sha256": "de43e5582a7423fba65ca55664809be8d3d9dc192a15053ce47863e105edad22"
+    },
+    {
+      "path": "data/Shapefiles_London/01_LondonStreetNetwork.shp",
+      "role": "street geometry graph",
+      "input_kind": "local_case_input",
+      "bytes": 10146940,
+      "sha256": "ee923f781827cdf6026bcf41e990744d9f7ebf80518be4ee3c834acca0add451"
+    },
+    {
+      "path": "data/housing.csv",
+      "role": "economic exposure indicator",
+      "input_kind": "local_case_input",
+      "bytes": 38209572,
+      "sha256": "2eea9c8802d9c764b18f0df398fee2bfb1766a0c428af4779262146870679285"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "vulnerability-grid.geojson",
+      "bytes": 36993,
+      "sha256": "382205911ad3414269e56948a8cb0a0768c2589d612317d2dab106d5fdca651e"
+    },
+    {
+      "path": "response-routes.geojson",
+      "bytes": 6684,
+      "sha256": "959abc1d6c8ec55a1953df2b302bfeb96567cbb4a89118c9d8f64b7e51f782b0"
+    },
+    {
+      "path": "workflow-result.json",
+      "bytes": 18956,
+      "sha256": "9d32432cb5351c98971e8f00c273667f635b33ebe3eb79111605de4d7c6f1b76"
+    },
+    {
+      "path": "response-plan.json",
+      "bytes": 11315,
+      "sha256": "061f18b2fcfc749920a2dc6cd95cbf9eb8a29e2dd7900c9bfa41c52f808c632e"
+    },
+    {
+      "path": "action-guide.md",
+      "bytes": 2444,
+      "sha256": "584310f88f8a95164ea0438afdf39b18cb854fe3f75a0f2a1884f1ab3b495b07"
+    },
+    {
+      "path": "dashboard.html",
+      "bytes": 296587,
+      "sha256": "64d32e9dcf40b3dce92541d04b0f828666149559253b933fbecf10959e5fc76b"
+    },
+    {
+      "path": "analysis.gpkg",
+      "bytes": 1302528,
+      "sha256": "2bb3df34a94d600feda5f212ec0645d93cd2d925f0dd1c512329226f770e9b3d"
+    }
+  ]
+}

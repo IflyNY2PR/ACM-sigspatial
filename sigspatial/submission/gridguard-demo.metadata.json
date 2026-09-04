@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "title": "GridGuard — auditable GeoAI for urban fire exposure screening",
+  "generated_at_utc": "2026-09-04T08:16:38.851156+00:00",
+  "capture_mode": "Data-driven rendered product demonstration generated from submitted artifacts; not a browser recording.",
+  "video": {
+    "path": "submission/gridguard-demo.mp4",
+    "container": "MP4",
+    "video_codec": "H.264",
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration_seconds": 173.267,
+    "maximum_allowed_seconds": 180.0,
+    "bytes": 10046853,
+    "sha256": "d3fb20e8b9b3d5e1d4493ee130ac1939bc3e1ab363b8e0d9c111612a684b3b8a"
+  },
+  "narration": {
+    "language": "en",
+    "voice": "Samantha",
+    "rate_words_per_minute": 180,
+    "synthetic_voice": true
+  },
+  "subtitles": {
+    "path": "submission/gridguard-demo.en.srt",
+    "format": "SubRip",
+    "sha256": "947b18e7684722fa83e330c9cecc1a550135f82bc4fb083113b99bab488c7840"
+  },
+  "preview": {
+    "path": "submission/gridguard-demo.preview.png",
+    "sha256": "ed6a2cb144dc85d3830989e4833c676877b6af0eaa98b754ec9f339ce4b1d50a"
+  },
+  "source_inputs": [
+    {
+      "path": "outputs/lfb-136884-17082024/summary.json",
+      "sha256": "19324c6445ccb50fd92e50a91786a1742e011f8119da352feb1347ee742ea892"
+    },
+    {
+      "path": "outputs/lfb-136884-17082024/agent-plan.json",
+      "sha256": "513801f6497d93a8a7294a033a06824df596956c3b6e1db1b0e58850bd2992ed"
+    },
+    {
+      "path": "outputs/lfb-136884-17082024/analysis.gpkg",
+      "sha256": "cb8a3fda33d9d1f4475ae523ee528020128e8112ce060afed8795441e99e543e"
+    },
+    {
+      "path": "data/external/osm/manifest.json",
+      "sha256": "0f883e16d1b052407b099e10ea052e3615e03194706625e45f3850767e1294db"
+    },
+    {
+      "path": "app/agent_runtime.py",
+      "sha256": "056a1055c6c9fdf13bbeb11031270ffb7d4a0756d86f0bbc87ac22340a7032ad"
+    },
+    {
+      "path": "app/server.py",
+      "sha256": "80790fc278de99b63626c6dc54bd3de7ac3378b3993d47b2da5dc50825c7fedf"
+    },
+    {
+      "path": "app/static/index.html",
+      "sha256": "2b9a3240284dc1485be4b8b90cbe99cf0a14bd73044781d0aac6b56166c5b914"
+    },
+    {
+      "path": "app/static/styles.css",
+      "sha256": "29e3778ae6d5f0525ece681d4bc70da6d3bcb6ba26e92aa8ec5142dd2ceb86b4"
+    },
+    {
+      "path": "app/static/app.js",
+      "sha256": "91680524c438b90f7e48110fb0537838988303e86a5a89d9613ec69929f3008c"
+    },
+    {
+      "path": "scripts/render_demo_assets.py",
+      "sha256": "654653a7c0c030b0ea6e8a7cfb7a3ed32dec0c48198c4b3bde41aa9efc364bd1"
+    },
+    {
+      "path": "scripts/build_demo_video.py",
+      "sha256": "f60ff638fbe4386912327c8f63df9e15a3a0bd1a2c7f831b6fa6f80ec42b3549"
+    },
+    {
+      "path": "scripts/encode_demo_video.m",
+      "sha256": "699f8974dcc149cce25784b5d46cf2d3be2342db62ffdac230982c35f97e03ef"
+    },
+    {
+      "path": "submission/system-architecture.svg",
+      "sha256": "298b871f425675ac1eec5cce604c9f14a3c4961acbfa47bfa51974adae1b8591"
+    },
+    {
+      "path": "workflow.png",
+      "sha256": "5c476d5b5b9eaee089a350803e9175be0378c35f893e9485e8b7cf79ced968b8"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "01-title",
+      "title": "GridGuard",
+      "narration": "GridGuard is an auditable, human-in-the-loop GeoAI agent for urban fire exposure screening. We replay the resolved 2024 Somerset House fire with open London data.",
+      "image": "outputs/demo-video/01-title.png",
+      "audio_duration_seconds": 10.038503,
+      "audio_offset_seconds": 0.35,
+      "start_seconds": 0.0,
+      "duration_seconds": 11.266667
+    },
+    {
+      "id": "02-problem",
+      "title": "Start with an evidence boundary",
+      "narration": "London Fire Brigade publishes this incident as a point rounded to a fifty-metre grid, not a fire perimeter. GridGuard labels the two-hundred-and-fifty-metre circle an analytical proxy, never observed spread or an evacuation cordon.",
+      "image": "outputs/demo-video/02-problem.png",
+      "audio_duration_seconds": 13.228118,
+      "audio_offset_seconds": 0.35,
+      "start_seconds": 11.266667,
+      "duration_seconds": 14.433333
+    },
+    {
+      "id": "03-workflow",
+      "title": "Qwen-grounded agent workflow",
+      "narration": "The browser talks to a local Python backend, which keeps the Alibaba workspace key private. Qwen3.8-Max selects five allow-listed read-only evidence tools; results return to the model and appear in the interface. Approval and execution remain separate human controls.",
+      "image": "outputs/demo-video/03-workflow.png",
+      "audio_duration_seconds": 16.219592,
+      "audio_offset_seconds": 0.35,
+      "start_seconds": 25.7,
+      "duration_seconds": 17.433333
+    },
+    {
+      "id": "04-lineage",
+      "title": "Open data with machine-checkable lineage",
+      "narration": "Core inputs are versioned and attributable: London Fire Brigade incidents, ONS and Census 2021 geography, Transport for London PTAL, and a compact OpenStreetMap snapshot. Five manifests verify nineteen local files with zero checksum failures.",
+      "image": "outputs/demo-video/04-lineage.png",
+      "audio_duration_seconds": 16.915465,
+      "audio_offset_seconds": 0.35,
+      "start_seconds": 43.133333,
+      "duration_seconds": 18.133333
+    },
+    {
+      "id": "05-hitl",
+      "title": "Human approval is narrow and explicit",
+      "narration": "Because this scenario uses an analytical proxy, the controller stops awaiting named human approval. The model cannot approve or execute the run. A reviewer may authorize exposure screening only, not a perimeter claim, evacuation, dispatch, or route generation.",
+      "image": "outputs/demo-video/05-hitl.png",
+      "audio_duration_seconds": 16.118912,
+      "audio_offset_seconds": 0.35,
+      "start_seconds": 61.266667,
+      "duration_seconds": 17.333333
+    },
+    {
+      "id": "06-context-map",
+      "title": "Two-kilometre historical context",
+      "narration": "For the two-kilometre context, GridGuard selects exactly the twenty-four months before the incident and excludes the focal record. The map contains one thousand two hundred sixty-seven prior fires, ninety-seven intersecting LSOAs, and seventy-seven British National Grid cells.",
+      "image": "outputs/demo-video/06-context-map.png",
+      "audio_duration_seconds": 16.893968,
+      "audio_offset_seconds": 0.35,
+      "start_seconds": 78.6,
+      "duration_seconds": 18.1
+    },
+    {
+      "id": "07-exposure-map",
+      "title": "Geometry-only exposure screening",
+      "narration": "Inside the proxy, seventy-eight OpenStreetMap building footprints and eleven tagged land or surface features intersect. Area-weighted Census screening gives a population proxy of five hundred eighty-three, and PTAL is class six-b. These are not observed people, damage, or structural conditions.",
+      "image": "outputs/demo-video/07-exposure-map.png",
+      "audio_duration_seconds": 17.771474,
+      "audio_offset_seconds": 0.35,
+      "start_seconds": 96.7,
+      "duration_seconds": 19.0
+    },
+    {
+      "id": "08-time-safe",
+      "title": "No future leakage, no composite score",
+      "narration": "Planning context uses only complete years before the 2024 event: 2021 through 2023. GridGuard retains fire counts, denominators, rates, and empirical percentiles. The eightieth-percentile flag is a review prompt, not a risk probability.",
+      "image": "outputs/demo-video/08-time-safe.png",
+      "audio_duration_seconds": 17.772925,
+      "audio_offset_seconds": 0.35,
+      "start_seconds": 115.7,
+      "duration_seconds": 19.0
+    },
+    {
+      "id": "09-route-gate",
+      "title": "The safest route can be no route",
+      "narration": "The route gate receives no verified open destinations with declared capacity, so GridGuard emits no route or shelter recommendation. Road semantics, live conditions, accessibility, and operational ownership are required before a prototype route can reach review.",
+      "image": "outputs/demo-video/09-route-gate.png",
+      "audio_duration_seconds": 15.522993,
+      "audio_offset_seconds": 0.35,
+      "start_seconds": 134.7,
+      "duration_seconds": 16.733333
+    },
+    {
+      "id": "10-delivery",
+      "title": "Automate evidence, not authority",
+      "narration": "The bundle includes the working frontend and backend, a GeoPackage, machine-readable summary, offline dashboard, agent plan, and source hashes. Automated tests cover Qwen and provider requests, the tool loop, sessions, approval gate, fixed execution, and route suppression. GridGuard automates evidence, not authority.",
+      "image": "outputs/demo-video/10-delivery.png",
+      "audio_duration_seconds": 20.573333,
+      "audio_offset_seconds": 0.35,
+      "start_seconds": 151.433333,
+      "duration_seconds": 21.8
+    }
+  ]
+}

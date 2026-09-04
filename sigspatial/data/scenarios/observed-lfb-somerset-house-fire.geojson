@@ -1,0 +1,309 @@
+{
+  "type": "Feature",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -0.113676,
+          51.5105001
+        ],
+        [
+          -0.1137024,
+          51.5102801
+        ],
+        [
+          -0.1137633,
+          51.5100629
+        ],
+        [
+          -0.1138579,
+          51.5098504
+        ],
+        [
+          -0.1139855,
+          51.5096447
+        ],
+        [
+          -0.1141448,
+          51.5094478
+        ],
+        [
+          -0.1143343,
+          51.5092617
+        ],
+        [
+          -0.1145521,
+          51.509088
+        ],
+        [
+          -0.1147961,
+          51.5089284
+        ],
+        [
+          -0.115064,
+          51.5087846
+        ],
+        [
+          -0.1153532,
+          51.5086578
+        ],
+        [
+          -0.1156609,
+          51.5085493
+        ],
+        [
+          -0.1159842,
+          51.5084602
+        ],
+        [
+          -0.1163199,
+          51.5083912
+        ],
+        [
+          -0.1166649,
+          51.5083432
+        ],
+        [
+          -0.1170157,
+          51.5083164
+        ],
+        [
+          -0.117369,
+          51.5083113
+        ],
+        [
+          -0.1177214,
+          51.5083278
+        ],
+        [
+          -0.1180696,
+          51.5083657
+        ],
+        [
+          -0.1184101,
+          51.5084248
+        ],
+        [
+          -0.1187397,
+          51.5085044
+        ],
+        [
+          -0.1190552,
+          51.5086038
+        ],
+        [
+          -0.1193536,
+          51.508722
+        ],
+        [
+          -0.119632,
+          51.5088579
+        ],
+        [
+          -0.1198877,
+          51.5090101
+        ],
+        [
+          -0.1201182,
+          51.5091773
+        ],
+        [
+          -0.1203214,
+          51.5093578
+        ],
+        [
+          -0.1204953,
+          51.5095498
+        ],
+        [
+          -0.1206381,
+          51.5097515
+        ],
+        [
+          -0.1207486,
+          51.509961
+        ],
+        [
+          -0.1208257,
+          51.5101763
+        ],
+        [
+          -0.1208685,
+          51.5103952
+        ],
+        [
+          -0.1208768,
+          51.5106157
+        ],
+        [
+          -0.1208504,
+          51.5108356
+        ],
+        [
+          -0.1207896,
+          51.5110529
+        ],
+        [
+          -0.1206949,
+          51.5112653
+        ],
+        [
+          -0.1205674,
+          51.511471
+        ],
+        [
+          -0.1204081,
+          51.5116679
+        ],
+        [
+          -0.1202187,
+          51.5118541
+        ],
+        [
+          -0.1200009,
+          51.5120278
+        ],
+        [
+          -0.1197569,
+          51.5121874
+        ],
+        [
+          -0.119489,
+          51.5123313
+        ],
+        [
+          -0.1191997,
+          51.512458
+        ],
+        [
+          -0.118892,
+          51.5125665
+        ],
+        [
+          -0.1185687,
+          51.5126557
+        ],
+        [
+          -0.1182329,
+          51.5127246
+        ],
+        [
+          -0.117888,
+          51.5127727
+        ],
+        [
+          -0.1175371,
+          51.5127994
+        ],
+        [
+          -0.1171838,
+          51.5128046
+        ],
+        [
+          -0.1168313,
+          51.5127881
+        ],
+        [
+          -0.1164831,
+          51.5127501
+        ],
+        [
+          -0.1161426,
+          51.512691
+        ],
+        [
+          -0.1158129,
+          51.5126114
+        ],
+        [
+          -0.1154974,
+          51.512512
+        ],
+        [
+          -0.115199,
+          51.5123938
+        ],
+        [
+          -0.1149206,
+          51.5122579
+        ],
+        [
+          -0.1146649,
+          51.5121056
+        ],
+        [
+          -0.1144344,
+          51.5119385
+        ],
+        [
+          -0.1142312,
+          51.511758
+        ],
+        [
+          -0.1140574,
+          51.511566
+        ],
+        [
+          -0.1139145,
+          51.5113642
+        ],
+        [
+          -0.1138041,
+          51.5111547
+        ],
+        [
+          -0.113727,
+          51.5109395
+        ],
+        [
+          -0.1136842,
+          51.5107206
+        ],
+        [
+          -0.113676,
+          51.5105001
+        ]
+      ]
+    ]
+  },
+  "properties": {
+    "incident_id": "lfb-136884-17082024",
+    "title": "Historical Somerset House fire exposure-screening example",
+    "scenario_kind": "observed",
+    "hazard_type": "fire",
+    "status": "resolved",
+    "declared_severity": null,
+    "valid_from": "2024-08-17T11:59:27+01:00",
+    "valid_until": null,
+    "confidence": 1.0,
+    "geometry_basis": {
+      "kind": "analytical_proxy",
+      "source_geometry_type": "Point",
+      "buffer_radius_m": 250,
+      "method": "Euclidean 250 m buffer in EPSG:27700 around the LFB-published 50 m rounded incident point."
+    },
+    "analysis": {
+      "grid_size_m": 500,
+      "context_buffer_m": 2000,
+      "fire_history_lookback_months": 24
+    },
+    "source": {
+      "publisher": "London Fire Brigade via London Datastore",
+      "source_url": "https://data.london.gov.uk/dataset/london-fire-brigade-incident-records-em8xy",
+      "retrieved_at": "2026-09-03T08:42:57+00:00",
+      "license": "UK Open Government Licence v2",
+      "source_record_id": "136884-17082024",
+      "supporting_urls": [
+        "https://www.london-fire.gov.uk/incidents/2024/august/fire-somerset-house/"
+      ]
+    },
+    "assumptions": [
+      "The LFB record confirms an attended fire point but does not publish a fire perimeter.",
+      "The 250 m radius is a tunable screening proxy and must not be interpreted as observed spread or an evacuation cordon.",
+      "The published rounded coordinate can be displaced by up to the source's stated 50 m resolution.",
+      "Pump attendance, response time and notional cost are not converted into a hazard-severity score."
+    ],
+    "notes": "The confidence value applies to the official incident record, not to the analytical buffer. Address-level identifiers are omitted."
+  }
+}

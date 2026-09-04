@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gridguard.local/schemas/response-sites.schema.json",
+  "title": "GridGuard response-site candidates",
+  "description": "RFC 7946 Point features. Unverified or synthetic records must not be presented as shelters.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["type", "metadata", "features"],
+  "properties": {
+    "type": {"const": "FeatureCollection"},
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["generated_for_incident", "scenario_kind", "source", "disclaimer"],
+      "properties": {
+        "generated_for_incident": {"type": "string"},
+        "scenario_kind": {"enum": ["observed", "synthetic"]},
+        "source": {"type": "string", "minLength": 1},
+        "disclaimer": {"type": "string", "minLength": 1}
+      }
+    },
+    "features": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["type", "geometry", "properties"],
+        "properties": {
+          "type": {"const": "Feature"},
+          "geometry": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["type", "coordinates"],
+            "properties": {
+              "type": {"const": "Point"},
+              "coordinates": {
+                "type": "array",
+                "prefixItems": [{"type": "number"}, {"type": "number"}],
+                "minItems": 2,
+                "maxItems": 2
+              }
+            }
+          },
+          "properties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "site_id",
+              "name",
+              "site_type",
+              "verification_status",
+              "verified_as_of",
+              "capacity_people",
+              "wheelchair_access",
+              "opening_status",
+              "source_url",
+              "notes"
+            ],
+            "properties": {
+              "site_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{2,63}$"
+              },
+              "name": {"type": "string", "minLength": 1},
+              "site_type": {
+                "enum": [
+                  "candidate_staging_point",
+                  "assembly_point",
+                  "rest_centre",
+                  "hospital",
+                  "depot",
+                  "other"
+                ]
+              },
+              "verification_status": {"enum": ["verified", "unverified", "synthetic"]},
+              "verified_as_of": {"type": ["string", "null"], "format": "date-time"},
+              "capacity_people": {"type": ["integer", "null"], "minimum": 0},
+              "wheelchair_access": {"enum": ["yes", "no", "unknown"]},
+              "opening_status": {"enum": ["open", "closed", "unknown"]},
+              "source_url": {"type": ["string", "null"], "format": "uri"},
+              "notes": {"type": "string"}
+            }
+          }
+        }
+      }
+    }
+  }
+}

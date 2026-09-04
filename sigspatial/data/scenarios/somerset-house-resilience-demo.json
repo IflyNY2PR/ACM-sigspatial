@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "scenario_id": "somerset-house-resilience-demo",
+  "title": "Somerset House resilience exercise",
+  "location": "Westminster, London",
+  "scenario_time": "2024-08-17T11:59:27+01:00",
+  "target_area": {
+    "crs": "EPSG:27700",
+    "center_easting": 530750,
+    "center_northing": 180750,
+    "size_m": 1000,
+    "cell_size_m": 250,
+    "context_radius_m": 2000
+  },
+  "hazard_scenario": {
+    "fire": {
+      "label": "LFB historical fire replay",
+      "weight": 0.4,
+      "intensity": 0.84,
+      "input_kind": "published_history_and_exercise_intensity"
+    },
+    "flood": {
+      "label": "Thames high-water exercise",
+      "weight": 0.25,
+      "intensity": 0.62,
+      "input_kind": "exercise_assumption"
+    },
+    "earthquake": {
+      "label": "Low-intensity ground-shaking exercise",
+      "weight": 0.1,
+      "intensity": 0.28,
+      "input_kind": "exercise_assumption"
+    },
+    "storm": {
+      "label": "Severe wind and rain exercise",
+      "weight": 0.25,
+      "intensity": 0.68,
+      "input_kind": "exercise_assumption"
+    }
+  },
+  "soil_model": {
+    "input_kind": "exercise_assumption",
+    "textures": [
+      "sandy clay loam",
+      "clay loam",
+      "silty clay loam",
+      "urban made ground"
+    ],
+    "bearing_capacity_kpa_range": [145, 205],
+    "water_storage_capacity_mm_range": [82, 138],
+    "infiltration_mm_h_range": [3.5, 13.0]
+  },
+  "shelters": [
+    {
+      "site_id": "S-NORTH",
+      "name": "North assembly hub",
+      "easting": 530300,
+      "northing": 181100,
+      "capacity": 210,
+      "accessible": true,
+      "open": true,
+      "input_kind": "exercise_assumption"
+    },
+    {
+      "site_id": "S-EAST",
+      "name": "East assembly hub",
+      "easting": 531300,
+      "northing": 181050,
+      "capacity": 360,
+      "accessible": true,
+      "open": true,
+      "input_kind": "exercise_assumption"
+    },
+    {
+      "site_id": "S-SOUTH",
+      "name": "South assembly hub",
+      "easting": 530750,
+      "northing": 180100,
+      "capacity": 520,
+      "accessible": true,
+      "open": true,
+      "input_kind": "exercise_assumption"
+    }
+  ],
+  "resources": [
+    {"resource_id": "R-FIRE", "name": "Fire response units", "available": 8, "unit": "teams"},
+    {"resource_id": "R-MED", "name": "Medical support units", "available": 5, "unit": "teams"},
+    {"resource_id": "R-SEARCH", "name": "Search and assistance units", "available": 4, "unit": "teams"},
+    {"resource_id": "R-TRAFFIC", "name": "Access-control units", "available": 5, "unit": "teams"},
+    {"resource_id": "R-BARRIER", "name": "Flood barrier kits", "available": 12, "unit": "kits"},
+    {"resource_id": "R-HERITAGE", "name": "Heritage protection kits", "available": 5, "unit": "kits"}
+  ],
+  "critical_assets": [
+    {
+      "asset_id": "A-SOMERSET",
+      "name": "Somerset House",
+      "category": "cultural heritage",
+      "easting": 530750,
+      "northing": 180750,
+      "protection_actions": ["isolate utilities", "protect archive access", "keep appliance approach clear"]
+    },
+    {
+      "asset_id": "A-STRAND",
+      "name": "Strand public access corridor",
+      "category": "transport access",
+      "easting": 530690,
+      "northing": 180950,
+      "protection_actions": ["separate pedestrian flow", "reserve emergency access lane", "post wayfinding staff"]
+    },
+    {
+      "asset_id": "A-EMBANKMENT",
+      "name": "Victoria Embankment access corridor",
+      "category": "riverside access",
+      "easting": 530850,
+      "northing": 180400,
+      "protection_actions": ["monitor water-side access", "stage flood barriers", "keep south exit clear"]
+    }
+  ],
+  "decision_options": {
+    "objectives": ["protect_people", "protect_cultural_assets", "maintain_transport_access"],
+    "risk_tolerances": ["cautious", "balanced", "rapid"]
+  }
+}

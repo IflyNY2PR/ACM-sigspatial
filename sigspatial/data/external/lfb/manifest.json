@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-09-03T08:42:57+00:00",
+  "dataset": "London Fire Brigade incident records — fire subset",
+  "snapshot": {
+    "portal_updated_at_utc": "2026-08-25T11:52:27Z",
+    "portal_declared_from": "2018-01",
+    "portal_declared_to": "2026-07"
+  },
+  "sources": [
+    {
+      "title": "LFB Incident Data from 2018 - 2023.xlsx",
+      "publisher": "London Fire Brigade via London Datastore",
+      "landing_page": "https://data.london.gov.uk/dataset/london-fire-brigade-incident-records-em8xy",
+      "download_url": "https://data.london.gov.uk/download/em8xy/f5066d66-c7a3-415f-9629-026fbda61822/LFB%20Incident%20data%20from%202018%20-%202023.xlsx",
+      "local_path": "data/external/lfb/raw/LFB Incident Data from 2018 - 2023.xlsx",
+      "bytes": 153449276,
+      "sha256": "3248bc20f2bf9bac0c8c17c48d4cabd5a7cc1dc142078d85548b3e12beced9fe",
+      "portal_resource_hash": "d99b833de7228a24ca61e23559ab422b-30",
+      "local_file_mtime_utc": "2025-12-15T17:56:21+00:00",
+      "verified_at_utc": "2026-09-03T08:42:57+00:00",
+      "license": "UK Open Government Licence v2",
+      "license_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/2/",
+      "required_attribution": "Contains public sector information licensed under the Open Government Licence v2.0; source: London Fire Brigade."
+    },
+    {
+      "title": "LFB Incident data from 2024 onwards.xlsx",
+      "publisher": "London Fire Brigade via London Datastore",
+      "landing_page": "https://data.london.gov.uk/dataset/london-fire-brigade-incident-records-em8xy",
+      "download_url": "https://data.london.gov.uk/download/em8xy/58m/LFB%20Incident%20data%20from%202024%20onwards.xlsx",
+      "local_path": "data/external/lfb/raw/LFB Incident data from 2024 onwards.xlsx",
+      "bytes": 80971686,
+      "sha256": "7375b381eed1f5e1504d355047847ca94dbb1009b9ea7458f558feaab0fdf5d6",
+      "portal_resource_hash": "f4a9909c85e86d83c081269b0618cf40-16",
+      "local_file_mtime_utc": "2026-09-03T07:50:16+00:00",
+      "verified_at_utc": "2026-09-03T08:42:57+00:00",
+      "license": "UK Open Government Licence v2",
+      "license_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/2/",
+      "required_attribution": "Contains public sector information licensed under the Open Government Licence v2.0; source: London Fire Brigade."
+    },
+    {
+      "title": "LFB incident records metadata.xlsx",
+      "publisher": "London Fire Brigade via London Datastore",
+      "landing_page": "https://data.london.gov.uk/dataset/london-fire-brigade-incident-records-em8xy",
+      "download_url": "https://data.london.gov.uk/download/em8xy/cb9d6550-e502-40a9-a5e4-1f055f31316f/Metadata.xlsx",
+      "local_path": "data/external/lfb/raw/Metadata.xlsx",
+      "bytes": 12382,
+      "sha256": "95de52cfeb4e7a2555c10bac2876bca8a6ab81c97b9105945f9f51dd8944e969",
+      "portal_resource_hash": "6d377bb506ed13c3576d3cd53ed65c07",
+      "local_file_mtime_utc": "2026-09-03T07:50:55+00:00",
+      "verified_at_utc": "2026-09-03T08:42:57+00:00",
+      "license": "UK Open Government Licence v2",
+      "license_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/2/",
+      "required_attribution": "Contains public sector information licensed under the Open Government Licence v2.0; source: London Fire Brigade."
+    }
+  ],
+  "processing": {
+    "selector": "IncidentGroup == 'Fire'",
+    "geometry": "Point from Easting_rounded/Northing_rounded in EPSG:27700; the LFB metadata describes these coordinates as rounded up to the nearest 50 metres.",
+    "time_basis": "DateOfCall and TimeOfCall retained as Europe/London local clock values; the source does not encode a UTC offset.",
+    "privacy_minimisation": "Full postcode, UPRN, USRN, exact easting/northing, latitude and longitude are excluded from derived products.",
+    "lsoa_join": "Point-within-polygon join to ONS LSOA 2021 BGC V5. Unmatched points are retained without an LSOA assignment."
+  },
+  "quality": {
+    "all_incident_rows": 1028973,
+    "source_file_ranges": [
+      {
+        "local_path": "data/external/lfb/raw/LFB Incident Data from 2018 - 2023.xlsx",
+        "all_incident_rows": 670635,
+        "fire_incident_rows": 105323,
+        "date_min": "2018-01-01",
+        "date_max": "2023-12-30"
+      },
+      {
+        "local_path": "data/external/lfb/raw/LFB Incident data from 2024 onwards.xlsx",
+        "all_incident_rows": 358338,
+        "fire_incident_rows": 48400,
+        "date_min": "2024-01-01",
+        "date_max": "2026-07-31"
+      }
+    ],
+    "incident_group_counts": {
+      "False Alarm": 496792,
+      "Fire": 153723,
+      "Special Service": 378308,
+      "missing": 150
+    },
+    "fire_incident_rows": 153723,
+    "unique_fire_incident_numbers": 153723,
+    "duplicate_fire_incident_numbers": 0,
+    "source_date_min": "2018-01-01",
+    "source_date_max": "2026-07-31",
+    "fire_date_min": "2018-01-01",
+    "fire_date_max": "2026-07-31",
+    "fire_records_with_valid_bng_point": 153723,
+    "fire_records_without_valid_bng_point": 0,
+    "fire_records_joined_to_lsoa21": 153317,
+    "fire_class_counts": {
+      "Chimney Fire": 142,
+      "Late Call": 55,
+      "Primary Fire": 77130,
+      "Secondary Fire": 76396
+    },
+    "property_category_counts": {
+      "Aircraft": 31,
+      "Boat": 115,
+      "Dwelling": 43058,
+      "Non Residential": 13893,
+      "Other Residential": 2158,
+      "Outdoor": 43627,
+      "Outdoor Structure": 37119,
+      "Rail Vehicle": 160,
+      "Road Vehicle": 13562
+    }
+  },
+  "derived": [
+    {
+      "role": "privacy-minimised LFB fire incident points, EPSG:27700",
+      "local_path": "data/external/lfb/derived/lfb_fires_2018_onwards.gpkg",
+      "rows": 153723,
+      "bytes": 54382592,
+      "sha256": "de43e5582a7423fba65ca55664809be8d3d9dc192a15053ce47863e105edad22"
+    },
+    {
+      "role": "monthly fire counts by London borough",
+      "local_path": "data/external/lfb/derived/lfb_fire_monthly_borough.csv",
+      "rows": 3399,
+      "bytes": 172891,
+      "sha256": "494874acc9770a953b588351c9e0f690048ee349f6f8be83f3e95d05f713e0a1"
+    },
+    {
+      "role": "annual fire counts by joined LSOA21",
+      "local_path": "data/external/lfb/derived/lfb_fire_lsoa_year.csv",
+      "rows": 39587,
+      "bytes": 1833556,
+      "sha256": "64b558c1806870de24cf57e13c278730748df2b25197b8c740275c9cb586fb76"
+    }
+  ],
+  "limitations": [
+    "An attended incident point is not a fire perimeter or spread model.",
+    "Incident frequency is not probability for a future individual event.",
+    "Pump counts, response times and notional cost are operational fields, not a severity scale.",
+    "The 2026 calendar year is partial through July and must not be compared with complete years without normalisation.",
+    "Rounded coordinates can change boundary/LSOA assignment near polygon edges."
+  ]
+}

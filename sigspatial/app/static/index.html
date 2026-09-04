@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="GridGuard turns local data and human priorities into a multi-hazard response plan.">
+  <meta name="theme-color" content="#071416">
+  <title>GridGuard Agent</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="GridGuard home page">
+      <span class="brand-mark" aria-hidden="true">G</span>
+      <span><strong>GridGuard</strong><small>From local data to an action plan</small></span>
+    </a>
+    <div class="topbar-actions">
+      <a class="button quiet help-link" href="/guide.html" target="_blank" rel="noopener">How to use</a>
+      <div id="provider-status" class="provider-pill pending" role="status" aria-live="polite" aria-label="Connecting to AI" data-short-status="Connecting">
+        <span class="status-dot"></span><span>Connecting to AI</span>
+      </div>
+      <a id="top-map-link" class="button quiet map-link" href="/artifacts/dashboard.html" target="_blank" rel="noopener">Open result map ↗</a>
+    </div>
+  </header>
+
+  <div id="setup-banner" class="setup-banner" hidden>
+    <strong>AI summary is offline.</strong> Set <code id="setup-key-env">QWEN_API_KEY</code> on the server to enable it.
+  </div>
+
+  <main class="app-shell">
+    <section class="scenario-card" aria-labelledby="scenario-title">
+      <div class="scenario-copy">
+        <div class="eyebrow-row"><span class="eyebrow">Ready-made demonstration</span><span class="status-chip">London</span></div>
+        <h1 id="scenario-title">Somerset House · Multi-hazard plan</h1>
+        <p class="scenario-meta">One 1 km × 1 km area · 16 blocks · fire, flood, earthquake and storm</p>
+        <div class="analysis-params" aria-label="Analysis contents">
+          <span>Real <b>local data</b></span><span>Declared <b>exercise conditions</b></span><span>One <b>human decision</b></span>
+        </div>
+      </div>
+      <div class="metrics" aria-label="Area facts">
+        <article><span>Buildings</span><strong id="metric-buildings">—</strong><small>mapped footprints</small></article>
+        <article><span>People</span><strong id="metric-population">—</strong><small>census estimate</small></article>
+        <article><span>Past fires</span><strong id="metric-fires">—</strong><small>within 2 km</small></article>
+        <article><span>Area score</span><strong id="metric-score">—</strong><small id="metric-band">waiting for assessment</small></article>
+      </div>
+    </section>
+
+    <ol class="workflow-strip" aria-label="Four-stage analysis workflow">
+      <li id="flow-spatial" class="active"><span class="step-number">1</span><span><strong>Spatial context</strong><small>Prepare the 1 km area</small></span><b id="flow-spatial-state">Start</b></li>
+      <li id="flow-vulnerability" class="waiting"><span class="step-number">2</span><span><strong>Exposure assessment</strong><small>Score four hazards and people</small></span><b id="flow-vulnerability-state">Waiting</b></li>
+      <li id="flow-decision" class="waiting"><span class="step-number">3</span><span><strong>Human decision</strong><small>Choose what matters most</small></span><b id="flow-decision-state">Waiting</b></li>
+      <li id="flow-outputs" class="waiting"><span class="step-number">4</span><span><strong>Response plan</strong><small>Create routes, resources and actions</small></span><b id="flow-outputs-state">Waiting</b></li>
+    </ol>
+
+    <div class="workflow-layout">
+      <div class="stage-column">
+        <section id="stage-one" class="panel stage-card current" aria-labelledby="stage-one-title">
+          <header class="stage-heading">
+            <span class="step-number">1</span>
+            <div><span class="eyebrow">Spatial context</span><h2 id="stage-one-title">Prepare the area</h2><p>Load and clean soil, buildings, materials, people, economy, transport and fire history.</p></div>
+            <span id="stage-one-status" class="stage-status">Ready</span>
+          </header>
+          <button id="context-button" class="button primary stage-action" type="button">1 · Prepare area data</button>
+          <div id="context-result" class="stage-result" hidden>
+            <div class="mini-grid">
+              <article><span>Grid</span><strong id="context-grid">—</strong><small>250 m blocks</small></article>
+              <article><span>Building area</span><strong id="context-area">—</strong><small>mapped m²</small></article>
+              <article><span>Building volume</span><strong id="context-volume">—</strong><small>estimated m³</small></article>
+              <article><span>Materials</span><strong id="context-materials">—</strong><small>mapped groups</small></article>
+              <article><span>Soil capacity</span><strong id="context-soils">—</strong><small>exercise kPa range</small></article>
+              <article><span>Home value</span><strong id="context-value">—</strong><small>typical local value</small></article>
+              <article><span>Transit access</span><strong id="context-access">—</strong><small>average index</small></article>
+              <article><span>Road sections</span><strong id="context-roads">—</strong><small>for route search</small></article>
+            </div>
+            <div id="source-list" class="source-list" aria-label="Data sources"></div>
+          </div>
+        </section>
+
+        <section id="stage-two" class="panel stage-card locked" aria-labelledby="stage-two-title">
+          <header class="stage-heading">
+            <span class="step-number">2</span>
+            <div><span class="eyebrow">Exposure assessment</span><h2 id="stage-two-title">Find the most exposed blocks</h2><p>Compare physical damage, people who may need help, evacuation difficulty and rescue access.</p></div>
+            <span id="stage-two-status" class="stage-status">Waiting</span>
+          </header>
+          <button id="assessment-button" class="button primary stage-action" type="button" disabled>2 · Run the assessment</button>
+          <div id="assessment-result" class="stage-result" hidden>
+            <div class="score-headline"><div><span>Combined area score</span><strong id="assessment-score">—</strong></div><b id="assessment-band">—</b><p>Highest-priority block: <strong id="priority-cell">—</strong></p></div>
+            <div class="hazard-grid">
+              <article><span>Fire</span><strong id="score-fire">—</strong><div><i id="bar-fire"></i></div></article>
+              <article><span>Flood</span><strong id="score-flood">—</strong><div><i id="bar-flood"></i></div></article>
+              <article><span>Earthquake</span><strong id="score-earthquake">—</strong><div><i id="bar-earthquake"></i></div></article>
+              <article><span>Storm</span><strong id="score-storm">—</strong><div><i id="bar-storm"></i></div></article>
+            </div>
+            <div class="factor-grid">
+              <span>Physical <b id="factor-physical">—</b></span>
+              <span>People <b id="factor-social">—</b></span>
+              <span>Evacuation difficulty <b id="factor-evacuation">—</b></span>
+              <span>Rescue access gaps <b id="factor-rescue">—</b></span>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel agent-panel" aria-labelledby="agent-title">
+          <header class="stage-heading compact-heading">
+            <span class="agent-mark" aria-hidden="true">AI</span>
+            <div><span class="eyebrow">GridGuard Agent</span><h2 id="agent-title">Ask about the result</h2><p>The agent reads the current workflow data and explains it in plain language.</p></div>
+            <button id="reset-button" class="text-button" type="button">Start over</button>
+          </header>
+          <div id="messages" class="messages" aria-live="polite">
+            <article class="message assistant welcome-message"><div class="avatar" aria-hidden="true">G</div><div class="message-body"><span class="message-label">GridGuard</span><p>Prepare the area, then I will explain what the assessment found.</p></div></article>
+          </div>
+          <div class="prompt-suggestions" aria-label="Questions to ask">
+            <button type="button" data-stage="context" data-prompt="Call get_spatial_context and explain the area, soil, buildings, people and transport in five short bullets.">Explain the area</button>
+            <button type="button" data-stage="assessment" data-prompt="Call get_multihazard_assessment and explain which hazards and blocks need attention first.">Explain the risks</button>
+            <button type="button" data-stage="run" data-prompt="Call get_response_plan and explain the response level, routes, hubs, resources and protected facilities.">Explain the plan</button>
+            <button type="button" data-stage="run" data-prompt="Call list_evidence_artifacts and list every generated output with its purpose.">List output files</button>
+          </div>
+          <form id="chat-form" class="composer">
+            <label class="sr-only" for="message-input">Ask GridGuard</label>
+            <textarea id="message-input" rows="1" maxlength="4000" placeholder="Ask a question about this plan…" required></textarea>
+            <button id="send-button" class="button primary" type="submit">Ask</button>
+            <small><span id="inference-provider">connecting</span> · Enter to send</small>
+          </form>
+        </section>
+      </div>
+
+      <aside class="decision-column" aria-label="Human decision and response plan">
+        <section id="stage-three" class="panel decision-card locked" aria-labelledby="stage-three-title">
+          <header class="stage-heading">
+            <span class="step-number">3</span>
+            <div><span class="eyebrow">Human decision</span><h2 id="stage-three-title">Set the planning priorities</h2><p>Your choices change the ranking, response level and route search.</p></div>
+            <span id="session-label" class="session-label">new session</span>
+          </header>
+          <form id="approval-form" class="decision-form">
+            <fieldset id="approval-fields" disabled>
+              <label for="objective-select">Main goal</label>
+              <select id="objective-select" required><option value="protect_people">Protect people first</option><option value="protect_cultural_assets">Protect cultural assets</option><option value="maintain_transport_access">Keep access routes open</option></select>
+              <label for="priority-select">Priority place</label>
+              <select id="priority-select" required><option value="A-SOMERSET">Somerset House</option><option value="A-STRAND">Strand public access corridor</option><option value="A-EMBANKMENT">Victoria Embankment access corridor</option></select>
+              <label for="risk-select">Planning style</label>
+              <select id="risk-select" required><option value="balanced">Balanced</option><option value="cautious">Cautious — act earlier</option><option value="rapid">Rapid — shortest practical routes</option></select>
+              <label for="reviewer-input">Decision maker</label>
+              <input id="reviewer-input" type="text" minlength="2" maxlength="100" value="Demo Reviewer" required>
+              <label for="approval-note">Plan note</label>
+              <textarea id="approval-note" maxlength="500" rows="2">Protect visitors first and keep access to Somerset House clear.</textarea>
+              <label class="check-row"><input id="approval-ack" type="checkbox" required><span>Apply these choices to the response plan.</span></label>
+              <button id="approve-button" class="button primary full" type="submit">3 · Confirm parameters</button>
+            </fieldset>
+          </form>
+          <div id="decision-result" class="decision-result" hidden></div>
+        </section>
+
+        <section id="stage-four" class="panel output-card locked" aria-labelledby="stage-four-title">
+          <header class="stage-heading">
+            <span class="step-number">4</span>
+            <div><span class="eyebrow">Response plan</span><h2 id="stage-four-title">Create the action package</h2><p>Generate Level 1–4 actions, hub routes, resources, protected places and an interactive map.</p></div>
+            <span id="run-status" class="stage-status">Waiting</span>
+          </header>
+          <button id="run-button" class="button secondary full" type="button" disabled><span class="run-button-icon" aria-hidden="true">▶</span>4 · Generate outputs</button>
+          <div id="run-result" class="run-result output-summary" hidden>
+            <div class="output-number"><span>Response</span><strong id="result-level">—</strong></div>
+            <div class="output-stats">
+              <span><b id="result-routes">—</b> routes</span><span><b id="result-people">—</b> people assigned</span><span><b id="result-resources">—</b> resource types</span><span><b id="result-facilities">—</b> protected places</span>
+            </div>
+            <nav id="output-links" class="output-links" aria-label="Generated results"></nav>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>

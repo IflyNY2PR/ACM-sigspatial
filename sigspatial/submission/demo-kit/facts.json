@@ -1,0 +1,46 @@
+{
+  "schema_version": 2,
+  "scenario_id": "somerset-house-resilience-demo",
+  "target_area": {"size_m": 1000, "cell_size_m": 250, "cell_count": 16},
+  "context": {
+    "building_count": 540,
+    "building_area_m2": 316904.1,
+    "estimated_building_volume_m3": 3334681.6,
+    "material_groups": 5,
+    "soil_types": 4,
+    "soil_bearing_capacity_kpa": [148, 195],
+    "population_estimate": 3538.4,
+    "road_segments": 1609,
+    "prior_fires_2km": 1047
+  },
+  "assessment": {
+    "overall_score": 56.8,
+    "overall_band": "High",
+    "fire_mean": 51.0,
+    "flood_mean": 59.4,
+    "earthquake_mean": 47.5,
+    "storm_mean": 55.9,
+    "physical_mean": 54.0,
+    "social_mean": 49.9,
+    "evacuation_mean": 53.7,
+    "rescue_access_gap_mean": 45.8
+  },
+  "decision": {
+    "objective": "protect_people",
+    "priority_asset": "A-SOMERSET",
+    "risk_tolerance": "balanced",
+    "decision_score": 59.0,
+    "response_level": 3
+  },
+  "plan": {
+    "routes": 4,
+    "assigned_people": 361,
+    "hubs_used": 3,
+    "resource_types": 6,
+    "critical_facilities": 3,
+    "artifacts": 8,
+    "north_capacity": 210,
+    "north_assigned": 184,
+    "north_remaining": 26
+  }
+}

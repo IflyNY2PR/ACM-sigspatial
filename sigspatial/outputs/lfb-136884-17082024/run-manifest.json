@@ -1,0 +1,160 @@
+{
+  "schema_version": 2,
+  "generated_at_utc": "2026-09-04T08:15:42+00:00",
+  "incident_id": "lfb-136884-17082024",
+  "data_inputs": [
+    {
+      "path": "data/scenarios/observed-lfb-somerset-house-fire.geojson",
+      "role": "incident contract input",
+      "provenance_status": "declared",
+      "bytes": 6027,
+      "sha256": "b281f4c4227eec18ea7199bc853eb1e65618d0a1a7129cbf14a73086eb1fbde3"
+    },
+    {
+      "path": "data/scenarios/observed-lfb-somerset-house-no-response-sites.geojson",
+      "role": "response-site contract input",
+      "provenance_status": "declared",
+      "bytes": 361,
+      "sha256": "ba2e3288fb77078916d71d70f72c6dcac4ea426c09ebba7fbabd217b6cf5d006"
+    },
+    {
+      "path": "data/external/ons/derived/london_lsoa_2021_bgc_v5.gpkg",
+      "role": "canonical LSOA21 geometry",
+      "provenance_status": "verified in data/external/ons/manifest.json",
+      "bytes": 3944448,
+      "sha256": "e33f259fa674e00520bf5701c95c06a8ff4c843bbf625ca951b1e989b08ece6a"
+    },
+    {
+      "path": "data/external/ons/derived/london_census_2021_vulnerability.csv",
+      "role": "Census 2021 indicators",
+      "provenance_status": "verified in data/external/ons/manifest.json",
+      "bytes": 689267,
+      "sha256": "3c1146c1dc348c0517e7fae65cd035ad509e39549747748d0448c7641962dc1d"
+    },
+    {
+      "path": "data/external/tfl/derived/london_lsoa_ptal_2023.csv",
+      "role": "2023 public transport accessibility",
+      "provenance_status": "verified in data/external/tfl/manifest.json",
+      "bytes": 290792,
+      "sha256": "a6cb0520e6a1691d5186f221027b03748d974cd6b392c57983391bce61f3062b"
+    },
+    {
+      "path": "data/external/lfb/derived/lfb_fires_2018_onwards.gpkg",
+      "role": "privacy-minimised historical LFB fire incident points",
+      "provenance_status": "verified in data/external/lfb/manifest.json",
+      "bytes": 54382592,
+      "sha256": "de43e5582a7423fba65ca55664809be8d3d9dc192a15053ce47863e105edad22"
+    },
+    {
+      "path": "data/external/lfb/manifest.json",
+      "role": "LFB source and processing lineage",
+      "provenance_status": "derived manifest with pinned source hashes",
+      "bytes": 6911,
+      "sha256": "82cab31570b27be2eaed21928c4ea18fb621a9273dfb6e5e8bf4effbf8bbb375"
+    },
+    {
+      "path": "data/external/lfb/derived/lfb_fire_lsoa_complete_year.csv",
+      "role": "complete-year LSOA fire count panel",
+      "provenance_status": "verified in data/external/lfb/planning-context-manifest.json",
+      "bytes": 1669184,
+      "sha256": "d8335b92d9a4af00f8385ec659027210acf6c9e779f9d6b887f1ceccf16a59e7"
+    },
+    {
+      "path": "data/external/lfb/planning-context-manifest.json",
+      "role": "LSOA fire planning context lineage",
+      "provenance_status": "derived manifest with explicit temporal and ranking methods",
+      "bytes": 3308,
+      "sha256": "0351b88e3d553ea80fab7fe2b8b8813b6465b26cc6396cb2c66074df6b5e4fa1"
+    },
+    {
+      "path": "data/external/osm/derived/gridguard_demo_osm_context.gpkg",
+      "role": "OSM building and tagged land/surface context",
+      "provenance_status": "verified in data/external/osm/manifest.json; ODbL",
+      "bytes": 1122304,
+      "sha256": "42a1b6bf3a0b895f7c6f31c72934f1a880d98b0675dcfb6c5074fe1701d0114d"
+    },
+    {
+      "path": "data/external/osm/manifest.json",
+      "role": "OSM query, licence and snapshot lineage",
+      "provenance_status": "source and derived manifest with pinned hashes",
+      "bytes": 4347,
+      "sha256": "0f883e16d1b052407b099e10ea052e3615e03194706625e45f3850767e1294db"
+    }
+  ],
+  "software": {
+    "python": "3.13.5",
+    "packages": {
+      "geopandas": "1.1.4",
+      "pandas": "3.0.4",
+      "pyproj": "3.7.2",
+      "shapely": "2.1.2"
+    },
+    "pipeline_files": [
+      {
+        "path": "scripts/run_scenario.py",
+        "role": "executable pipeline source",
+        "provenance_status": "local source snapshot",
+        "bytes": 47786,
+        "sha256": "ce1edef0f1da20b2687fb0b1c569cbca1e2d7789a23bb0450a087e49b4d1889d"
+      },
+      {
+        "path": "scripts/validate_scenario.py",
+        "role": "executable pipeline source",
+        "provenance_status": "local source snapshot",
+        "bytes": 18187,
+        "sha256": "56754e3e184eec16e834dc2001a87994403ade070b81876c456c9ca826cfdc2b"
+      },
+      {
+        "path": "scripts/render_dashboard.py",
+        "role": "executable pipeline source",
+        "provenance_status": "local source snapshot",
+        "bytes": 30023,
+        "sha256": "effb08677ca27838096221be544b9e30a1df508cdfa4f0df4376c082fb9bb6c9"
+      },
+      {
+        "path": "scripts/build_lfb_fire_baseline.py",
+        "role": "executable pipeline source",
+        "provenance_status": "local source snapshot",
+        "bytes": 15600,
+        "sha256": "3a490159687236f8c00017844cc66f9345198385c1158a6898dcbcdf05afe53b"
+      }
+    ]
+  },
+  "outputs": [
+    {
+      "path": "outputs/lfb-136884-17082024/analysis.gpkg",
+      "role": "multi-layer spatial analysis",
+      "provenance_status": "derived",
+      "bytes": 876544,
+      "sha256": "cb8a3fda33d9d1f4475ae523ee528020128e8112ce060afed8795441e99e543e"
+    },
+    {
+      "path": "outputs/lfb-136884-17082024/summary.json",
+      "role": "machine-readable result",
+      "provenance_status": "derived",
+      "bytes": 9227,
+      "sha256": "19324c6445ccb50fd92e50a91786a1742e011f8119da352feb1347ee742ea892"
+    },
+    {
+      "path": "outputs/lfb-136884-17082024/report.md",
+      "role": "human-readable result",
+      "provenance_status": "derived",
+      "bytes": 4197,
+      "sha256": "4624b2e9c7c3272f302bf4f6b5ba2a57e6314d6a3f290a0bea96354ce5522cd5"
+    },
+    {
+      "path": "outputs/lfb-136884-17082024/dashboard.html",
+      "role": "portable interactive evidence dashboard",
+      "provenance_status": "derived; embedded GeoJSON; no remote runtime dependencies",
+      "bytes": 697848,
+      "sha256": "156d78151e9dd93823d0508bfd807e9d9afcc1c93f11b4610794e1f7cb0c962c"
+    }
+  ],
+  "decision_gate": {
+    "candidate_count": 0,
+    "operationally_actionable_count": 0,
+    "routing_status": "disabled",
+    "routing_block_reason": "No verified, open response site with declared capacity is available.",
+    "distance_method": "Straight-line geometry distance; not a network travel distance."
+  }
+}

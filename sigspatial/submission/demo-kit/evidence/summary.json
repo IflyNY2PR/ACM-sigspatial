@@ -1,0 +1,227 @@
+{
+  "schema_version": 3,
+  "run": {
+    "generated_at_utc": "2026-09-04T08:15:42+00:00",
+    "analysis_crs": "EPSG:27700",
+    "display_crs": "OGC:CRS84 (longitude, latitude)",
+    "transformation_note": "PROJ network disabled; local fallback transform used for scenario WGS84→BNG and is not survey-grade."
+  },
+  "incident": {
+    "incident_id": "lfb-136884-17082024",
+    "title": "Historical Somerset House fire exposure-screening example",
+    "scenario_kind": "observed",
+    "hazard_type": "fire",
+    "status": "resolved",
+    "declared_severity": null,
+    "confidence": 1.0,
+    "valid_from": "2024-08-17T11:59:27+01:00",
+    "valid_until": null,
+    "area_km2": 0.196033,
+    "context_buffer_m": 2000,
+    "geometry_basis": {
+      "kind": "analytical_proxy",
+      "source_geometry_type": "Point",
+      "buffer_radius_m": 250,
+      "method": "Euclidean 250 m buffer in EPSG:27700 around the LFB-published 50 m rounded incident point."
+    },
+    "source": {
+      "publisher": "London Fire Brigade via London Datastore",
+      "source_url": "https://data.london.gov.uk/dataset/london-fire-brigade-incident-records-em8xy",
+      "retrieved_at": "2026-09-03T08:42:57+00:00",
+      "license": "UK Open Government Licence v2",
+      "source_record_id": "136884-17082024",
+      "supporting_urls": [
+        "https://www.london-fire.gov.uk/incidents/2024/august/fire-somerset-house/"
+      ]
+    }
+  },
+  "boroughs": [
+    "Westminster"
+  ],
+  "grid": {
+    "cell_size_m": 500,
+    "cell_count": 77,
+    "alignment": "British National Grid multiples of cell_size_m"
+  },
+  "building_exposure": {
+    "intersecting_footprint_count": 78,
+    "intersected_footprint_area_m2": 60346.1,
+    "incident_area_footprint_share": 0.307836,
+    "source_path": "data/external/osm/derived/gridguard_demo_osm_context.gpkg",
+    "source_label": "OpenStreetMap context snapshot",
+    "source_provenance_status": "verified in data/external/osm/manifest.json",
+    "required_attribution": "© OpenStreetMap contributors",
+    "method": "Count and clipped area of intersecting footprint polygons. No occupancy, damage, material or structural-safety inference is made."
+  },
+  "landuse_exposure": {
+    "intersecting_feature_count": 11,
+    "union_covered_area_m2": 70360.8,
+    "incident_area_covered_share": 0.358922,
+    "classes": [
+      {
+        "fclass": "natural:water",
+        "feature_count": 2,
+        "union_overlap_area_m2": 63783.7,
+        "incident_area_share": 0.325371
+      },
+      {
+        "fclass": "leisure:park",
+        "feature_count": 1,
+        "union_overlap_area_m2": 2757.8,
+        "incident_area_share": 0.014068
+      },
+      {
+        "fclass": "landuse:religious",
+        "feature_count": 2,
+        "union_overlap_area_m2": 1904.0,
+        "incident_area_share": 0.009712
+      },
+      {
+        "fclass": "landuse:retail",
+        "feature_count": 1,
+        "union_overlap_area_m2": 892.1,
+        "incident_area_share": 0.004551
+      },
+      {
+        "fclass": "landuse:cemetery",
+        "feature_count": 1,
+        "union_overlap_area_m2": 731.7,
+        "incident_area_share": 0.003733
+      },
+      {
+        "fclass": "landuse:commercial",
+        "feature_count": 1,
+        "union_overlap_area_m2": 562.2,
+        "incident_area_share": 0.002868
+      },
+      {
+        "fclass": "leisure:garden",
+        "feature_count": 1,
+        "union_overlap_area_m2": 330.7,
+        "incident_area_share": 0.001687
+      },
+      {
+        "fclass": "leisure:playground",
+        "feature_count": 1,
+        "union_overlap_area_m2": 177.0,
+        "incident_area_share": 0.000903
+      },
+      {
+        "fclass": "landuse:construction",
+        "feature_count": 1,
+        "union_overlap_area_m2": 130.3,
+        "incident_area_share": 0.000665
+      }
+    ],
+    "source_path": "data/external/osm/derived/gridguard_demo_osm_context.gpkg",
+    "source_label": "OpenStreetMap context snapshot",
+    "source_provenance_status": "verified in data/external/osm/manifest.json",
+    "required_attribution": "© OpenStreetMap contributors",
+    "method": "Land-use geometries clipped to the incident. Class areas use a per-class union and classes may overlap. No authoritative completeness is assumed."
+  },
+  "social_and_access": {
+    "intersecting_lsoa_count": 2,
+    "boroughs": [
+      "Westminster"
+    ],
+    "incident_london_coverage_share": 0.692892,
+    "area_weighted_count_proxies": {
+      "population": 582.9,
+      "children_0_14": 48.6,
+      "older_65_plus": 62.0,
+      "older_75_plus": 24.2,
+      "older_85_plus": 7.3,
+      "disabled": 75.4,
+      "disabled_limited_a_lot": 35.8,
+      "households": 334.6,
+      "no_car_households": 279.0
+    },
+    "area_weighted_mean_accessibility_index": 78.694,
+    "ptal_class_share_by_intersection_area": {
+      "6b": 1.0
+    },
+    "method": "Published LSOA counts multiplied by incident-area/LSOA-area. This assumes uniform within-LSOA distribution and is a screening proxy, not a headcount.",
+    "historical_fire_planning_context": {
+      "available": true,
+      "source_path": "data/external/lfb/derived/lfb_fire_lsoa_complete_year.csv",
+      "start_year": 2021,
+      "end_year": 2023,
+      "complete_year_count": 3,
+      "latest_year_rule": "last complete calendar year strictly before event year",
+      "high_context_percentile_threshold": 0.8,
+      "method": "London-wide empirical percentiles with tied values assigned their mean rank. Raw incident counts, area and Census population denominators are retained; no weighted composite is calculated.",
+      "context_lsoa_count": 97,
+      "incident_lsoa_context": [
+        {
+          "LSOA21CD": "E01004734",
+          "LSOA21NM": "Westminster 018A",
+          "total_fire_incidents": 112,
+          "primary_dwelling_fire_incidents": 4,
+          "all_fire_density_per_km2_year": 116.543,
+          "all_fire_density_percentile": 0.997597,
+          "primary_dwelling_fire_annual_rate_per_1000": 0.788,
+          "primary_dwelling_fire_rate_percentile": 0.755907,
+          "older_65_plus_share_percentile": 0.697437,
+          "disabled_share_percentile": 0.553664,
+          "no_car_households_share_percentile": 0.997197,
+          "high_fire_and_any_vulnerability_context_flag": false
+        },
+        {
+          "LSOA21CD": "E01004735",
+          "LSOA21NM": "Westminster 018B",
+          "total_fire_incidents": 90,
+          "primary_dwelling_fire_incidents": 7,
+          "all_fire_density_per_km2_year": 62.093,
+          "all_fire_density_percentile": 0.974369,
+          "primary_dwelling_fire_annual_rate_per_1000": 1.155,
+          "primary_dwelling_fire_rate_percentile": 0.916199,
+          "older_65_plus_share_percentile": 0.412095,
+          "disabled_share_percentile": 0.476572,
+          "no_car_households_share_percentile": 0.998198,
+          "high_fire_and_any_vulnerability_context_flag": true
+        }
+      ]
+    }
+  },
+  "fire_history": {
+    "available": true,
+    "source_path": "data/external/lfb/derived/lfb_fires_2018_onwards.gpkg",
+    "source_snapshot_cutoff": "2026-07-31",
+    "lookback_months_requested": 24,
+    "requested_start_local": "2022-08-17T11:59:27",
+    "effective_start_local": "2022-08-17T11:59:27",
+    "as_of_exclusive_local": "2024-08-17T11:59:27",
+    "prior_fire_count_in_context": 1267,
+    "prior_fire_count_in_analysis_polygon": 14,
+    "fire_class_counts_in_context": {
+      "Secondary Fire": 674,
+      "Primary Fire": 593
+    },
+    "property_category_counts_in_context": {
+      "Outdoor Structure": 524,
+      "Non Residential": 288,
+      "Dwelling": 176,
+      "Outdoor": 175,
+      "Other Residential": 50
+    },
+    "median_first_pump_attendance_seconds": 274.0,
+    "method": "Prior LFB fire points within the buffered analysis context and the declared lookback window; the focal record is excluded by ID and the event time is an exclusive upper bound."
+  },
+  "response_sites": {
+    "candidate_count": 0,
+    "operationally_actionable_count": 0,
+    "routing_status": "disabled",
+    "routing_block_reason": "No verified, open response site with declared capacity is available.",
+    "distance_method": "Straight-line geometry distance; not a network travel distance."
+  },
+  "warnings": [
+    "Incident polygon is an analytical proxy, not an observed hazard extent.",
+    "No response sites were supplied; operational shelter/routing recommendations are disabled.",
+    "LSOA historical fire percentiles are descriptive comparisons, not future probabilities or causal risk scores.",
+    "Primary-dwelling-fire rates use Census 2021 population as a stable screening denominator; numerator and denominator years differ.",
+    "Only 69.29% of the incident polygon intersects canonical London geography; estimates exclude the remainder.",
+    "Historical LFB incident frequency is descriptive context, not a predicted probability or a live fire-spread signal.",
+    "LFB incident points use published 50 m rounded coordinates; boundary-edge assignments and short distances are approximate.",
+    "OSM buildings and tagged land/surface features reflect the retrieval-time map, not necessarily the event-date inventory; volunteered-data completeness and tagging are not guaranteed."
+  ]
+}

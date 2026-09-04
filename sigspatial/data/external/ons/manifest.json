@@ -1,0 +1,190 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-09-03T11:10:37+00:00",
+  "canonical_geography": {
+    "type": "Lower layer Super Output Area",
+    "vintage": "2021",
+    "scope": "Greater London including City of London",
+    "crs": "EPSG:27700",
+    "identifier_source": "data/external/tfl/derived/london_lsoa_ptal_2023.csv",
+    "expected_count": 4994
+  },
+  "sources": [
+    {
+      "id": "TS007A",
+      "title": "Age by five-year age bands",
+      "publisher": "Office for National Statistics via Nomis",
+      "landing_page": "https://www.nomisweb.co.uk/datasets/c2021ts007a",
+      "download_url": "https://www.nomisweb.co.uk/output/census/2021/census2021-ts007a.zip",
+      "source_member": "census2021-ts007a-lsoa.csv",
+      "local_path": "data/external/ons/raw/census2021-ts007a.zip",
+      "retrieved_at_utc": "2026-09-02T16:51:16+00:00",
+      "bytes": 5714105,
+      "sha256": "041e57fa6d3243fd622772767bba08ea64dece3d57de909f1fbcf675f888cad7",
+      "license": "Open Government Licence v3.0",
+      "license_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "required_attribution": "Source: Office for National Statistics licensed under the Open Government Licence v.3.0"
+    },
+    {
+      "id": "TS038",
+      "title": "Disability",
+      "publisher": "Office for National Statistics via Nomis",
+      "landing_page": "https://www.nomisweb.co.uk/datasets/c2021ts038",
+      "download_url": "https://www.nomisweb.co.uk/output/census/2021/census2021-ts038.zip",
+      "source_member": "census2021-ts038-lsoa.csv",
+      "local_path": "data/external/ons/raw/census2021-ts038.zip",
+      "retrieved_at_utc": "2026-09-02T16:51:26+00:00",
+      "bytes": 3490582,
+      "sha256": "74d42a2b4138d3182a17e99eba1140d571ee2a48edf4a0210ab525e1aca8bff6",
+      "license": "Open Government Licence v3.0",
+      "license_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "required_attribution": "Source: Office for National Statistics licensed under the Open Government Licence v.3.0"
+    },
+    {
+      "id": "TS045",
+      "title": "Car or van availability",
+      "publisher": "Office for National Statistics via Nomis",
+      "landing_page": "https://www.nomisweb.co.uk/datasets/c2021ts045",
+      "download_url": "https://www.nomisweb.co.uk/output/census/2021/census2021-ts045.zip",
+      "source_member": "census2021-ts045-lsoa.csv",
+      "local_path": "data/external/ons/raw/census2021-ts045.zip",
+      "retrieved_at_utc": "2026-09-02T16:51:34+00:00",
+      "bytes": 2657395,
+      "sha256": "95593dcd53247d4458e97edd7454577a63e47fd43be957f0a2460e872efdc070",
+      "license": "Open Government Licence v3.0",
+      "license_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "required_attribution": "Source: Office for National Statistics licensed under the Open Government Licence v.3.0"
+    },
+    {
+      "id": "ONS-LSOA21-BGC-V5-LONDON",
+      "title": "London LSOA 2021 boundaries, BGC V5",
+      "publisher": "Office for National Statistics",
+      "item_id": "68515293204e43ca8ab56fa13ae8a547",
+      "landing_page": "https://www.arcgis.com/home/item.html?id=68515293204e43ca8ab56fa13ae8a547",
+      "query_url": "https://services1.arcgis.com/ESMARspQHYMw9BZ9/arcgis/rest/services/Lower_layer_Super_Output_Areas_December_2021_Boundaries_EW_BGC_V5/FeatureServer/0/query",
+      "query": "LSOA21CD IN canonical codes from data/external/tfl/derived/london_lsoa_ptal_2023.csv",
+      "retrieved_at_utc": "2026-09-03T11:09:56+00:00",
+      "license": "Open Government Licence v3.0; contains Ordnance Survey IPR",
+      "license_url": "https://www.ons.gov.uk/methodology/geography/licences",
+      "required_attribution": "Source: Office for National Statistics licensed under the Open Government Licence v.3.0. Contains OS data © Crown copyright and database right 2026."
+    },
+    {
+      "id": "ONS-LSOA11-LSOA21-LAD22-EXACT-FIT-V3-LONDON",
+      "title": "LSOA (2011) to LSOA (2021) to LAD (2022) Exact Fit Lookup for England and Wales (V3), London subset",
+      "publisher": "Office for National Statistics",
+      "item_id": "cbfe64cc03d74af982c1afec639bafd1",
+      "landing_page": "https://www.arcgis.com/home/item.html?id=cbfe64cc03d74af982c1afec639bafd1",
+      "query_url": "https://services1.arcgis.com/ESMARspQHYMw9BZ9/arcgis/rest/services/LSOA11_LSOA21_LAD22_EW_LU_v5/FeatureServer/0/query",
+      "query": "LAD22CD LIKE 'E09%'",
+      "retrieved_at_utc": "2026-09-03T11:10:37+00:00",
+      "license": "Open Government Licence v3.0",
+      "license_url": "https://www.ons.gov.uk/methodology/geography/licences",
+      "required_attribution": "Source: Office for National Statistics licensed under the Open Government Licence v.3.0"
+    }
+  ],
+  "derived": [
+    {
+      "title": "Canonical London LSOA21 boundary layer",
+      "local_path": "data/external/ons/derived/london_lsoa_2021_bgc_v5.gpkg",
+      "rows": 4994,
+      "columns": [
+        "LSOA21CD",
+        "LSOA21NM",
+        "BNG_E",
+        "BNG_N",
+        "LAT",
+        "LONG",
+        "geometry"
+      ],
+      "bytes": 3944448,
+      "sha256": "e33f259fa674e00520bf5701c95c06a8ff4c843bbf625ca951b1e989b08ece6a",
+      "lineage": [
+        "ONS LSOA 2021 BGC V5 FeatureServer",
+        "filtered to the canonical PTAL LSOA21 identifier set",
+        "written without coordinate transformation as EPSG:27700"
+      ]
+    },
+    {
+      "title": "London LSOA11-to-LSOA21 exact-fit lookup",
+      "local_path": "data/external/ons/derived/lsoa11_lsoa21_london_exact_fit_v3.csv",
+      "rows": 5016,
+      "columns": [
+        "LSOA11CD",
+        "LSOA11NM",
+        "CHGIND",
+        "LSOA21CD",
+        "LSOA21NM",
+        "LAD22CD",
+        "LAD22NM"
+      ],
+      "bytes": 365552,
+      "sha256": "ac9f8fd1a27fa01aa2179a8178a26060bea1f15d7b17e7445566824b0f9b5b00",
+      "lineage": [
+        "ONS exact-fit V3 lookup FeatureServer",
+        "filtered where LAD22CD begins E09"
+      ]
+    },
+    {
+      "title": "Interpretable London Census 2021 vulnerability indicators",
+      "local_path": "data/external/ons/derived/london_census_2021_vulnerability.csv",
+      "rows": 4994,
+      "columns": [
+        "LSOA21CD",
+        "LSOA21NM",
+        "population_total",
+        "children_0_14_count",
+        "children_0_14_share",
+        "older_65_plus_count",
+        "older_65_plus_share",
+        "older_75_plus_count",
+        "older_75_plus_share",
+        "older_85_plus_count",
+        "older_85_plus_share",
+        "disability_population_total",
+        "disabled_count",
+        "disabled_limited_a_lot_count",
+        "disabled_share",
+        "disabled_limited_a_lot_share",
+        "households_total",
+        "no_car_households_count",
+        "no_car_households_share",
+        "census_date"
+      ],
+      "bytes": 689267,
+      "sha256": "3c1146c1dc348c0517e7fae65cd035ad509e39549747748d0448c7641962dc1d",
+      "lineage": [
+        "Nomis TS007A LSOA rows: age bands",
+        "Nomis TS038 LSOA rows: disability",
+        "Nomis TS045 LSOA rows: car availability",
+        "filtered and one-to-one joined on canonical LSOA21 codes",
+        "counts aggregated only within published categories; no composite score"
+      ]
+    }
+  ],
+  "quality": {
+    "boundary_rows": 4994,
+    "boundary_invalid_geometries": 0,
+    "boundary_missing_geometries": 0,
+    "lookup_rows": 5016,
+    "lookup_unique_lsoa11": 4835,
+    "lookup_unique_lsoa21": 4994,
+    "lookup_change_indicator_counts": {
+      "M": 44,
+      "S": 313,
+      "U": 4659
+    },
+    "census_rows": 4994,
+    "census_missing_cells": 0,
+    "ptal_to_census_name_mismatches": 1,
+    "age_category_sum_mismatches": 0,
+    "disabled_subcategory_sum_mismatches": 0,
+    "not_disabled_subcategory_sum_mismatches": 0,
+    "disability_top_level_sum_mismatches": 0,
+    "car_category_sum_mismatches": 0
+  },
+  "known_limitations": [
+    "Census 2021 applies statistical disclosure control; category totals can differ slightly between tables.",
+    "Exact-fit U, S and M records support direct or aggregate comparison; X records are irregular and must not be converted without a separate allocation method.",
+    "No composite vulnerability score is supplied. Any weights must be declared and approved in the human-in-the-loop workflow."
+  ]
+}

@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">GridGuard auditable GeoAI agent workflow</title>
+  <desc id="desc">A same-origin browser talks to a Python backend and Qwen3.8-Max through Alibaba Cloud Model Studio; the model selects allow-listed read-only evidence tools. Open London data pass through contract validation and checksum verification. Analytical proxy geometries pause at a human approval and explicit run gate. Approved evidence is time-sliced and spatially screened, while routing remains blocked without verified open destinations and capacity.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-red" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,5 L0,10 z" fill="#b42318"/>
+    </marker>
+    <filter id="shadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.12"/>
+    </filter>
+    <style>
+      .title { font: 700 38px Inter, Arial, sans-serif; fill: #102a43; }
+      .subtitle { font: 400 20px Inter, Arial, sans-serif; fill: #52667a; }
+      .stage { font: 700 15px Inter, Arial, sans-serif; letter-spacing: 1.8px; fill: #52667a; }
+      .box-title { font: 700 21px Inter, Arial, sans-serif; fill: #102a43; }
+      .box-copy { font: 400 16px Inter, Arial, sans-serif; fill: #40566c; }
+      .small { font: 400 14px Inter, Arial, sans-serif; fill: #52667a; }
+      .mono { font: 600 14px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #334155; }
+      .flow { fill: none; stroke: #334155; stroke-width: 2.4; marker-end: url(#arrow); }
+      .red-flow { fill: none; stroke: #b42318; stroke-width: 2.4; marker-end: url(#arrow-red); }
+    </style>
+  </defs>
+
+  <rect width="1600" height="900" fill="#f8fafc"/>
+  <text x="80" y="70" class="title">GridGuard: auditable evidence assembly with explicit authority gates</text>
+  <text x="80" y="105" class="subtitle">Qwen tool calling · deterministic spatial tools · human-in-the-loop · no unsupported routing</text>
+
+  <text x="80" y="162" class="stage">1 · VERSIONED OPEN EVIDENCE</text>
+  <text x="500" y="162" class="stage">2 · CONSTRAINED TOOL-CALLING AGENT</text>
+  <text x="1310" y="162" class="stage">3 · REVIEWABLE OUTPUT</text>
+
+  <!-- Source cards -->
+  <g filter="url(#shadow)">
+    <rect x="80" y="190" width="330" height="112" rx="14" fill="#ffffff" stroke="#a8bfd2"/>
+    <rect x="80" y="322" width="330" height="112" rx="14" fill="#ffffff" stroke="#a8bfd2"/>
+    <rect x="80" y="454" width="330" height="112" rx="14" fill="#ffffff" stroke="#a8bfd2"/>
+    <rect x="80" y="586" width="330" height="112" rx="14" fill="#ffffff" stroke="#659b8d" stroke-dasharray="8 6"/>
+  </g>
+  <rect x="80" y="190" width="9" height="112" rx="4" fill="#e4572e"/>
+  <text x="108" y="226" class="box-title">London Fire Brigade</text>
+  <text x="108" y="254" class="box-copy">153,723 privacy-minimised fires</text>
+  <text x="108" y="280" class="small">2018–2026-07 · 50 m rounded points</text>
+
+  <rect x="80" y="322" width="9" height="112" rx="4" fill="#3d6fb4"/>
+  <text x="108" y="358" class="box-title">ONS + Census 2021</text>
+  <text x="108" y="386" class="box-copy">4,994 canonical London LSOAs</text>
+  <text x="108" y="412" class="small">Age · disability · car availability</text>
+
+  <rect x="80" y="454" width="9" height="112" rx="4" fill="#7356a8"/>
+  <text x="108" y="490" class="box-title">TfL WebCAT PTAL 2023</text>
+  <text x="108" y="518" class="box-copy">4,994 verified LSOA attributes</text>
+  <text x="108" y="544" class="small">Static accessibility, not live capacity</text>
+
+  <rect x="80" y="586" width="9" height="112" rx="4" fill="#2f806f"/>
+  <text x="108" y="622" class="box-title">OSM context (optional)</text>
+  <text x="108" y="650" class="box-copy">Pinned raw response + ODbL lineage</text>
+  <text x="108" y="676" class="small">Coverage-gated; fallback is labelled</text>
+
+  <!-- Agent rail -->
+  <path d="M410 246 H470 V642 H410" fill="none" stroke="#73879a" stroke-width="2"/>
+  <path d="M470 444 H520" class="flow"/>
+
+  <rect x="530" y="174" width="580" height="25" rx="12" fill="#dff8ef" stroke="#75b9a7"/>
+  <text x="820" y="191" text-anchor="middle" style="font:600 13px Inter,Arial,sans-serif;fill:#236b5b">Browser UI ↔ Python backend ↔ Qwen3.8-Max ↔ allow-listed read-only tools</text>
+
+  <g filter="url(#shadow)">
+    <rect x="530" y="205" width="260" height="132" rx="16" fill="#eaf2fb" stroke="#6e97c7" stroke-width="2"/>
+    <rect x="850" y="205" width="260" height="132" rx="16" fill="#eaf2fb" stroke="#6e97c7" stroke-width="2"/>
+    <rect x="850" y="477" width="260" height="150" rx="16" fill="#e7f5f0" stroke="#4f9a86" stroke-width="2"/>
+    <rect x="1165" y="477" width="260" height="150" rx="16" fill="#e7f5f0" stroke="#4f9a86" stroke-width="2"/>
+  </g>
+
+  <circle cx="565" cy="238" r="20" fill="#3d6fb4"/>
+  <text x="559" y="245" style="font:700 19px Arial;fill:white">1</text>
+  <text x="595" y="244" class="box-title">Validate contracts</text>
+  <text x="560" y="278" class="box-copy">Geometry basis · time · source</text>
+  <text x="560" y="304" class="box-copy">analysis parameters · site fields</text>
+
+  <circle cx="885" cy="238" r="20" fill="#3d6fb4"/>
+  <text x="879" y="245" style="font:700 19px Arial;fill:white">2</text>
+  <text x="915" y="244" class="box-title">Verify lineage</text>
+  <text x="880" y="278" class="box-copy">Local byte size + SHA-256</text>
+  <text x="880" y="304" class="box-copy">Fail closed on mismatch</text>
+
+  <path d="M790 271 H850" class="flow"/>
+
+  <!-- Human gate -->
+  <g filter="url(#shadow)">
+    <path d="M980 365 L1092 420 L980 475 L868 420 Z" fill="#fff2ce" stroke="#d58a09" stroke-width="2.4"/>
+  </g>
+  <text x="980" y="407" text-anchor="middle" class="box-title">Analytical proxy?</text>
+  <text x="980" y="432" text-anchor="middle" class="box-copy">named approval + explicit run</text>
+  <text x="980" y="455" text-anchor="middle" class="small">LLM cannot cross this gate</text>
+  <path d="M980 337 V365" class="flow"/>
+  <text x="992" y="357" class="small">yes / inspect</text>
+
+  <circle cx="885" cy="510" r="20" fill="#2f806f"/>
+  <text x="879" y="517" style="font:700 19px Arial;fill:white">3</text>
+  <text x="915" y="516" class="box-title">Time-safe selection</text>
+  <text x="880" y="550" class="box-copy">Exclude focal record and future data</text>
+  <text x="880" y="576" class="box-copy">Complete pre-event years only</text>
+  <text x="880" y="603" class="mono">2024 replay → 2021–2023</text>
+  <path d="M980 475 V477" class="flow"/>
+
+  <circle cx="1200" cy="510" r="20" fill="#2f806f"/>
+  <text x="1194" y="517" style="font:700 19px Arial;fill:white">4</text>
+  <text x="1230" y="516" class="box-title">Spatial screening</text>
+  <text x="1195" y="550" class="box-copy">BNG grid · clip · counts · rates</text>
+  <text x="1195" y="576" class="box-copy">Transparent empirical percentiles</text>
+  <text x="1195" y="603" class="small">No composite risk score</text>
+  <path d="M1110 552 H1165" class="flow"/>
+
+  <!-- Output cards -->
+  <g filter="url(#shadow)">
+    <rect x="1310" y="190" width="240" height="160" rx="16" fill="#ffffff" stroke="#6e97c7" stroke-width="2"/>
+    <rect x="1310" y="675" width="240" height="118" rx="16" fill="#ffffff" stroke="#4f9a86" stroke-width="2"/>
+  </g>
+  <text x="1340" y="232" class="box-title">Evidence bundle</text>
+  <text x="1340" y="266" class="box-copy">GeoPackage + JSON</text>
+  <text x="1340" y="292" class="box-copy">Markdown brief</text>
+  <text x="1340" y="318" class="box-copy">Offline SVG dashboard</text>
+  <path d="M1425 477 V350" class="flow"/>
+
+  <text x="1340" y="713" class="box-title">Audit trail</text>
+  <text x="1340" y="747" class="box-copy">Agent plan · gates · hashes</text>
+  <text x="1340" y="773" class="small">Inputs, software and outputs</text>
+  <path d="M1425 627 V675" class="flow"/>
+
+  <!-- Route gate -->
+  <g filter="url(#shadow)">
+    <rect x="530" y="690" width="575" height="104" rx="16" fill="#fff1f0" stroke="#b42318" stroke-width="2.2"/>
+  </g>
+  <text x="560" y="728" class="box-title" style="fill:#8a1c13">Operational route gate</text>
+  <text x="560" y="757" class="box-copy">Requires verified + open destination + declared capacity + network review</text>
+  <text x="560" y="781" class="mono" style="fill:#b42318">Current demo: ROUTING DISABLED · no route emitted</text>
+  <path d="M1165 606 H1135 V742 H1105" class="red-flow"/>
+
+  <!-- Footer boundary -->
+  <rect x="80" y="830" width="1470" height="42" rx="10" fill="#102a43"/>
+  <text x="815" y="857" text-anchor="middle" style="font:600 17px Inter,Arial,sans-serif;fill:#ffffff">
+    A point is not a perimeter · a proxy is not a headcount · history is not a forecast · geometry is not a safe route
+  </text>
+</svg>

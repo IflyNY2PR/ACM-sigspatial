@@ -1,0 +1,696 @@
+{
+  "schema_version": 1,
+  "workflow_status": "complete",
+  "scenario_id": "somerset-house-resilience-demo",
+  "title": "Somerset House resilience exercise",
+  "generated_at_utc": "2026-09-04T17:32:09+00:00",
+  "completed_stages": [
+    "spatial_context",
+    "multi_hazard_assessment",
+    "human_decision",
+    "response_plan"
+  ],
+  "context": {
+    "stage": "spatial_context",
+    "status": "complete",
+    "scenario_id": "somerset-house-resilience-demo",
+    "title": "Somerset House resilience exercise",
+    "target_area": {
+      "label": "1 km × 1 km target area",
+      "crs": "EPSG:27700",
+      "center_easting": 530750,
+      "center_northing": 180750,
+      "area_km2": 1.0,
+      "grid_cell_size_m": 250,
+      "grid_cell_count": 16
+    },
+    "retrieval_and_cleaning": {
+      "status": "complete",
+      "records_loaded": 3289,
+      "spatial_reference": "British National Grid",
+      "time_window": "24 months before the replayed event",
+      "quality_checks": [
+        "spatial bounds",
+        "time ordering",
+        "missing values",
+        "geometry validity",
+        "duplicate incident exclusion"
+      ]
+    },
+    "soil_health": {
+      "input_kind": "exercise_assumption",
+      "bearing_capacity_kpa": [
+        148,
+        195
+      ],
+      "water_storage_capacity_mm": [
+        88,
+        136
+      ],
+      "infiltration_mm_h": [
+        3.8,
+        12.5
+      ],
+      "textures": [
+        "clay loam",
+        "sandy clay loam",
+        "silty clay loam",
+        "urban made ground"
+      ]
+    },
+    "built_environment": {
+      "building_footprints": 540,
+      "footprint_area_m2": 316904.1,
+      "estimated_volume_m3": 3334681.6,
+      "material_mix_by_area": {
+        "mixed urban": 240124.7,
+        "mixed masonry": 38828.0,
+        "steel / masonry": 21460.6,
+        "masonry": 13719.7,
+        "mixed residential": 2771.3
+      },
+      "material_method": "OSM building type mapped to a demo material class"
+    },
+    "social_economic_transport": {
+      "population_estimate": 3538.4,
+      "households_estimate": 1860.7,
+      "no_car_households_estimate": 1496.5,
+      "mean_accessibility_index": 78.7,
+      "median_property_value_gbp": 1332915,
+      "road_segments": 1609
+    },
+    "historical_fire_context": {
+      "fires_in_2km_context": 1047,
+      "fires_in_target_area": 125
+    },
+    "spatial_toolbox": {
+      "status": "complete",
+      "operations": [
+        "1 km grid",
+        "polygon overlay",
+        "distance",
+        "density",
+        "area weighting",
+        "road graph"
+      ]
+    },
+    "sources": [
+      {
+        "name": "London Fire Brigade incidents",
+        "kind": "published",
+        "path": "data/external/lfb/derived/lfb_fires_2018_onwards.gpkg"
+      },
+      {
+        "name": "ONS Census 2021 and LSOA boundaries",
+        "kind": "published",
+        "path": "data/external/ons/derived/london_census_2021_vulnerability.csv"
+      },
+      {
+        "name": "TfL public transport access",
+        "kind": "published",
+        "path": "data/external/tfl/derived/london_lsoa_ptal_2023.csv"
+      },
+      {
+        "name": "OpenStreetMap buildings and surfaces",
+        "kind": "published",
+        "path": "data/external/osm/derived/gridguard_demo_osm_context.gpkg"
+      },
+      {
+        "name": "London street network",
+        "kind": "local_input",
+        "path": "data/Shapefiles_London/01_LondonStreetNetwork.shp"
+      },
+      {
+        "name": "Local housing value table",
+        "kind": "local_input",
+        "path": "data/housing.csv"
+      },
+      {
+        "name": "Soil, shelters, resources and hazard intensities",
+        "kind": "exercise_input",
+        "path": "data/scenarios/somerset-house-resilience-demo.json"
+      }
+    ]
+  },
+  "assessment": {
+    "stage": "multi_hazard_assessment",
+    "status": "complete",
+    "overall_score": 56.8,
+    "overall_band": "High",
+    "hazard_scores": {
+      "fire": {
+        "mean_score": 51.0,
+        "maximum_score": 72.2,
+        "highest_cell": "G3-1",
+        "scenario_label": "LFB historical fire replay"
+      },
+      "flood": {
+        "mean_score": 59.4,
+        "maximum_score": 69.1,
+        "highest_cell": "G2-2",
+        "scenario_label": "Thames high-water exercise"
+      },
+      "earthquake": {
+        "mean_score": 47.5,
+        "maximum_score": 61.7,
+        "highest_cell": "G2-1",
+        "scenario_label": "Low-intensity ground-shaking exercise"
+      },
+      "storm": {
+        "mean_score": 55.9,
+        "maximum_score": 59.8,
+        "highest_cell": "G4-2",
+        "scenario_label": "Severe wind and rain exercise"
+      }
+    },
+    "physical_vulnerability": {
+      "mean_score": 54.0,
+      "maximum_score": 64.7,
+      "inputs": [
+        "fire",
+        "flood",
+        "earthquake",
+        "storm",
+        "building volume",
+        "material class",
+        "soil"
+      ]
+    },
+    "social_vulnerability": {
+      "mean_score": 49.9,
+      "maximum_score": 66.6,
+      "population_estimate": 3538.4
+    },
+    "evacuation_resistance": {
+      "mean_score": 53.7,
+      "maximum_score": 71.3
+    },
+    "rescue_blind_spots": {
+      "mean_score": 45.8,
+      "maximum_score": 73.1
+    },
+    "priority_cells": [
+      {
+        "cell_id": "G2-2",
+        "score": 62.1,
+        "band": "High",
+        "population_estimate": 264.9,
+        "main_driver": "Fire"
+      },
+      {
+        "cell_id": "G1-2",
+        "score": 61.8,
+        "band": "High",
+        "population_estimate": 312.4,
+        "main_driver": "Fire"
+      },
+      {
+        "cell_id": "G3-1",
+        "score": 60.9,
+        "band": "High",
+        "population_estimate": 315.4,
+        "main_driver": "Fire"
+      },
+      {
+        "cell_id": "G2-1",
+        "score": 59.8,
+        "band": "High",
+        "population_estimate": 289.7,
+        "main_driver": "Fire"
+      }
+    ],
+    "model": {
+      "physical_weight": 0.55,
+      "social_weight": 0.28,
+      "evacuation_weight": 0.11,
+      "rescue_access_weight": 0.06,
+      "cell_count": 16,
+      "hazard_formulas": {
+        "fire": [
+          "historical fire density",
+          "building density",
+          "incident proximity",
+          "material",
+          "exercise intensity"
+        ],
+        "flood": [
+          "water proximity",
+          "soil infiltration",
+          "soil storage",
+          "impervious surface",
+          "exercise intensity"
+        ],
+        "earthquake": [
+          "exercise intensity",
+          "building volume",
+          "material",
+          "soil bearing capacity"
+        ],
+        "storm": [
+          "exercise intensity",
+          "open exposure",
+          "building density",
+          "material"
+        ]
+      }
+    }
+  },
+  "response_plan": {
+    "status": "complete",
+    "response_level": 3,
+    "decision_score": 59.0,
+    "decision_thresholds": [
+      32,
+      50,
+      68
+    ],
+    "decision": {
+      "reviewer": "Demo Reviewer",
+      "approved_at_utc": "2026-09-04T17:32:09+00:00",
+      "objective": "protect_people",
+      "objective_label": "Protect people first",
+      "priority_asset_id": "A-SOMERSET",
+      "priority_asset_name": "Somerset House",
+      "risk_tolerance": "balanced",
+      "risk_tolerance_label": "Balanced",
+      "note": "Protect visitors first and keep access to Somerset House clear."
+    },
+    "optimization": {
+      "cell_ranking": "weighted for protect_people",
+      "response_threshold_profile": "balanced",
+      "route_cost": "street length multiplied by the selected risk penalty and each crossed cell's composite score",
+      "route_demand": "22% of the cell population estimate plus 35% of its social score, with a minimum exercise group of 24",
+      "resource_rule": "level-scaled inventory assigned in priority-cell order without exceeding availability",
+      "constraints": [
+        "open exercise hubs",
+        "remaining hub capacity",
+        "connected street graph",
+        "declared resource inventory"
+      ]
+    },
+    "priority_cells": [
+      {
+        "rank": 1,
+        "cell_id": "G1-2",
+        "priority_score": 64.1,
+        "composite_score": 61.8,
+        "population_estimate": 312.4
+      },
+      {
+        "rank": 2,
+        "cell_id": "G3-1",
+        "priority_score": 63.9,
+        "composite_score": 60.9,
+        "population_estimate": 315.4
+      },
+      {
+        "rank": 3,
+        "cell_id": "G1-1",
+        "priority_score": 63.1,
+        "composite_score": 58.9,
+        "population_estimate": 337.3
+      },
+      {
+        "rank": 4,
+        "cell_id": "G2-2",
+        "priority_score": 63.0,
+        "composite_score": 62.1,
+        "population_estimate": 264.9
+      }
+    ],
+    "routes": [
+      {
+        "route_id": "ROUTE-1",
+        "origin_cell": "G1-2",
+        "shelter_id": "S-NORTH",
+        "shelter_name": "North assembly hub",
+        "assigned_people": 91,
+        "network_distance_m": 427.5,
+        "average_route_risk": 59.9,
+        "weighted_route_cost": 734.8,
+        "risk_tolerance": "balanced",
+        "route_kind": "exercise_hazard_weighted_network_route"
+      },
+      {
+        "route_id": "ROUTE-2",
+        "origin_cell": "G3-1",
+        "shelter_id": "S-NORTH",
+        "shelter_name": "North assembly hub",
+        "assigned_people": 93,
+        "network_distance_m": 811.0,
+        "average_route_risk": 59.9,
+        "weighted_route_cost": 1394.4,
+        "risk_tolerance": "balanced",
+        "route_kind": "exercise_hazard_weighted_network_route"
+      },
+      {
+        "route_id": "ROUTE-3",
+        "origin_cell": "G1-1",
+        "shelter_id": "S-EAST",
+        "shelter_name": "East assembly hub",
+        "assigned_people": 98,
+        "network_distance_m": 1250.5,
+        "average_route_risk": 55.7,
+        "weighted_route_cost": 2086.3,
+        "risk_tolerance": "balanced",
+        "route_kind": "exercise_hazard_weighted_network_route"
+      },
+      {
+        "route_id": "ROUTE-4",
+        "origin_cell": "G2-2",
+        "shelter_id": "S-SOUTH",
+        "shelter_name": "South assembly hub",
+        "assigned_people": 79,
+        "network_distance_m": 835.2,
+        "average_route_risk": 49.1,
+        "weighted_route_cost": 1327.4,
+        "risk_tolerance": "balanced",
+        "route_kind": "exercise_hazard_weighted_network_route"
+      }
+    ],
+    "shelters": [
+      {
+        "site_id": "S-NORTH",
+        "name": "North assembly hub",
+        "capacity": 210,
+        "accessible": true,
+        "open": true,
+        "input_kind": "exercise_assumption",
+        "remaining_capacity": 26
+      },
+      {
+        "site_id": "S-EAST",
+        "name": "East assembly hub",
+        "capacity": 360,
+        "accessible": true,
+        "open": true,
+        "input_kind": "exercise_assumption",
+        "remaining_capacity": 262
+      },
+      {
+        "site_id": "S-SOUTH",
+        "name": "South assembly hub",
+        "capacity": 520,
+        "accessible": true,
+        "open": true,
+        "input_kind": "exercise_assumption",
+        "remaining_capacity": 441
+      }
+    ],
+    "resources": {
+      "allocations": [
+        {
+          "resource_id": "R-FIRE",
+          "resource": "Fire response units",
+          "cell_id": "G1-2",
+          "quantity": 2,
+          "unit": "teams"
+        },
+        {
+          "resource_id": "R-FIRE",
+          "resource": "Fire response units",
+          "cell_id": "G3-1",
+          "quantity": 2,
+          "unit": "teams"
+        },
+        {
+          "resource_id": "R-FIRE",
+          "resource": "Fire response units",
+          "cell_id": "G1-1",
+          "quantity": 2,
+          "unit": "teams"
+        },
+        {
+          "resource_id": "R-FIRE",
+          "resource": "Fire response units",
+          "cell_id": "G2-2",
+          "quantity": 1,
+          "unit": "teams"
+        },
+        {
+          "resource_id": "R-MED",
+          "resource": "Medical support units",
+          "cell_id": "G1-2",
+          "quantity": 2,
+          "unit": "teams"
+        },
+        {
+          "resource_id": "R-MED",
+          "resource": "Medical support units",
+          "cell_id": "G3-1",
+          "quantity": 1,
+          "unit": "teams"
+        },
+        {
+          "resource_id": "R-MED",
+          "resource": "Medical support units",
+          "cell_id": "G1-1",
+          "quantity": 1,
+          "unit": "teams"
+        },
+        {
+          "resource_id": "R-MED",
+          "resource": "Medical support units",
+          "cell_id": "G2-2",
+          "quantity": 1,
+          "unit": "teams"
+        },
+        {
+          "resource_id": "R-SEARCH",
+          "resource": "Search and assistance units",
+          "cell_id": "G1-2",
+          "quantity": 1,
+          "unit": "teams"
+        },
+        {
+          "resource_id": "R-SEARCH",
+          "resource": "Search and assistance units",
+          "cell_id": "G3-1",
+          "quantity": 1,
+          "unit": "teams"
+        },
+        {
+          "resource_id": "R-SEARCH",
+          "resource": "Search and assistance units",
+          "cell_id": "G1-1",
+          "quantity": 1,
+          "unit": "teams"
+        },
+        {
+          "resource_id": "R-SEARCH",
+          "resource": "Search and assistance units",
+          "cell_id": "G2-2",
+          "quantity": 1,
+          "unit": "teams"
+        },
+        {
+          "resource_id": "R-TRAFFIC",
+          "resource": "Access-control units",
+          "cell_id": "G1-2",
+          "quantity": 2,
+          "unit": "teams"
+        },
+        {
+          "resource_id": "R-TRAFFIC",
+          "resource": "Access-control units",
+          "cell_id": "G3-1",
+          "quantity": 1,
+          "unit": "teams"
+        },
+        {
+          "resource_id": "R-TRAFFIC",
+          "resource": "Access-control units",
+          "cell_id": "G1-1",
+          "quantity": 1,
+          "unit": "teams"
+        },
+        {
+          "resource_id": "R-TRAFFIC",
+          "resource": "Access-control units",
+          "cell_id": "G2-2",
+          "quantity": 1,
+          "unit": "teams"
+        },
+        {
+          "resource_id": "R-BARRIER",
+          "resource": "Flood barrier kits",
+          "cell_id": "G1-2",
+          "quantity": 4,
+          "unit": "kits"
+        },
+        {
+          "resource_id": "R-BARRIER",
+          "resource": "Flood barrier kits",
+          "cell_id": "G3-1",
+          "quantity": 3,
+          "unit": "kits"
+        },
+        {
+          "resource_id": "R-BARRIER",
+          "resource": "Flood barrier kits",
+          "cell_id": "G1-1",
+          "quantity": 3,
+          "unit": "kits"
+        },
+        {
+          "resource_id": "R-BARRIER",
+          "resource": "Flood barrier kits",
+          "cell_id": "G2-2",
+          "quantity": 2,
+          "unit": "kits"
+        },
+        {
+          "resource_id": "R-HERITAGE",
+          "resource": "Heritage protection kits",
+          "cell_id": "G1-2",
+          "quantity": 2,
+          "unit": "kits"
+        },
+        {
+          "resource_id": "R-HERITAGE",
+          "resource": "Heritage protection kits",
+          "cell_id": "G3-1",
+          "quantity": 1,
+          "unit": "kits"
+        },
+        {
+          "resource_id": "R-HERITAGE",
+          "resource": "Heritage protection kits",
+          "cell_id": "G1-1",
+          "quantity": 1,
+          "unit": "kits"
+        },
+        {
+          "resource_id": "R-HERITAGE",
+          "resource": "Heritage protection kits",
+          "cell_id": "G2-2",
+          "quantity": 1,
+          "unit": "kits"
+        }
+      ],
+      "totals": {
+        "R-FIRE": {
+          "name": "Fire response units",
+          "allocated": 7,
+          "available": 8,
+          "unit": "teams"
+        },
+        "R-MED": {
+          "name": "Medical support units",
+          "allocated": 5,
+          "available": 5,
+          "unit": "teams"
+        },
+        "R-SEARCH": {
+          "name": "Search and assistance units",
+          "allocated": 4,
+          "available": 4,
+          "unit": "teams"
+        },
+        "R-TRAFFIC": {
+          "name": "Access-control units",
+          "allocated": 5,
+          "available": 5,
+          "unit": "teams"
+        },
+        "R-BARRIER": {
+          "name": "Flood barrier kits",
+          "allocated": 12,
+          "available": 12,
+          "unit": "kits"
+        },
+        "R-HERITAGE": {
+          "name": "Heritage protection kits",
+          "allocated": 5,
+          "available": 5,
+          "unit": "kits"
+        }
+      }
+    },
+    "critical_facilities": [
+      {
+        "asset_id": "A-SOMERSET",
+        "name": "Somerset House",
+        "category": "cultural heritage",
+        "selected_priority": true,
+        "grid_cell": "G2-2",
+        "local_composite_score": 62.1,
+        "actions": [
+          "isolate utilities",
+          "protect archive access",
+          "keep appliance approach clear"
+        ]
+      },
+      {
+        "asset_id": "A-STRAND",
+        "name": "Strand public access corridor",
+        "category": "transport access",
+        "selected_priority": false,
+        "grid_cell": "G2-2",
+        "local_composite_score": 62.1,
+        "actions": [
+          "separate pedestrian flow",
+          "reserve emergency access lane",
+          "post wayfinding staff"
+        ]
+      },
+      {
+        "asset_id": "A-EMBANKMENT",
+        "name": "Victoria Embankment access corridor",
+        "category": "riverside access",
+        "selected_priority": false,
+        "grid_cell": "G4-3",
+        "local_composite_score": 45.7,
+        "actions": [
+          "monitor water-side access",
+          "stage flood barriers",
+          "keep south exit clear"
+        ]
+      }
+    ],
+    "action_guide": [
+      {
+        "level": 1,
+        "name": "Monitor",
+        "trigger": "Decision score below 32",
+        "actions": [
+          "Keep data feeds running",
+          "Confirm contact list",
+          "Watch the highest-scoring grid cells"
+        ]
+      },
+      {
+        "level": 2,
+        "name": "Prepare",
+        "trigger": "Decision score from 32 to below 50",
+        "actions": [
+          "Open the coordination desk",
+          "Check assembly-hub capacity",
+          "Pre-position access-control teams"
+        ]
+      },
+      {
+        "level": 3,
+        "name": "Deploy",
+        "trigger": "Decision score from 50 to below 68",
+        "actions": [
+          "Activate assigned hubs",
+          "Deploy resources to priority cells",
+          "Use the generated exercise routes",
+          "Protect the selected critical asset"
+        ]
+      },
+      {
+        "level": 4,
+        "name": "Full response",
+        "trigger": "Decision score of 68 or higher",
+        "actions": [
+          "Activate all coordination functions",
+          "Use all available hub capacity",
+          "Recalculate routes after every hazard update",
+          "Request additional mutual-aid resources"
+        ]
+      }
+    ]
+  }
+}

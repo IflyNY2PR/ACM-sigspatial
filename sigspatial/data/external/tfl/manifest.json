@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "source": {
+    "title": "WebCAT LSOA Average PTAL 2023",
+    "publisher": "Transport for London (service hosted on ArcGIS Online)",
+    "item_id": "c60141d49a384a4c8b506ebb25e5159a",
+    "landing_page": "https://www.arcgis.com/home/item.html?id=c60141d49a384a4c8b506ebb25e5159a",
+    "query_url": "https://services1.arcgis.com/YswvgzOodUvqkoCN/arcgis/rest/services/WebCAT_LSOA_Average_PTAL_2023/FeatureServer/0/query",
+    "query": "all object IDs; selected PTAL attributes; returnGeometry=false; batches of 1,000",
+    "retrieved_at_utc": "2026-09-03T11:08:30+00:00",
+    "service_last_edit_utc": "2025-04-03T16:08:32+00:00",
+    "copyright_text": "Transport for London (TfL). LSOA geography: Office for National Statistics licensed under the Open Government Licence v3.0; contains OS data © Crown copyright and database right.",
+    "terms_url": "https://tfl.gov.uk/corporate/terms-and-conditions/webcat",
+    "open_data_page": "https://tfl.gov.uk/info-for/open-data-users/our-open-data",
+    "required_attribution": "Public Transport Accessibility Levels: Transport for London. LSOA names: Office for National Statistics."
+  },
+  "derived": {
+    "path": "data/external/tfl/derived/london_lsoa_ptal_2023.csv",
+    "rows": 4994,
+    "columns": [
+      "LSOA21CD",
+      "LSOA21NM",
+      "borough",
+      "mean_AI",
+      "average_ptal_2023_num",
+      "MEAN_PTAL_2023"
+    ],
+    "bytes": 290792,
+    "sha256": "a6cb0520e6a1691d5186f221027b03748d974cd6b392c57983391bce61f3062b",
+    "geometry_included": false
+  },
+  "quality": {
+    "unique_lsoa21_codes": 4994,
+    "missing_cells": 0,
+    "mean_ai_min": 0.213922795200162,
+    "mean_ai_max": 98.32759926261087,
+    "ptal_category_counts": {
+      "1a": 200,
+      "1b": 749,
+      "2": 1611,
+      "3": 956,
+      "4": 575,
+      "5": 334,
+      "6a": 398,
+      "6b": 171
+    },
+    "comparison_to_preexisting_file": {
+      "legacy_reference_available": true,
+      "legacy_reference_path": "data/ptal.csv",
+      "matched_rows": 4994,
+      "max_absolute_mean_ai_difference": 1.4210854715202004e-14,
+      "ptal_category_mismatches": 0
+    }
+  },
+  "limitations": [
+    "PTAL measures access to the public transport network, not live service status, capacity, step-free access, or evacuation suitability.",
+    "The service aggregates a 100 m PTAL grid to LSOA; within-LSOA variation is hidden.",
+    "Use is subject to TfL WebCAT terms; this cache contains attributes only and uses the separate canonical ONS geometry."
+  ]
+}

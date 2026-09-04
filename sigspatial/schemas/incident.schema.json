@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gridguard.local/schemas/incident.schema.json",
+  "title": "GridGuard incident analysis polygon",
+  "description": "A single RFC 7946 GeoJSON feature whose geometry basis is explicit. Coordinates are longitude, latitude in OGC:CRS84.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["type", "geometry", "properties"],
+  "properties": {
+    "type": {"const": "Feature"},
+    "geometry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "coordinates"],
+      "properties": {
+        "type": {"enum": ["Polygon", "MultiPolygon"]},
+        "coordinates": {"type": "array", "minItems": 1}
+      }
+    },
+    "properties": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "incident_id",
+        "title",
+        "scenario_kind",
+        "hazard_type",
+        "status",
+        "declared_severity",
+        "valid_from",
+        "valid_until",
+        "confidence",
+        "geometry_basis",
+        "analysis",
+        "source",
+        "assumptions"
+      ],
+      "properties": {
+        "incident_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{2,63}$"
+        },
+        "title": {"type": "string", "minLength": 1, "maxLength": 160},
+        "scenario_kind": {"enum": ["observed", "synthetic"]},
+        "hazard_type": {
+          "enum": [
+            "transport_disruption",
+            "flood",
+            "fire",
+            "extreme_heat",
+            "wind",
+            "other"
+          ]
+        },
+        "status": {"enum": ["exercise", "reported", "confirmed", "resolved"]},
+        "declared_severity": {
+          "description": "Optional source-declared level; never an inferred risk result.",
+          "type": ["integer", "null"],
+          "minimum": 1,
+          "maximum": 4
+        },
+        "valid_from": {"type": "string", "format": "date-time"},
+        "valid_until": {"type": ["string", "null"], "format": "date-time"},
+        "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+        "geometry_basis": {
+          "description": "Declares whether the polygon is observed or analytically derived.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "source_geometry_type", "buffer_radius_m", "method"],
+          "properties": {
+            "kind": {
+              "enum": [
+                "observed_extent",
+                "analytical_proxy",
+                "modelled_extent",
+                "user_defined"
+              ]
+            },
+            "source_geometry_type": {"enum": ["Point", "Polygon", "MultiPolygon"]},
+            "buffer_radius_m": {
+              "type": ["number", "null"],
+              "exclusiveMinimum": 0,
+              "maximum": 20000
+            },
+            "method": {"type": "string", "minLength": 1}
+          }
+        },
+        "analysis": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["grid_size_m", "context_buffer_m"],
+          "properties": {
+            "grid_size_m": {"type": "integer", "minimum": 100, "maximum": 5000},
+            "context_buffer_m": {"type": "integer", "minimum": 0, "maximum": 20000},
+            "fire_history_lookback_months": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 120
+            }
+          }
+        },
+        "source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["publisher", "source_url", "retrieved_at", "license"],
+          "properties": {
+            "publisher": {"type": "string", "minLength": 1},
+            "source_url": {"type": ["string", "null"], "format": "uri"},
+            "retrieved_at": {"type": "string", "format": "date-time"},
+            "license": {"type": ["string", "null"]},
+            "source_record_id": {"type": ["string", "null"]},
+            "supporting_urls": {
+              "type": "array",
+              "items": {"type": "string", "format": "uri"},
+              "uniqueItems": true
+            }
+          }
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1},
+          "uniqueItems": true
+        },
+        "notes": {"type": "string"}
+      }
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "type": "FeatureCollection",
+  "metadata": {
+    "generated_for_incident": "syn-kx-transport-001",
+    "scenario_kind": "synthetic",
+    "source": "GridGuard test fixture",
+    "disclaimer": "All locations, capacities and availability states are synthetic assumptions. They are not verified shelters."
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-0.139, 51.532]},
+      "properties": {
+        "site_id": "syn-site-west-001",
+        "name": "Synthetic Candidate West",
+        "site_type": "candidate_staging_point",
+        "verification_status": "synthetic",
+        "verified_as_of": null,
+        "capacity_people": 300,
+        "wheelchair_access": "unknown",
+        "opening_status": "unknown",
+        "source_url": null,
+        "notes": "Capacity is an exercise parameter, not a real facility claim."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-0.108, 51.529]},
+      "properties": {
+        "site_id": "syn-site-east-001",
+        "name": "Synthetic Candidate East",
+        "site_type": "candidate_staging_point",
+        "verification_status": "synthetic",
+        "verified_as_of": null,
+        "capacity_people": 450,
+        "wheelchair_access": "unknown",
+        "opening_status": "unknown",
+        "source_url": null,
+        "notes": "Capacity is an exercise parameter, not a real facility claim."
+      }
+    }
+  ]
+}
