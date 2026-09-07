@@ -193,7 +193,7 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--provider", choices=("qwen", "nvidia"))
+    parser.add_argument("--provider", choices=("qwen", "nvidia", "openai-compatible"))
     parser.add_argument("--base-url")
     parser.add_argument("--model")
     parser.add_argument("--session-id", default="liveworkflow2026")

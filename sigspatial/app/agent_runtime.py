@@ -304,6 +304,7 @@ def create_chat_provider(
         "alibaba": QwenChatProvider,
         "model-studio": QwenChatProvider,
         "nvidia": NvidiaChatProvider,
+        "openai-compatible": OpenAICompatibleChatProvider,
     }
     provider_class = providers.get(selected)
     if provider_class is None:
@@ -312,7 +313,13 @@ def create_chat_provider(
             f"Unknown GRIDGUARD_PROVIDER {selected!r}; choose one of: {choices}.",
             status=500,
         )
-    return provider_class(api_key=api_key, base_url=base_url, model=model)
+    result = provider_class(api_key=api_key, base_url=base_url, model=model)
+    if not result.model.strip():
+        raise AgentRuntimeError(
+            f"Set {result.model_env} or --model to a model available from your provider.",
+            status=500,
+        )
+    return result
 
 
 @dataclass

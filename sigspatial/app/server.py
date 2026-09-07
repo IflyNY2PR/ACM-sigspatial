@@ -282,7 +282,7 @@ def main() -> int:
     parser.add_argument("--port", type=int, default=8765)
     parser.add_argument(
         "--provider",
-        choices=("qwen", "nvidia"),
+        choices=("qwen", "nvidia", "openai-compatible"),
         help="Inference provider (default: GRIDGUARD_PROVIDER or qwen)",
     )
     parser.add_argument("--model")

@@ -203,6 +203,46 @@ class InteractiveAgentTests(unittest.TestCase):
         self.assertIn(("user", "First question"), roles_and_text)
         self.assertIn(("assistant", "First answer."), roles_and_text)
 
+    def test_custom_provider_uses_environment_and_function_calling(self) -> None:
+        with patch.dict(os.environ, {
+            "GRIDGUARD_PROVIDER": "openai-compatible",
+            "PROVIDER_API_KEY": "test-key",
+            "PROVIDER_BASE_URL": "https://models.example.org/v1/",
+            "PROVIDER_MODEL": "reviewer-model",
+        }, clear=True):
+            provider = create_chat_provider()
+        self.assertEqual(provider.provider_id, "openai-compatible")
+        with patch("urllib.request.urlopen") as request:
+            response = request.return_value.__enter__.return_value
+            response.status = 200
+            response.read.return_value = json.dumps({"choices": [{"message": {
+                "role": "assistant", "content": "ok",
+            }}]}).encode()
+            tools = [{"type": "function", "function": {"name": "get_agent_status"}}]
+            provider.complete([{"role": "user", "content": "status"}], tools)
+        sent = request.call_args.args[0]
+        self.assertEqual(sent.full_url, "https://models.example.org/v1/chat/completions")
+        self.assertEqual(sent.get_header("Authorization"), "Bearer test-key")
+        payload = json.loads(sent.data)
+        self.assertEqual(payload["model"], "reviewer-model")
+        self.assertEqual(payload["tools"], tools)
+        self.assertEqual(payload["tool_choice"], "auto")
+        self.assertNotIn("enable_thinking", payload)
+
+    def test_custom_provider_requires_model_and_https_endpoint(self) -> None:
+        with patch.dict(os.environ, {}, clear=True):
+            with self.assertRaisesRegex(AgentRuntimeError, "PROVIDER_MODEL"):
+                create_chat_provider("openai-compatible", base_url="https://models.example.org/v1")
+            for endpoint in ("", "http://models.example.org/v1", "https://user:pass@models.example.org/v1"):
+                with self.subTest(endpoint=endpoint):
+                    with self.assertRaisesRegex(AgentRuntimeError, "credential-free HTTPS"):
+                        create_chat_provider("openai-compatible", base_url=endpoint, model="test")
+            provider = create_chat_provider("openai-compatible", base_url="https://models.example.org/v1", model="test", api_key="")
+            with patch("urllib.request.urlopen") as request:
+                with self.assertRaisesRegex(AgentRuntimeError, "PROVIDER_API_KEY"):
+                    provider.complete([], [])
+                request.assert_not_called()
+
     def test_missing_key_fails_without_network_request(self) -> None:
         provider = NvidiaChatProvider(api_key="", model="test/model")
         with self.assertRaises(AgentRuntimeError) as raised:

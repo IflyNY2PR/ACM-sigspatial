@@ -13,10 +13,10 @@ Browser UI
    │                                  ├─ road routes + hub capacity
    │                                  ├─ resource allocation
    │                                  └─ critical-facility protection
-   └─ POST /api/chat ──► Qwen3.8-Max ──► allow-listed read tools
+   └─ POST /api/chat ──► Model API ──► allow-listed read tools
 ```
 
-The deterministic workflow produces the values and files. Qwen reads the current session through tools and turns those results into a plain-language briefing.
+The deterministic workflow produces the values and files. The selected model reads the current session through tools and turns those results into a plain-language briefing.
 
 ## Agent tools
 
@@ -55,6 +55,26 @@ python3 app/server.py
 
 Open <http://127.0.0.1:8765>.
 
+Reviewers can use another model API through the `openai-compatible` provider:
+
+```bash
+export GRIDGUARD_PROVIDER=openai-compatible
+export PROVIDER_API_KEY="YOUR_API_KEY"
+export PROVIDER_BASE_URL="https://YOUR_PROVIDER_HOST/v1"
+export PROVIDER_MODEL="YOUR_MODEL_ID"
+python3 app/server.py
+```
+
+Use the provider's HTTPS API base URL, without `/chat/completions`. The endpoint
+must support OpenAI-compatible Chat Completions, bearer authentication, and
+function calling (`tools` and `tool_choice`), including the request parameters
+`temperature` and `max_tokens`. APIs with a different protocol require an adapter.
+You can also pass `--provider openai-compatible --base-url URL --model MODEL`;
+the key stays in the server environment. Qwen remains the default, and NVIDIA
+remains available with `--provider nvidia` and `NVIDIA_API_KEY` / `NVIDIA_MODEL`.
+Model explanations may vary; spatial calculations and plans use the same local
+workflow regardless of the selected model.
+
 ## API contract
 
 | Method | Path | Effect |
@@ -66,7 +86,7 @@ Open <http://127.0.0.1:8765>.
 | `POST` | `/api/workflow/assess` | Requires stage 1, then stores stage 2 |
 | `POST` | `/api/approve` | Stores the named stage-3 decision |
 | `POST` | `/api/workflow/run` | Requires stages 1–3, then writes stage 4 |
-| `POST` | `/api/chat` | Runs the Qwen function-calling loop |
+| `POST` | `/api/chat` | Runs the selected model’s function-calling loop |
 | `POST` | `/api/reset` | Clears the in-memory state for that session ID |
 | `GET` | `/runs/<session_id>/<file>` | Serves an allow-listed generated artifact |
 

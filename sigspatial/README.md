@@ -46,7 +46,7 @@ Use **Protect people first**, **Somerset House** and **Balanced**.
 
 Two routes assign 184 people to the North hub, which has capacity 210. The other groups are assigned to East and South. The complete route table and comparison procedure are in the [frontend example](docs/full-frontend-demo.md).
 
-## Optional Qwen chat
+## Optional model API for chat
 
 Set these variables in the same terminal before starting the server:
 
@@ -59,6 +59,26 @@ python3 app/server.py
 ```
 
 Choose an endpoint and model available to your account. If the provider is unavailable, computed stage results and generated files remain available.
+
+Reviewers can use another model API through the `openai-compatible` provider:
+
+```bash
+export GRIDGUARD_PROVIDER=openai-compatible
+export PROVIDER_API_KEY="YOUR_API_KEY"
+export PROVIDER_BASE_URL="https://YOUR_PROVIDER_HOST/v1"
+export PROVIDER_MODEL="YOUR_MODEL_ID"
+python3 app/server.py
+```
+
+Use the provider's HTTPS API base URL, without `/chat/completions`. The endpoint
+must support OpenAI-compatible Chat Completions, bearer authentication, and
+function calling (`tools` and `tool_choice`), including the request parameters
+`temperature` and `max_tokens`. APIs with a different protocol require an adapter.
+You can also pass `--provider openai-compatible --base-url URL --model MODEL`;
+the key stays in the server environment. Qwen remains the default, and NVIDIA
+remains available with `--provider nvidia` and `NVIDIA_API_KEY` / `NVIDIA_MODEL`.
+Model explanations may vary; spatial calculations and plans use the same local
+workflow regardless of the selected model.
 
 The agent uses nine allow-listed read tools:
 
