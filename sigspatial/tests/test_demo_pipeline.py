@@ -49,7 +49,7 @@ class DemoPipelineTests(unittest.TestCase):
             )
             report = (output / "report.md").read_text(encoding="utf-8")
             self.assertIn("SYNTHETIC EXERCISE", report)
-            self.assertIn("不是实际受影响人数", report)
+            self.assertIn("not actual affected population counts", report)
             self.assertTrue((output / "analysis.gpkg").is_file())
             self.assertTrue((output / "run-manifest.json").is_file())
             self.assertTrue((output / "dashboard.html").is_file())

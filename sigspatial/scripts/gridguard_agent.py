@@ -29,6 +29,11 @@ from validate_scenario import (
 
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from app.lineage import verify_manifests  # noqa: E402
+
 LFB_MANIFEST = ROOT / "data" / "external" / "lfb" / "manifest.json"
 LFB_PLANNING_MANIFEST = (
     ROOT / "data" / "external" / "lfb" / "planning-context-manifest.json"
@@ -36,6 +41,7 @@ LFB_PLANNING_MANIFEST = (
 ONS_MANIFEST = ROOT / "data" / "external" / "ons" / "manifest.json"
 TFL_MANIFEST = ROOT / "data" / "external" / "tfl" / "manifest.json"
 OSM_MANIFEST = ROOT / "data" / "external" / "osm" / "manifest.json"
+REVIEWER_MANIFEST = ROOT / "data" / "reviewer-demo" / "manifest.json"
 RUNNER = ROOT / "scripts" / "run_scenario.py"
 
 
@@ -68,73 +74,8 @@ def atomic_write_json(path: Path, document: dict[str, Any]) -> None:
     os.replace(temporary, path)
 
 
-def manifest_entries(document: dict[str, Any]) -> list[dict[str, Any]]:
-    entries: list[dict[str, Any]] = []
-    for key in ("sources", "derived", "inputs", "outputs"):
-        value = document.get(key, [])
-        if isinstance(value, dict):
-            entries.append(value)
-        elif isinstance(value, list):
-            entries.extend(item for item in value if isinstance(item, dict))
-    return entries
-
-
 def verify_lineage(manifests: list[Path]) -> dict[str, Any]:
-    checked: dict[str, dict[str, Any]] = {}
-    manifest_errors: list[str] = []
-    for manifest_path in manifests:
-        if not manifest_path.is_file():
-            manifest_errors.append(f"Missing manifest: {relative(manifest_path)}")
-            continue
-        try:
-            document = load_json(manifest_path)
-        except (OSError, json.JSONDecodeError) as exc:
-            manifest_errors.append(f"Unreadable manifest {relative(manifest_path)}: {exc}")
-            continue
-        for entry in manifest_entries(document):
-            path_value = entry.get("local_path") or entry.get("path")
-            expected_hash = entry.get("sha256")
-            if not path_value or not expected_hash:
-                continue
-            path = ROOT / str(path_value)
-            key = str(path.resolve())
-            if key in checked:
-                continue
-            result: dict[str, Any] = {
-                "path": relative(path),
-                "exists": path.is_file(),
-                "checksum_matches": False,
-            }
-            if path.is_file():
-                actual_bytes = path.stat().st_size
-                actual_hash = sha256_file(path)
-                result.update(
-                    {
-                        "bytes": actual_bytes,
-                        "expected_bytes": entry.get("bytes"),
-                        "sha256": actual_hash,
-                        "checksum_matches": actual_hash == expected_hash,
-                        "size_matches": (
-                            entry.get("bytes") is None
-                            or actual_bytes == int(entry["bytes"])
-                        ),
-                    }
-                )
-            checked[key] = result
-    failures = [
-        item["path"]
-        for item in checked.values()
-        if not item["exists"]
-        or not item["checksum_matches"]
-        or not item.get("size_matches", True)
-    ]
-    return {
-        "status": "passed" if not manifest_errors and not failures else "failed",
-        "manifests": [relative(path) for path in manifests],
-        "checked_file_count": len(checked),
-        "manifest_errors": manifest_errors,
-        "failed_files": failures,
-    }
+    return verify_manifests(ROOT, manifests)
 
 
 def input_fingerprint(incident_path: Path, sites_path: Path) -> str:
@@ -180,9 +121,9 @@ def build_plan(
         TFL_MANIFEST,
         LFB_MANIFEST,
         LFB_PLANNING_MANIFEST,
+        OSM_MANIFEST,
+        REVIEWER_MANIFEST,
     ]
-    if OSM_MANIFEST.is_file():
-        lineage_manifests.append(OSM_MANIFEST)
     lineage = verify_lineage(lineage_manifests)
     errors = [*incident_errors, *site_errors]
     if lineage["status"] != "passed":

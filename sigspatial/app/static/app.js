@@ -63,14 +63,14 @@ async function api(path, options = {}) {
 }
 
 function number(value, digits = 0) {
-  return Number(value).toLocaleString(undefined, {
+  return Number(value).toLocaleString("en-GB", {
     minimumFractionDigits: digits,
     maximumFractionDigits: digits,
   });
 }
 
 function compact(value) {
-  return new Intl.NumberFormat(undefined, { notation: "compact", maximumFractionDigits: 1 }).format(value);
+  return new Intl.NumberFormat("en-GB", { notation: "compact", maximumFractionDigits: 1 }).format(value);
 }
 
 function showToast(message, isError = false) {
@@ -511,7 +511,7 @@ resetButton.addEventListener("click", async () => {
     $("#approval-note").value = "Protect visitors first and keep access to Somerset House clear.";
     contextButton.textContent = "1 · Prepare area data";
     assessmentButton.textContent = "2 · Run the assessment";
-    runButton.innerHTML = '<span class="run-button-icon" aria-hidden="true">▶</span>4 · Create response plan';
+    runButton.innerHTML = '<span class="run-button-icon" aria-hidden="true">▶</span>4 · Generate outputs';
     renderSession(response.session);
     showToast("New workflow ready.");
   } catch (error) {

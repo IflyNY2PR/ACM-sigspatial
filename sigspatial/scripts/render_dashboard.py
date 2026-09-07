@@ -25,14 +25,14 @@ DEFAULT_OUTPUT_DIR = ROOT / "outputs" / "lfb-136884-17082024"
 LAYER_SPECS: list[dict[str, Any]] = [
     {
         "id": "analysis_context",
-        "label": "2 km 分析上下文",
+        "label": "2 km analysis context",
         "fields": ["incident_id", "context_buffer_m"],
         "simplify": 0.000015,
         "default": True,
     },
     {
         "id": "lsoa_fire_planning_context",
-        "label": "LSOA 历史规划背景",
+        "label": "LSOA historical planning context",
         "fields": [
             "LSOA21CD",
             "LSOA21NM",
@@ -54,7 +54,7 @@ LAYER_SPECS: list[dict[str, Any]] = [
     },
     {
         "id": "grid",
-        "label": "500 m BNG 网格",
+        "label": "500 m BNG grid",
         "fields": [
             "grid_id",
             "grid_size_m",
@@ -66,7 +66,7 @@ LAYER_SPECS: list[dict[str, Any]] = [
     },
     {
         "id": "building_footprints",
-        "label": "相交建筑 footprint",
+        "label": "Intersecting building footprints",
         "fields": [
             "osm_type",
             "osm_id",
@@ -81,7 +81,7 @@ LAYER_SPECS: list[dict[str, Any]] = [
     },
     {
         "id": "landuse_overlap",
-        "label": "Land-use 几何重叠",
+        "label": "Land-use overlaps",
         "fields": [
             "osm_type",
             "osm_id",
@@ -96,7 +96,7 @@ LAYER_SPECS: list[dict[str, Any]] = [
     },
     {
         "id": "historical_lfb_fires",
-        "label": "事件前 LFB 火灾点",
+        "label": "LFB fires before the incident",
         "fields": [
             "incident_number",
             "date_of_call",
@@ -110,7 +110,7 @@ LAYER_SPECS: list[dict[str, Any]] = [
     },
     {
         "id": "incident",
-        "label": "事件分析代理范围",
+        "label": "Incident analysis proxy",
         "fields": [
             "incident_id",
             "title",
@@ -123,7 +123,7 @@ LAYER_SPECS: list[dict[str, Any]] = [
     },
     {
         "id": "response_site_candidates",
-        "label": "已验证响应地点",
+        "label": "Verified response sites",
         "fields": [
             "site_id",
             "name",
@@ -214,7 +214,7 @@ def main() -> int:
 
 
 HTML_TEMPLATE = r'''<!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -305,42 +305,42 @@ HTML_TEMPLATE = r'''<!doctype html>
       <div class="eyebrow">OASIS 2026 · FIRE-FIRST MVP</div>
       <h1 id="incident-title">GridGuard scenario</h1>
       <p class="subtitle" id="incident-meta"></p>
-      <div class="gate"><b>需人工确认 · 分析代理</b><span id="geometry-gate"></span></div>
+      <div class="gate"><b>Human review · Analysis proxy</b><span id="geometry-gate"></span></div>
       <div class="metrics">
-        <div class="metric"><strong id="m-buildings">—</strong><span>相交建筑 footprint<br>不代表受损建筑</span></div>
-        <div class="metric"><strong id="m-history">—</strong><span>范围内既往火灾<br>不代表未来概率</span></div>
-        <div class="metric"><strong id="m-population">—</strong><span>面积加权人口代理<br>不是现场人数</span></div>
-        <div class="metric"><strong id="m-grid">—</strong><span>固定 BNG 网格<br>可复现空间单元</span></div>
+        <div class="metric"><strong id="m-buildings">—</strong><span>Intersecting footprints<br>Geometric exposure, not damage</span></div>
+        <div class="metric"><strong id="m-history">—</strong><span>Prior fires in the area<br>Historical counts, not predictions</span></div>
+        <div class="metric"><strong id="m-population">—</strong><span>Area-weighted population<br>Screening estimate</span></div>
+        <div class="metric"><strong id="m-grid">—</strong><span>Fixed BNG grid<br>Reproducible spatial units</span></div>
       </div>
       <section class="section">
-        <div class="section-title">时间安全的 LSOA 背景 <em>NO LEAKAGE</em></div>
+        <div class="section-title">Historical LSOA context <em>NO LEAKAGE</em></div>
         <div class="window" id="fire-window"></div>
         <div id="lsoa-cards"></div>
         <p class="method" id="fire-method"></p>
       </section>
       <section class="section">
-        <div class="section-title">证据图层 <em>OFFLINE SVG</em></div>
+        <div class="section-title">Evidence layers <em>OFFLINE SVG</em></div>
         <div class="layers" id="layer-controls"></div>
       </section>
       <section class="section">
-        <div class="section-title">人机门禁 <em>HITL</em></div>
+        <div class="section-title">Human decision review <em>HITL</em></div>
         <p class="method" id="route-gate"></p>
-        <p class="method">本页用于核查证据与假设。批准分析代理不等于批准疏散范围、路线或调度建议。</p>
+        <p class="method">Review the evidence and assumptions here. Approving the analysis proxy does not approve an evacuation perimeter, route, or dispatch recommendation.</p>
       </section>
     </aside>
     <section class="map-panel" aria-label="GridGuard evidence map">
-      <div class="map-toolbar"><button class="map-button" id="reset-view" type="button">重置视图</button></div>
+      <div class="map-toolbar"><button class="map-button" id="reset-view" type="button">Reset view</button></div>
       <div class="north">N</div>
       <svg id="map" viewBox="0 0 1000 760" role="img" aria-label="Somerset House fire evidence map"><g id="viewport"></g></svg>
       <div class="tooltip" id="tooltip"></div>
       <div class="map-meta">
-        <div class="legend"><div class="legend-title">Primary dwelling 火灾年率 · 伦敦百分位</div><div class="ramp"><i style="background:#235660"></i><i style="background:#33857e"></i><i style="background:#d7a642"></i><i style="background:#ef754f"></i><i style="background:#f0445a"></i></div><div>低　　　　　　　　　　　　　　　高</div></div>
-        <div class="source"><strong>无底图证据视图</strong><br>LFB 50 m rounded points · ONS Census 2021 / LSOA21 · TfL PTAL<br>若加载 OSM 图层：<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors · ODbL</a><br>历史频率不是预测；建筑 footprint 不是结构状态</div>
+        <div class="legend"><div class="legend-title">Annual dwelling fire rate · London percentile</div><div class="ramp"><i style="background:#235660"></i><i style="background:#33857e"></i><i style="background:#d7a642"></i><i style="background:#ef754f"></i><i style="background:#f0445a"></i></div><div style="display:flex;justify-content:space-between;width:160px"><span>Low</span><span>High</span></div></div>
+        <div class="source"><strong>Basemap-free evidence view</strong><br>LFB 50 m rounded points · ONS Census 2021 / LSOA21 · TfL PTAL<br>When OSM layers are loaded: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors · ODbL</a><br>Historical frequency is not a prediction; footprints do not show structural condition</div>
       </div>
     </section>
   </main>
 </div>
-<noscript>此离线地图需要启用 JavaScript；结构化结果仍可在 summary.json 和 analysis.gpkg 中查看。</noscript>
+<noscript>This offline map requires JavaScript. Structured results are also available in summary.json and analysis.gpkg.</noscript>
 <script id="gridguard-data" type="application/json">__GRIDGUARD_PAYLOAD__</script>
 <script>
 (() => {
@@ -352,7 +352,7 @@ HTML_TEMPLATE = r'''<!doctype html>
   const svg = document.getElementById("map");
   const viewport = document.getElementById("viewport");
   const tooltip = document.getElementById("tooltip");
-  const fmt = new Intl.NumberFormat("zh-CN", {maximumFractionDigits: 1});
+  const fmt = new Intl.NumberFormat("en-GB", {maximumFractionDigits: 1});
   const pct = value => value == null ? "—" : `${(Number(value) * 100).toFixed(1)}%`;
   const num = value => value == null ? "—" : fmt.format(Number(value));
 
@@ -360,7 +360,7 @@ HTML_TEMPLATE = r'''<!doctype html>
   document.getElementById("incident-meta").textContent = `${summary.incident.incident_id} · ${summary.boroughs.join(" / ")} · ${summary.incident.valid_from}`;
   const basis = summary.incident.geometry_basis;
   document.getElementById("geometry-gate").textContent = basis.kind === "analytical_proxy"
-    ? `${basis.buffer_radius_m} m buffer 来自 LFB 观测点，不是实测火场边界或蔓延预测。`
+    ? `${basis.buffer_radius_m} m buffer around an LFB observation point, not a measured fire perimeter or spread prediction.`
     : `Geometry basis: ${basis.kind}.`;
   document.getElementById("m-buildings").textContent = num(summary.building_exposure.intersecting_footprint_count);
   document.getElementById("m-history").textContent = num(summary.fire_history?.prior_fire_count_in_analysis_polygon);
@@ -369,22 +369,22 @@ HTML_TEMPLATE = r'''<!doctype html>
   const route = summary.response_sites;
   document.getElementById("route-pill").textContent = route.routing_status === "disabled" ? "ROUTING OFF" : "ROUTE GATE PASSED";
   document.getElementById("route-gate").textContent = route.routing_status === "disabled"
-    ? `路由已禁用：${route.routing_block_reason}`
-    : "地点输入达到最低验证门槛；本原型仍未生成可用于行动的路线。";
+    ? `Routing disabled: ${route.routing_block_reason}`
+    : "Site inputs meet the minimum validation checks; this prototype has not generated operational routes.";
 
   const planning = summary.social_and_access.historical_fire_planning_context;
   const cards = document.getElementById("lsoa-cards");
   if (planning?.available) {
-    document.getElementById("fire-window").innerHTML = `<strong>${planning.start_year}–${planning.end_year}</strong> · ${planning.complete_year_count} 个事件前完整年份<br>${planning.context_lsoa_count} 个上下文 LSOA`;
-    document.getElementById("fire-method").textContent = `${planning.method} 80th percentile 仅为可调审核提示。`;
+    document.getElementById("fire-window").innerHTML = `<strong>${planning.start_year}–${planning.end_year}</strong> · ${planning.complete_year_count} complete years before the incident<br>${planning.context_lsoa_count} LSOAs in the context area`;
+    document.getElementById("fire-method").textContent = `${planning.method} The 80th percentile is an adjustable review threshold.`;
     for (const row of planning.incident_lsoa_context) {
       const card = document.createElement("div"); card.className = "lsoa-card";
       const title = document.createElement("b"); title.textContent = `${row.LSOA21NM} · ${row.LSOA21CD}`; card.appendChild(title);
       const lines = [
-        ["Primary dwelling 年率", `${num(row.primary_dwelling_fire_annual_rate_per_1000)} / 千人`],
-        ["伦敦年率百分位", pct(row.primary_dwelling_fire_rate_percentile)],
-        ["全火灾密度百分位", pct(row.all_fire_density_percentile)],
-        ["无车家庭 share 百分位", pct(row.no_car_households_share_percentile)]
+        ["Annual dwelling fire rate", `${num(row.primary_dwelling_fire_annual_rate_per_1000)} / 1,000`],
+        ["London annual-rate percentile", pct(row.primary_dwelling_fire_rate_percentile)],
+        ["All-fire density percentile", pct(row.all_fire_density_percentile)],
+        ["No-car household share percentile", pct(row.no_car_households_share_percentile)]
       ];
       for (const [label, value] of lines) {
         const line = document.createElement("div"); line.className = "row";
@@ -395,7 +395,7 @@ HTML_TEMPLATE = r'''<!doctype html>
       cards.appendChild(card);
     }
   } else {
-    document.getElementById("fire-window").textContent = planning?.reason || "未提供 LSOA 历史背景。";
+    document.getElementById("fire-window").textContent = planning?.reason || "No historical LSOA context provided.";
     document.getElementById("fire-method").textContent = "";
   }
 
@@ -440,14 +440,14 @@ HTML_TEMPLATE = r'''<!doctype html>
     return {fill:"none",stroke:"#fff","stroke-width":"1"};
   }
   function tooltipText(layerId, p) {
-    const yes = value => value ? "是" : "否";
-    if (layerId === "lsoa_fire_planning_context") return `${p.LSOA21NM} · ${p.LSOA21CD}\n${p.fire_context_start_year}–${p.fire_context_end_year} 全火灾：${num(p.total_fire_incidents)}\nPrimary dwelling：${num(p.primary_dwelling_fire_incidents)}\nDwelling 年率：${num(p.primary_dwelling_fire_annual_rate_per_1000)} / 千人\nDwelling 年率百分位：${pct(p.primary_dwelling_fire_rate_percentile)}\n残障 share 百分位：${pct(p.disabled_share_percentile)}\n无车家庭 share 百分位：${pct(p.no_car_households_share_percentile)}\n高 fire + vulnerability 提示：${yes(p.high_fire_and_any_vulnerability_context_flag)}`;
-    if (layerId === "historical_lfb_fires") return `${p.fire_class || "Fire"} · ${p.date_of_call || ""}\n${p.property_category || ""}\n分析代理内：${yes(p.inside_analysis_polygon)}\nLFB 50 m rounded point`;
-    if (layerId === "incident") return `事件分析代理范围\n${p.proxy_buffer_radius_m || "—"} m buffer\n不是实测火场边界`;
-    if (layerId === "building_footprints") return `建筑 footprint 几何重叠\n重叠面积：${num(p.overlap_area_m2)} m²\n${p.osm_id ? `OSM ${p.osm_type} ${p.osm_id}` : "来源见 run-manifest"}\n不代表占用、损坏或结构状态`;
-    if (layerId === "grid") return `${p.grid_id}\n事件范围 overlap：${pct(p.incident_overlap_share)}`;
-    if (layerId === "analysis_context") return `${num(p.context_buffer_m)} m 分析上下文`;
-    if (layerId === "landuse_overlap") return `Land/surface: ${p.fclass || "unknown"}\n${p.osm_id ? `OSM ${p.osm_type} ${p.osm_id}` : "来源见 run-manifest"}`;
+    const yes = value => value ? "Yes" : "No";
+    if (layerId === "lsoa_fire_planning_context") return `${p.LSOA21NM} · ${p.LSOA21CD}\nAll fires (${p.fire_context_start_year}–${p.fire_context_end_year}): ${num(p.total_fire_incidents)}\nPrimary dwelling fires: ${num(p.primary_dwelling_fire_incidents)}\nAnnual dwelling fire rate: ${num(p.primary_dwelling_fire_annual_rate_per_1000)} / 1,000\nDwelling fire rate percentile: ${pct(p.primary_dwelling_fire_rate_percentile)}\nDisabled residents share percentile: ${pct(p.disabled_share_percentile)}\nNo-car household share percentile: ${pct(p.no_car_households_share_percentile)}\nHigh fire + vulnerability flag: ${yes(p.high_fire_and_any_vulnerability_context_flag)}`;
+    if (layerId === "historical_lfb_fires") return `${p.fire_class || "Fire"} · ${p.date_of_call || ""}\n${p.property_category || ""}\nInside analysis proxy: ${yes(p.inside_analysis_polygon)}\nLFB 50 m rounded point`;
+    if (layerId === "incident") return `Incident analysis proxy\n${p.proxy_buffer_radius_m || "—"} m buffer\nNot a measured fire perimeter`;
+    if (layerId === "building_footprints") return `Building footprint overlap\nOverlap area: ${num(p.overlap_area_m2)} m²\n${p.osm_id ? `OSM ${p.osm_type} ${p.osm_id}` : "See run-manifest for the source"}\nDoes not measure occupancy, damage, or structural condition`;
+    if (layerId === "grid") return `${p.grid_id}\nIncident area overlap: ${pct(p.incident_overlap_share)}`;
+    if (layerId === "analysis_context") return `${num(p.context_buffer_m)} m analysis context`;
+    if (layerId === "landuse_overlap") return `Land/surface: ${p.fclass || "unknown"}\n${p.osm_id ? `OSM ${p.osm_type} ${p.osm_id}` : "See run-manifest for the source"}`;
     if (layerId === "response_site_candidates") return `${p.name || p.site_id}\nDeclared capacity: ${num(p.declared_capacity)}`;
     return layerId;
   }

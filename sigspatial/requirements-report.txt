@@ -1,0 +1,4 @@
+reportlab>=5,<6
+pdfplumber>=0.11,<1
+pypdf>=6,<7
+matplotlib>=3.9,<4

@@ -1,76 +1,77 @@
-# GridGuard 场景简报
+# GridGuard scenario brief
 
-> **空间范围门禁：下列 polygon 是从观测点生成的分析代理，不是实测火场边界或蔓延预测。**
+> **Spatial scope review: the polygon below is an analytical proxy generated from an observed point, not a measured fire perimeter or spread prediction.**
 
-生成时间：2026-09-04T08:15:42+00:00  
-事件：`lfb-136884-17082024` — Historical Somerset House fire exposure-screening example
+Generated: 2026-09-06T11:17:44+00:00
 
-## 空间范围
+Incident: `lfb-136884-17082024` — Historical Somerset House fire exposure-screening example
 
-- 类型：`fire`；状态：`resolved`；来源记录置信度：1.00
-- 分析 polygon：0.196 km²；上下文 buffer：2,000 m
-- Polygon 来源：`analytical_proxy`；Euclidean 250 m buffer in EPSG:27700 around the LFB-published 50 m rounded incident point.
-- 固定 BNG 对齐网格：77 个 500 m × 500 m cell
-- 相交 borough：Westminster
+## Spatial scope
 
-## 暴露筛查
+- Hazard: `fire`; status: `resolved`; source-record confidence: 1.00
+- Analysis polygon: 0.196 km²; context buffer: 2,000 m
+- Polygon basis: `analytical_proxy`; Euclidean 250 m buffer in EPSG:27700 around the LFB-published 50 m rounded incident point.
+- Fixed BNG-aligned grid: 77 cells of 500 m × 500 m
+- Intersecting boroughs: Westminster
 
-- 建筑 footprint：78 个相交，裁剪面积 60,346.1 m²；来源为 OpenStreetMap context snapshot。这里只表示几何暴露，不代表损坏、占用人数或结构风险。
-- Land/surface：11 个 feature；来源为 OpenStreetMap context snapshot，不进入综合评分。
-- OSM attribution: © OpenStreetMap contributors；数据许可 ODbL 1.0。
+## Exposure screening
 
-主要 land-use 几何重叠：
+- Building footprints: 78 intersecting features, with 60,346.1 m² of clipped area; source: OpenStreetMap context snapshot. This measures geometric exposure, not damage, occupancy, or structural risk.
+- Land/surface: 11 features; source: OpenStreetMap context snapshot; excluded from composite scoring.
+- OSM attribution: © OpenStreetMap contributors; licensed under ODbL 1.0.
 
-- `natural:water`：63,783.7 m² (32.5% of incident area)
-- `leisure:park`：2,757.8 m² (1.4% of incident area)
-- `landuse:religious`：1,904.0 m² (1.0% of incident area)
-- `landuse:retail`：892.1 m² (0.5% of incident area)
-- `landuse:cemetery`：731.7 m² (0.4% of incident area)
+Largest land-use overlaps:
 
-## 社会与交通代理量
+- `natural:water`: 63,783.7 m² (32.5% of incident area)
+- `leisure:park`: 2,757.8 m² (1.4% of incident area)
+- `landuse:religious`: 1,904.0 m² (1.0% of incident area)
+- `landuse:retail`: 892.1 m² (0.5% of incident area)
+- `landuse:cemetery`: 731.7 m² (0.4% of incident area)
 
-共有 2 个 LSOA 与事件 polygon 正面积相交；London geography 覆盖事件面积 69.29%。
+## Social and transport proxies
 
-- 面积加权人口代理：582.9
-- 0–14 岁代理：48.6
-- 65 岁以上代理：62.0
-- 残障人口代理：75.4
-- 无车家庭代理：279.0
-- 面积加权 PTAL accessibility index：78.694
+The incident polygon has positive-area intersections with 2 LSOAs; the London geography covers 69.29% of the incident area.
 
-以上人口数均是假设 LSOA 内均匀分布的 area-weighted screening proxy，不是实际受影响人数。
+- Area-weighted population proxy: 582.9
+- Children aged 0–14 proxy: 48.6
+- Adults aged 65+ proxy: 62.0
+- Disabled residents proxy: 75.4
+- Households without a car proxy: 279.0
+- Area-weighted PTAL accessibility index: 78.694
 
-
-## LFB 历史火灾上下文
-
-- 有效窗口：2022-08-17T11:59:27 至 2024-08-17T11:59:27（结束时刻不含）
-- 上下文内既往火灾：1,267；分析 polygon 内：14
-- 分类：Secondary Fire 674、Primary Fire 593
-- 首泵到场时间中位数：274.0 秒
-
-这些是历史出勤记录的描述性计数，不是未来概率、实时火势或因果风险评分。
+These counts are area-weighted screening proxies assuming a uniform distribution within each LSOA, not actual affected population counts.
 
 
+## LFB historical fire context
 
-## LSOA 历史规划背景
+- Effective window: 2022-08-17T11:59:27 to 2024-08-17T11:59:27 (exclusive end)
+- Prior fires in the context area: 1,267; within the analysis polygon: 14
+- Classes: Secondary Fire 674, Primary Fire 593
+- Median first-pump attendance time: 274.0 seconds
 
-- 时间安全窗口：2021–2023，只使用事件年份之前的完整年份
-- 上下文相交 LSOA：97
-- 百分位阈值提示：80%；它只是透明筛查提示，不是风险等级
-
-- `E01004734` Westminster 018A：完整窗口火灾 112，其中 primary dwelling 4；dwelling 年率 0.788/千人，伦敦百分位 75.6%
-- `E01004735` Westminster 018B：完整窗口火灾 90，其中 primary dwelling 7；dwelling 年率 1.155/千人，伦敦百分位 91.6%
-
-这里同时保留原始计数、面积和 Census 2021 人口分母，不生成加权综合分数。
+These descriptive counts summarize historical attendance records, not future probabilities, live fire conditions, or causal risk scores.
 
 
-## 人机决策门禁
 
-- 响应地点输入：0；可用于运营建议：0
-- 路由状态：`disabled`
-- 原因：No verified, open response site with declared capacity is available.
+## LSOA historical planning context
 
-## 警告与限制
+- Leakage-free window: 2021–2023, using only complete years before the incident year
+- LSOAs intersecting the context area: 97
+- Percentile threshold: 80%; a transparent screening flag, not a risk category
+
+- `E01004734` Westminster 018A: 112 fires over the complete window, including 4 primary dwelling fires; annual dwelling fire rate 0.788 per 1,000 residents, London percentile 75.6%
+- `E01004735` Westminster 018B: 90 fires over the complete window, including 7 primary dwelling fires; annual dwelling fire rate 1.155 per 1,000 residents, London percentile 91.6%
+
+Raw counts, areas, and Census 2021 population denominators are retained separately; no weighted composite score is calculated here.
+
+
+## Human decision review
+
+- Response-site inputs: 0; operationally actionable: 0
+- Routing status: `disabled`
+- Reason: No verified, open response site with declared capacity is available.
+
+## Warnings and limitations
 
 - Incident polygon is an analytical proxy, not an observed hazard extent.
 - No response sites were supplied; operational shelter/routing recommendations are disabled.
@@ -81,6 +82,6 @@
 - LFB incident points use published 50 m rounded coordinates; boundary-edge assignments and short distances are approximate.
 - OSM buildings and tagged land/surface features reflect the retrieval-time map, not necessarily the event-date inventory; volunteered-data completeness and tagging are not guaranteed.
 
-- 本结果是研究/规划原型，不可用于真实应急调度。
-- 水体不是洪水风险，footprint 不是结构脆弱性，直线距离不是可通行路线。
-- 详细字段、图层和 lineage 见 `analysis.gpkg`、`summary.json` 与 `run-manifest.json`。
+- This research and planning prototype is not intended for real emergency dispatch.
+- Water bodies do not measure flood risk; footprints do not measure structural vulnerability; straight-line distances are not traversable routes.
+- Detailed fields, layers, and data lineage are available in `analysis.gpkg`, `summary.json`, and `run-manifest.json`.

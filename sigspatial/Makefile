@@ -1,81 +1,59 @@
-.PHONY: data tfl-data census-data lfb-data osm-data fire-baseline fire-scenario audit scenario agent-plan agent-web frontend-check dashboard demo resilience-demo legacy-fire-demo demo-audio demo-kit demo-video synthetic-demo test verify release
+PYTHON ?= python3
+NODE ?= node
+.PHONY: demo resilience-demo agent-web test verify frontend-check release audit data census-data tfl-data lfb-data osm-data fire-baseline fire-scenario scenario agent-plan dashboard legacy-fire-demo synthetic-demo
 
-data:
-	python3 scripts/fetch_tfl_ptal.py
-	python3 scripts/fetch_p0_data.py
-	python3 scripts/fetch_lfb_data.py
-	python3 scripts/build_lfb_fire_baseline.py
-	python3 scripts/fetch_osm_context.py
-
-census-data:
-	python3 scripts/fetch_tfl_ptal.py
-	python3 scripts/fetch_p0_data.py
-
-tfl-data:
-	python3 scripts/fetch_tfl_ptal.py
-
-osm-data:
-	python3 scripts/fetch_osm_context.py
-
-lfb-data:
-	python3 scripts/fetch_lfb_data.py
-	python3 scripts/build_lfb_fire_baseline.py
-
-fire-baseline:
-	python3 scripts/build_lfb_fire_baseline.py
-
-fire-scenario:
-	python3 scripts/build_lfb_fire_scenario.py
-
-audit:
-	python3 scripts/audit_data.py
-
-scenario:
-	python3 scripts/validate_scenario.py
-
-agent-plan:
-	python3 scripts/gridguard_agent.py plan
+demo resilience-demo:
+	$(PYTHON) scripts/run_resilience_demo.py
 
 agent-web:
-	python3 app/server.py
-
-frontend-check:
-	mkdir -p outputs/frontend-check
-	CLANG_MODULE_CACHE_PATH=outputs/frontend-check/clang-module-cache clang \
-		-fobjc-arc -framework Foundation -framework JavaScriptCore \
-		scripts/check_javascript_syntax.m -o outputs/frontend-check/check-js
-	outputs/frontend-check/check-js app/static/app.js
-
-demo: resilience-demo
-
-resilience-demo:
-	python3 scripts/run_resilience_demo.py
-
-legacy-fire-demo:
-	python3 scripts/run_scenario.py
-
-demo-audio:
-	python3 scripts/build_demo_narration.py
-
-demo-kit:
-	python3 scripts/build_demo_kit.py
-
-demo-video:
-	python3 scripts/build_demo_video.py
-
-dashboard:
-	python3 scripts/render_dashboard.py
-
-synthetic-demo:
-	python3 scripts/run_scenario.py \
-		--incident data/scenarios/synthetic-kings-cross-incident.geojson \
-		--sites data/scenarios/synthetic-kings-cross-response-sites.geojson \
-		--output-dir outputs/syn-kx-transport-001
+	$(PYTHON) app/server.py
 
 test:
-	python3 -m unittest discover -s tests -v
+	$(PYTHON) -m unittest discover -s tests -v
 
-verify: audit scenario resilience-demo agent-plan test frontend-check
+frontend-check:
+	$(NODE) --check app/static/app.js
+
+audit:
+	$(PYTHON) scripts/check_reviewer_release.py
+
+verify: demo test frontend-check audit
 
 release: verify
-	python3 scripts/build_release.py
+	$(PYTHON) scripts/build_release.py
+
+data: census-data lfb-data osm-data
+
+census-data: tfl-data
+	$(PYTHON) scripts/fetch_p0_data.py
+
+tfl-data:
+	$(PYTHON) scripts/fetch_tfl_ptal.py
+
+lfb-data:
+	$(PYTHON) scripts/fetch_lfb_data.py
+	$(PYTHON) scripts/build_lfb_fire_baseline.py
+
+osm-data:
+	$(PYTHON) scripts/fetch_osm_context.py
+
+fire-baseline:
+	$(PYTHON) scripts/build_lfb_fire_baseline.py
+
+fire-scenario:
+	$(PYTHON) scripts/build_lfb_fire_scenario.py
+
+scenario:
+	$(PYTHON) scripts/validate_scenario.py
+
+agent-plan:
+	$(PYTHON) scripts/gridguard_agent.py plan
+
+dashboard:
+	$(PYTHON) scripts/render_dashboard.py
+
+legacy-fire-demo:
+	$(PYTHON) scripts/run_scenario.py
+
+synthetic-demo:
+	$(PYTHON) scripts/run_scenario.py --incident data/scenarios/synthetic-kings-cross-incident.geojson --sites data/scenarios/synthetic-kings-cross-response-sites.geojson --output-dir outputs/syn-kx-transport-001

@@ -1,19 +1,60 @@
-# ACM SIGSPATIAL data workspace
+# GridGuard — flags
 
-用于整理 ACM SIGSPATIAL 项目的全球环境与社会活动数据、来源元数据、按需下载脚本和可复现预览图。
+GridGuard is a human-in-the-loop GeoAI agent for the [OASIS 2026 Student Challenge](https://rsvp.withgoogle.com/events/oasis-2026/). The complete Somerset House, London demonstration turns local spatial evidence and a human planning decision into multi-hazard scores, response levels, road routes, hub assignments, resources and an interactive map.
 
-## 数据目录
+## Reviewer quickstart
 
-| 主题 | 数据 | 时间范围 | 本仓库存储方式 |
-|---|---|---|---|
-| Natural background | SoilGrids 2.0、WSF3D v0.2、G3P v1.12 | 静态产品；地下水为 2002-04 至 2023-09 | 元数据和按需下载脚本 |
-| Society data | NPP-VIIRS-like NTL Data Version 2 | 当前包含 2020、2021 年年度产品 | Git LFS 压缩包、元数据和预览图 |
+From the repository root, run:
 
-详细说明：
+```bash
+cd sigspatial
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install -r requirements.txt
+python3 scripts/run_resilience_demo.py
+python3 app/server.py
+```
 
-- [`dataset/soil+building+groundwater`](dataset/soil+building+groundwater/README.md)
-- [`dataset/society-data`](dataset/society-data/README.md)
+Open <http://127.0.0.1:8765> and follow the four numbered buttons. The bundled demonstration includes the compact spatial inputs needed for a complete run; no large dataset downloads are required. The four deterministic stages work without an AI API key. A configured Qwen key enables the agent's explanations and chat.
 
-> 大型数据文件由 Git LFS 管理。普通浏览和稀疏检出不会自动解压 GeoTIFF。
+## Start reviewing
 
-DDL: 2026-09-04
+- [Operator guide](sigspatial/docs/operator-guide.md): exact frontend instructions, controls and troubleshooting.
+- [Complete frontend example](sigspatial/docs/full-frontend-demo.md): one decision and its expected outputs.
+- [Application README](sigspatial/README.md): architecture, API and repository layout.
+- [Final four-page paper](sigspatial/submission/GridGuard.pdf) and [editable manuscript and architecture figures](sigspatial/submission/README.md).
+- [Reference result map](sigspatial/outputs/resilience-demo/dashboard.html): download or open locally; GitHub does not execute HTML.
+- [Reference response plan](sigspatial/outputs/resilience-demo/response-plan.json) and [action guide](sigspatial/outputs/resilience-demo/action-guide.md).
+- [Workflow coverage](sigspatial/docs/workflow-audit.md) and [data roles](sigspatial/docs/data-audit.md).
+- [Validation record](sigspatial/docs/reviewer-validation.md): executed tests, reproduction checks and verification scope.
+
+The reference decision, **Protect people first + Somerset House + Balanced**, produces **Level 3**, four routes, 361 assigned people, six resource types, three protected facilities and eight result files.
+
+## Agent and human responsibilities
+
+The browser runs four backend stages: prepare spatial context, assess vulnerability, record the human decision, and generate the response package. GeoPandas and NetworkX perform the spatial calculations. The Qwen agent uses nine read-only tools to explain the current session and its evidence. The user chooses the objective, priority place and planning style.
+
+To enable chat, configure the server environment before starting it:
+
+```bash
+export GRIDGUARD_PROVIDER=qwen
+export QWEN_API_KEY="YOUR_API_KEY"
+export QWEN_BASE_URL="https://YOUR_WORKSPACE_ID.cn-beijing.maas.aliyuncs.com/compatible-mode/v1"
+export QWEN_MODEL="qwen3.8-max"
+python3 app/server.py
+```
+
+Use an endpoint and model enabled for your own provider account. Keys belong in the server environment.
+
+## Repository layout
+
+| Directory | Contents |
+| --- | --- |
+| `sigspatial/` | Runnable application, compact case data, documentation, tests and reference outputs |
+| `dataset/` | Optional background dataset catalogs, previews, download helpers and retained source archives |
+
+The global nighttime-light, soil, building and groundwater products under [dataset](dataset/README.md) are optional research background. They are not prerequisites for the London demo. Existing source ZIP archives and their Git LFS tracking are retained.
+
+## Data and license
+
+The London demonstration combines published LFB, ONS, TfL and OSM snapshots with local case inputs and declared exercise assumptions. Soil values, hazard intensities, hub capacities, resource inventories and protected assets are exercise configuration. See [third-party data attribution](sigspatial/THIRD_PARTY_DATA.md). The software is released under the [MIT License](sigspatial/LICENSE); third-party data retain their own terms.

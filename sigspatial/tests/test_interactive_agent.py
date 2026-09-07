@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import tempfile
@@ -23,6 +24,7 @@ from app.agent_runtime import (
     context_snapshot,
 )
 from app.server import GridGuardHTTPServer
+from app.lineage import verify_manifests
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -46,6 +48,83 @@ class FakeProvider:
         return self.responses.pop(0)
 
 
+class BundledLineageTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.directory = tempfile.TemporaryDirectory(prefix="gridguard-lineage-")
+        self.addCleanup(self.directory.cleanup)
+        self.root = Path(self.directory.name)
+        self.derived = self.root / "derived.bin"
+        self.derived.write_bytes(b"verified derived input")
+        self.source = self.root / "raw.bin"
+        self.source_content = b"original source download"
+        self.manifest = self.root / "manifest.json"
+        self.document = {
+            "sources": [{"path": "raw.bin", "sha256": hashlib.sha256(self.source_content).hexdigest(), "bytes": len(self.source_content)}],
+            "derived": [{"path": "derived.bin", "sha256": hashlib.sha256(self.derived.read_bytes()).hexdigest(), "bytes": self.derived.stat().st_size}],
+        }
+        self.manifest.write_text(json.dumps(self.document), encoding="utf-8")
+
+    def test_omitted_source_is_not_counted_as_verified(self) -> None:
+        result = verify_manifests(self.root, [self.manifest])
+        self.assertEqual(result["status"], "passed")
+        self.assertEqual(result["checked_file_count"], 1)
+        self.assertEqual(result["verified_file_count"], 1)
+        self.assertEqual(result["omitted_sources_count"], 1)
+        self.assertIsNone(result["omitted_sources"][0]["checksum_matches"])
+
+    def test_missing_derived_input_fails_without_skipping(self) -> None:
+        self.derived.unlink()
+        result = verify_manifests(self.root, [self.manifest])
+        self.assertEqual(result["status"], "failed")
+        self.assertEqual(result["failed_files"], ["derived.bin"])
+        self.assertEqual(result["checked_file_count"], 0)
+        self.assertEqual(result["verified_file_count"], 0)
+
+    def test_modified_derived_input_fails(self) -> None:
+        self.derived.write_bytes(b"modified derived input")
+        result = verify_manifests(self.root, [self.manifest])
+        self.assertEqual(result["status"], "failed")
+        self.assertEqual(result["failed_files"], ["derived.bin"])
+
+    def test_source_is_verified_when_present_and_modified_source_fails(self) -> None:
+        self.source.write_bytes(self.source_content)
+        result = verify_manifests(self.root, [self.manifest])
+        self.assertEqual(result["status"], "passed")
+        self.assertEqual(result["verified_file_count"], 2)
+        self.assertEqual(result["omitted_sources_count"], 0)
+        self.source.write_bytes(b"modified source")
+        result = verify_manifests(self.root, [self.manifest])
+        self.assertEqual(result["status"], "failed")
+        self.assertEqual(result["failed_files"], ["raw.bin"])
+
+    def test_reviewer_inputs_are_required_and_resolved_from_their_manifest(self) -> None:
+        directory = self.root / "data" / "reviewer-demo"
+        directory.mkdir(parents=True)
+        scenario = self.root / "scenario.json"
+        scenario.write_text("{}", encoding="utf-8")
+        input_path = directory / "input.bin"
+        input_path.write_bytes(b"compact input")
+        manifest = directory / "manifest.json"
+        manifest.write_text(json.dumps({
+            "inputs": [{"path": "input.bin", "sha256": hashlib.sha256(input_path.read_bytes()).hexdigest()}],
+            "scenario_assumptions": "scenario.json",
+            "scenario_config_sha256": hashlib.sha256(scenario.read_bytes()).hexdigest(),
+        }), encoding="utf-8")
+        result = verify_manifests(self.root, [manifest])
+        self.assertEqual(result["status"], "passed")
+        self.assertEqual(result["verified_file_count"], 2)
+        input_path.unlink()
+        result = verify_manifests(self.root, [manifest])
+        self.assertEqual(result["status"], "failed")
+        self.assertEqual(result["failed_files"], ["data/reviewer-demo/input.bin"])
+        self.assertEqual(result["omitted_sources_count"], 0)
+
+    def test_missing_manifest_fails(self) -> None:
+        result = verify_manifests(self.root, [self.root / "missing.json"])
+        self.assertEqual(result["status"], "failed")
+        self.assertEqual(len(result["manifest_errors"]), 1)
+
+
 class InteractiveAgentTests(unittest.TestCase):
     def test_context_is_grounded_in_current_artifacts(self) -> None:
         context = context_snapshot()
@@ -54,11 +133,18 @@ class InteractiveAgentTests(unittest.TestCase):
         self.assertEqual(context["overview"]["building_footprints_intersecting"], 78)
         self.assertEqual(context["agent"]["status"], "awaiting_human_approval")
 
-    def test_lineage_tool_recomputes_all_manifest_hashes(self) -> None:
+    def test_lineage_tool_verifies_bundled_inputs_and_reports_omitted_sources(self) -> None:
         result = GridGuardTools().verify_lineage()
         self.assertEqual(result["status"], "passed")
-        self.assertEqual(result["manifest_count"], 5)
-        self.assertEqual(result["checked_file_count"], 19)
+        self.assertEqual(result["manifest_count"], 6)
+        self.assertGreaterEqual(result["checked_file_count"], 24)
+        self.assertEqual(result["checked_file_count"], result["verified_file_count"])
+        self.assertEqual(result["checked_file_count"] + result["omitted_sources_count"], 31)
+        self.assertIn("required reviewer inputs", result["verification_scope"])
+        for source in result["omitted_sources"]:
+            self.assertFalse((ROOT / source["path"]).exists())
+            self.assertEqual(source["status"], "not_bundled")
+            self.assertIsNone(source["checksum_matches"])
         self.assertEqual(result["failure_count"], 0)
 
     def test_fire_exposure_profile_combines_workflow_inputs(self) -> None:
@@ -94,6 +180,7 @@ class InteractiveAgentTests(unittest.TestCase):
         )
         agent = GridGuardAgent(provider)
         response = agent.chat("Summarize the evidence", "session123")
+        self.assertIn("Always answer in English", provider.requests[0][0][0]["content"])
         self.assertEqual(response["answer"], "Grounded answer.")
         self.assertEqual(response["tool_trace"][0]["tool"], "get_incident_overview")
         second_messages = provider.requests[1][0]

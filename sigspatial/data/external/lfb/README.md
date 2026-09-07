@@ -1,7 +1,10 @@
 # London Fire Brigade incident data
 
-This directory contains the pinned official inputs and privacy-minimised fire
-products used by GridGuard. Machine-readable hashes, row counts, licensing and
+This directory documents the pinned official inputs and privacy-minimised fire
+products used to prepare GridGuard. The reviewer release retains source
+manifests; it does not require the complete source workbooks or London-wide
+derived files. The default workflow reads the compact historical subset in
+`data/reviewer-demo/`. Machine-readable source hashes, row counts, licensing and
 processing details are in `manifest.json`.
 The LSOA planning-panel lineage and explicit ranking parameters are in
 `planning-context-manifest.json`.
@@ -19,7 +22,10 @@ The LSOA planning-panel lineage and explicit ranking parameters are in
 The raw resource URL is mutable. `scripts/fetch_lfb_data.py` pins the reviewed
 byte lengths and SHA-256 values and stops on change.
 
-## Derived products
+## Full-source derived products
+
+The following products describe the original full-data preparation. They are
+optional for the reviewer release and may not be present in this directory.
 
 - `derived/lfb_fires_2018_onwards.gpkg`, layer `fire_incidents`: records where
   `IncidentGroup == "Fire"`, represented by the published 50 m rounded BNG
@@ -52,6 +58,7 @@ without fabricating a UTC offset.
 - The 2026 period is partial through July.
 - A 50 m rounded point can change small-area assignment near a boundary.
 
-Regenerate source products with `python3 scripts/fetch_lfb_data.py`, then run
+From the `sigspatial/` application directory, regenerate source products with
+`python3 scripts/fetch_lfb_data.py`, then run
 `python3 scripts/build_lfb_fire_baseline.py`; use `--offline` on the fetch step
 to require the cached pinned sources.

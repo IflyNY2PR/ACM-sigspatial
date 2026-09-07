@@ -1,8 +1,11 @@
 # OpenStreetMap demo context
 
-This directory is populated by `scripts/fetch_osm_context.py`. It contains a
-small Overpass snapshot for the bundled Somerset House and synthetic King's
-Cross fixtures, not a London-wide extract.
+This directory retains source metadata and a small Overpass snapshot for the
+Somerset House and King's Cross fixture areas, not a London-wide extract.
+The complete reviewer workflow reads the compact building and surface subset
+in `data/reviewer-demo/osm-context.gpkg`. A fresh network download is optional.
+
+From the `sigspatial/` application directory, source preparation uses:
 
 ```bash
 # Reuse and verify an existing cache; no network request when complete.

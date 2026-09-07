@@ -1,24 +1,31 @@
 # ONS / Nomis P0 data
 
-This directory contains the official 2021 geography and social-vulnerability
-inputs used by the GridGuard OASIS 2026 prototype. The canonical geography is
-the set of 4,994 Greater London LSOA21 identifiers in `data/ptal.csv`, including
+This directory documents the official 2021 geography and social-vulnerability
+inputs used to prepare GridGuard. The reviewer release retains source
+manifests and loads compact case extracts from `data/reviewer-demo/`; national
+Census archives and full London products are optional. The canonical geography is
+the set of 4,994 Greater London LSOA21 identifiers in `data/external/tfl/derived/london_lsoa_ptal_2023.csv`, including
 the six City of London areas absent from Metropolitan Police crime data.
 
 ## Reproduce
 
-From the repository root, with network access:
+For optional full-source preparation, run from the `sigspatial/` application
+directory with network access:
 
 ```bash
+python3 scripts/fetch_tfl_ptal.py
 python3 scripts/fetch_p0_data.py
-python3 scripts/audit_data.py
+python3 -m unittest discover -s tests -p test_p0_data.py -v
 ```
 
 Use `--force` only when deliberately replacing the three cached Census ZIPs.
 Their expected byte sizes and SHA-256 hashes are pinned in the fetch script so
 an upstream change fails closed and can be reviewed.
 
-## Outputs
+## Full-source outputs
+
+The original preparation produces the files below. These full London products
+are not prerequisites for the compact bundled demonstration.
 
 | File | Rows | Purpose |
 | --- | ---: | --- |
@@ -27,9 +34,9 @@ an upstream change fails closed and can be reviewed.
 | `derived/london_census_2021_vulnerability.csv` | 4,994 | Census counts and proportions for age, disability and households without a car/van |
 | `manifest.json` | — | URLs, item IDs, retrieval timestamps, licences, checksums, lineage and QA results |
 
-The raw directory caches the national Nomis bulk ZIPs for TS007A, TS038 and
-TS045. Only their LSOA members and only the canonical London rows enter the
-derived table.
+When full-source preparation is run, the raw directory caches the national
+Nomis bulk ZIPs for TS007A, TS038 and TS045. Only their LSOA members and only
+the canonical London rows enter the derived table.
 
 ## Vulnerability fields
 
@@ -56,8 +63,8 @@ people; proportions should be used for comparing local concentration.
 - `X`: irregular/fragmented; a separate allocation method is required.
 
 London has 4,659 `U` rows, 313 `S` relationships and 44 `M` relationships in
-this file; there are no `X` records. The 2021 layer intersects 99.93% of the
-bundled borough polygon area. The remaining 2.16 km² symmetric difference is a
+this file; there are no `X` records. During original preparation, the 2021 layer intersected 99.93% of the
+local borough polygon area. The remaining 2.16 km² symmetric difference was a
 boundary-vintage/generalisation difference, not missing LSOAs.
 
 The PTAL source contains one name typo for `E01000084`

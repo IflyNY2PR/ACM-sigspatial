@@ -106,7 +106,7 @@ class DashboardAndAgentTests(unittest.TestCase):
         self.assertEqual(counts["building_footprints"], 78)
         self.assertEqual(counts["landuse_overlap"], 11)
         self.assertEqual(counts["response_site_candidates"], 0)
-        self.assertIn("不是实测火场边界", text)
+        self.assertIn("not a measured fire perimeter", text)
         self.assertIn("ROUTING OFF", text)
         self.assertIn("© OpenStreetMap contributors", text)
 

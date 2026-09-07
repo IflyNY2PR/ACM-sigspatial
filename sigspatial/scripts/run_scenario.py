@@ -435,20 +435,26 @@ def osm_snapshot_covers(incident_geometry: Any) -> bool:
         manifest = load_json(OSM_MANIFEST)
     except (OSError, json.JSONDecodeError):
         return False
-    entries: list[dict[str, Any]] = []
+    entries: list[tuple[str, dict[str, Any]]] = []
     for section in ("sources", "derived"):
         value = manifest.get(section, [])
         if isinstance(value, dict):
-            entries.append(value)
+            entries.append((section, value))
         elif isinstance(value, list):
-            entries.extend(item for item in value if isinstance(item, dict))
-    checked = 0
-    for entry in entries:
+            entries.extend((section, item) for item in value if isinstance(item, dict))
+    context_verified = False
+    for section, entry in entries:
         path_value = entry.get("path") or entry.get("local_path")
         expected = entry.get("sha256")
         if not path_value or not expected:
+            if section == "derived":
+                return False
             continue
         path = ROOT / str(path_value)
+        if section == "sources" and not path.is_file():
+            # Source download provenance remains in the original manifest;
+            # the reviewer release verifies the derived snapshot independently.
+            continue
         if (
             not path.is_file()
             or sha256_file(path) != expected
@@ -458,8 +464,9 @@ def osm_snapshot_covers(incident_geometry: Any) -> bool:
             )
         ):
             return False
-        checked += 1
-    if checked < 2:
+        if section == "derived" and path.resolve() == OSM_CONTEXT.resolve():
+            context_verified = True
+    if not context_verified:
         return False
     layers = set(gpd.list_layers(OSM_CONTEXT)["name"])
     if "query_coverage" not in layers:
@@ -719,60 +726,61 @@ def render_report(summary: dict[str, Any]) -> str:
     synthetic_banner = ""
     if incident["scenario_kind"] == "synthetic":
         synthetic_banner = (
-            "> **SYNTHETIC EXERCISE — 不代表真实事件、真实设施状态或行动建议。**\n\n"
+            "> **SYNTHETIC EXERCISE — Not a real incident, verified facility status, or operational recommendation.**\n\n"
         )
     geometry_banner = ""
     geometry_basis = incident["geometry_basis"]
     if geometry_basis["kind"] == "analytical_proxy":
         geometry_banner = (
-            "> **空间范围门禁：下列 polygon 是从观测点生成的分析代理，"
-            "不是实测火场边界或蔓延预测。**\n\n"
+            "> **Spatial scope review: the polygon below is an analytical proxy generated from an observed point, "
+            "not a measured fire perimeter or spread prediction.**\n\n"
         )
     landuse_lines = "\n".join(
-        f"- `{item['fclass']}`：{item['union_overlap_area_m2']:,.1f} m² "
+        f"- `{item['fclass']}`: {item['union_overlap_area_m2']:,.1f} m² "
         f"({item['incident_area_share']:.1%} of incident area)"
         for item in landuse["classes"][:5]
-    ) or "- 无相交 land-use feature。"
+    ) or "- No intersecting land-use features."
     osm_attribution = ""
     if buildings.get("required_attribution"):
         osm_attribution = (
-            "\n- OSM attribution: © OpenStreetMap contributors；数据许可 ODbL 1.0。"
+            "\n- OSM attribution: © OpenStreetMap contributors; licensed under ODbL 1.0."
         )
     warnings = "\n".join(f"- {warning}" for warning in summary["warnings"])
     if not warnings:
-        warnings = "- 无新增运行警告。"
+        warnings = "- No additional runtime warnings."
     fire_history_section = ""
     if fire_history is not None:
         if fire_history["available"]:
-            class_lines = "、".join(
+            class_lines = ", ".join(
                 f"{name} {count:,}"
                 for name, count in fire_history[
                     "fire_class_counts_in_context"
                 ].items()
-            ) or "无"
+            ) or "None"
             fire_history_section = f"""
-## LFB 历史火灾上下文
+## LFB historical fire context
 
-- 有效窗口：{fire_history['effective_start_local']} 至 {fire_history['as_of_exclusive_local']}（结束时刻不含）
-- 上下文内既往火灾：{fire_history['prior_fire_count_in_context']:,}；分析 polygon 内：{fire_history['prior_fire_count_in_analysis_polygon']:,}
-- 分类：{class_lines}
-- 首泵到场时间中位数：{fire_history['median_first_pump_attendance_seconds']} 秒
+- Effective window: {fire_history['effective_start_local']} to {fire_history['as_of_exclusive_local']} (exclusive end)
+- Prior fires in the context area: {fire_history['prior_fire_count_in_context']:,}; within the analysis polygon: {fire_history['prior_fire_count_in_analysis_polygon']:,}
+- Classes: {class_lines}
+- Median first-pump attendance time: {fire_history['median_first_pump_attendance_seconds']} seconds
 
-这些是历史出勤记录的描述性计数，不是未来概率、实时火势或因果风险评分。
+These descriptive counts summarize historical attendance records, not future probabilities, live fire conditions, or causal risk scores.
 """
         else:
             fire_history_section = f"""
-## LFB 历史火灾上下文
+## LFB historical fire context
 
-- 未加载：{fire_history['reason']}
+- Not loaded: {fire_history['reason']}
 """
     fire_planning_section = ""
     if fire_planning is not None:
         if fire_planning["available"]:
             rows = fire_planning.get("incident_lsoa_context", [])
             row_lines = "\n".join(
-                "- `{code}` {name}：完整窗口火灾 {fires:,}，其中 primary dwelling "
-                "{dwelling:,}；dwelling 年率 {rate:.3f}/千人，伦敦百分位 {pct:.1%}".format(
+                "- `{code}` {name}: {fires:,} fires over the complete window, including "
+                "{dwelling:,} primary dwelling fires; annual dwelling fire rate "
+                "{rate:.3f} per 1,000 residents, London percentile {pct:.1%}".format(
                     code=row["LSOA21CD"],
                     name=row["LSOA21NM"],
                     fires=row["total_fire_incidents"],
@@ -781,76 +789,77 @@ def render_report(summary: dict[str, Any]) -> str:
                     pct=row["primary_dwelling_fire_rate_percentile"],
                 )
                 for row in rows
-            ) or "- 无事件范围内 LSOA。"
+            ) or "- No LSOAs intersect the incident area."
             fire_planning_section = f"""
-## LSOA 历史规划背景
+## LSOA historical planning context
 
-- 时间安全窗口：{fire_planning['start_year']}–{fire_planning['end_year']}，只使用事件年份之前的完整年份
-- 上下文相交 LSOA：{fire_planning['context_lsoa_count']}
-- 百分位阈值提示：{fire_planning['high_context_percentile_threshold']:.0%}；它只是透明筛查提示，不是风险等级
+- Leakage-free window: {fire_planning['start_year']}–{fire_planning['end_year']}, using only complete years before the incident year
+- LSOAs intersecting the context area: {fire_planning['context_lsoa_count']}
+- Percentile threshold: {fire_planning['high_context_percentile_threshold']:.0%}; a transparent screening flag, not a risk category
 
 {row_lines}
 
-这里同时保留原始计数、面积和 Census 2021 人口分母，不生成加权综合分数。
+Raw counts, areas, and Census 2021 population denominators are retained separately; no weighted composite score is calculated here.
 """
         else:
             fire_planning_section = f"""
-## LSOA 历史规划背景
+## LSOA historical planning context
 
-- 未加载：{fire_planning['reason']}
+- Not loaded: {fire_planning['reason']}
 """
-    return f"""# GridGuard 场景简报
+    return f"""# GridGuard scenario brief
 
-{synthetic_banner}{geometry_banner}生成时间：{summary['run']['generated_at_utc']}  
-事件：`{incident['incident_id']}` — {incident['title']}
+{synthetic_banner}{geometry_banner}Generated: {summary['run']['generated_at_utc']}
 
-## 空间范围
+Incident: `{incident['incident_id']}` — {incident['title']}
 
-- 类型：`{incident['hazard_type']}`；状态：`{incident['status']}`；来源记录置信度：{incident['confidence']:.2f}
-- 分析 polygon：{incident['area_km2']:.3f} km²；上下文 buffer：{incident['context_buffer_m']:,} m
-- Polygon 来源：`{geometry_basis['kind']}`；{geometry_basis['method']}
-- 固定 BNG 对齐网格：{summary['grid']['cell_count']} 个 {summary['grid']['cell_size_m']:,} m × {summary['grid']['cell_size_m']:,} m cell
-- 相交 borough：{', '.join(summary['boroughs'])}
+## Spatial scope
 
-## 暴露筛查
+- Hazard: `{incident['hazard_type']}`; status: `{incident['status']}`; source-record confidence: {incident['confidence']:.2f}
+- Analysis polygon: {incident['area_km2']:.3f} km²; context buffer: {incident['context_buffer_m']:,} m
+- Polygon basis: `{geometry_basis['kind']}`; {geometry_basis['method']}
+- Fixed BNG-aligned grid: {summary['grid']['cell_count']} cells of {summary['grid']['cell_size_m']:,} m × {summary['grid']['cell_size_m']:,} m
+- Intersecting boroughs: {', '.join(summary['boroughs'])}
 
-- 建筑 footprint：{buildings['intersecting_footprint_count']:,} 个相交，裁剪面积 {buildings['intersected_footprint_area_m2']:,.1f} m²；来源为 {buildings['source_label']}。这里只表示几何暴露，不代表损坏、占用人数或结构风险。
-- Land/surface：{landuse['intersecting_feature_count']:,} 个 feature；来源为 {landuse['source_label']}，不进入综合评分。{osm_attribution}
+## Exposure screening
 
-主要 land-use 几何重叠：
+- Building footprints: {buildings['intersecting_footprint_count']:,} intersecting features, with {buildings['intersected_footprint_area_m2']:,.1f} m² of clipped area; source: {buildings['source_label']}. This measures geometric exposure, not damage, occupancy, or structural risk.
+- Land/surface: {landuse['intersecting_feature_count']:,} features; source: {landuse['source_label']}; excluded from composite scoring.{osm_attribution}
+
+Largest land-use overlaps:
 
 {landuse_lines}
 
-## 社会与交通代理量
+## Social and transport proxies
 
-共有 {social['intersecting_lsoa_count']} 个 LSOA 与事件 polygon 正面积相交；London geography 覆盖事件面积 {social['incident_london_coverage_share']:.2%}。
+The incident polygon has positive-area intersections with {social['intersecting_lsoa_count']} LSOAs; the London geography covers {social['incident_london_coverage_share']:.2%} of the incident area.
 
-- 面积加权人口代理：{proxy['population']:,.1f}
-- 0–14 岁代理：{proxy['children_0_14']:,.1f}
-- 65 岁以上代理：{proxy['older_65_plus']:,.1f}
-- 残障人口代理：{proxy['disabled']:,.1f}
-- 无车家庭代理：{proxy['no_car_households']:,.1f}
-- 面积加权 PTAL accessibility index：{social['area_weighted_mean_accessibility_index']}
+- Area-weighted population proxy: {proxy['population']:,.1f}
+- Children aged 0–14 proxy: {proxy['children_0_14']:,.1f}
+- Adults aged 65+ proxy: {proxy['older_65_plus']:,.1f}
+- Disabled residents proxy: {proxy['disabled']:,.1f}
+- Households without a car proxy: {proxy['no_car_households']:,.1f}
+- Area-weighted PTAL accessibility index: {social['area_weighted_mean_accessibility_index']}
 
-以上人口数均是假设 LSOA 内均匀分布的 area-weighted screening proxy，不是实际受影响人数。
+These counts are area-weighted screening proxies assuming a uniform distribution within each LSOA, not actual affected population counts.
 
 {fire_history_section}
 
 {fire_planning_section}
 
-## 人机决策门禁
+## Human decision review
 
-- 响应地点输入：{response['candidate_count']}；可用于运营建议：{response['operationally_actionable_count']}
-- 路由状态：`{response['routing_status']}`
-- 原因：{response['routing_block_reason'] or '已满足最低地点验证门禁；后续仍只能输出 prototype route。'}
+- Response-site inputs: {response['candidate_count']}; operationally actionable: {response['operationally_actionable_count']}
+- Routing status: `{response['routing_status']}`
+- Reason: {response['routing_block_reason'] or 'Minimum site-validation checks passed; any subsequent routes remain prototype outputs.'}
 
-## 警告与限制
+## Warnings and limitations
 
 {warnings}
 
-- 本结果是研究/规划原型，不可用于真实应急调度。
-- 水体不是洪水风险，footprint 不是结构脆弱性，直线距离不是可通行路线。
-- 详细字段、图层和 lineage 见 `analysis.gpkg`、`summary.json` 与 `run-manifest.json`。
+- This research and planning prototype is not intended for real emergency dispatch.
+- Water bodies do not measure flood risk; footprints do not measure structural vulnerability; straight-line distances are not traversable routes.
+- Detailed fields, layers, and data lineage are available in `analysis.gpkg`, `summary.json`, and `run-manifest.json`.
 """
 
 

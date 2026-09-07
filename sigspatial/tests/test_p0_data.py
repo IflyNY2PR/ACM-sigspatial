@@ -100,10 +100,9 @@ class P0DataTests(unittest.TestCase):
         self.assertTrue(split.groupby("LSOA11CD")["LSOA21CD"].nunique().gt(1).all())
         self.assertTrue(merged.groupby("LSOA21CD")["LSOA11CD"].nunique().gt(1).all())
 
-    def test_manifest_local_checksums(self) -> None:
+    def test_derived_manifest_local_checksums(self) -> None:
         checked = 0
         for entry in [
-            *self.manifest.get("sources", []),
             *self.manifest.get("derived", []),
         ]:
             if "local_path" not in entry or "sha256" not in entry:
@@ -112,7 +111,15 @@ class P0DataTests(unittest.TestCase):
             self.assertTrue(path.is_file(), entry["local_path"])
             self.assertEqual(sha256_file(path), entry["sha256"], entry["local_path"])
             checked += 1
-        self.assertEqual(checked, 6)
+        self.assertEqual(checked, 3)
+
+    def test_original_source_checksums_when_downloads_are_available(self) -> None:
+        sources = [entry for entry in self.manifest.get("sources", [])
+                   if entry.get("local_path") and entry.get("sha256")]
+        if any(not (ROOT / entry["local_path"]).is_file() for entry in sources):
+            self.skipTest("Original ONS downloads are not bundled; raw-source revalidation requires downloading them.")
+        for entry in sources:
+            self.assertEqual(sha256_file(ROOT / entry["local_path"]), entry["sha256"])
 
     def test_known_ptal_name_typo_is_isolated(self) -> None:
         compared = self.ptal[["LSOA21CD", "LSOA21NM"]].merge(

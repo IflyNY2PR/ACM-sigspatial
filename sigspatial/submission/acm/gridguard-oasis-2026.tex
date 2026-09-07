@@ -1,0 +1,219 @@
+% GridGuard OASIS 2026 report
+% Build with: latexmk -pdf gridguard-oasis-2026.tex
+% OASIS 2026 team: flags.
+\documentclass[sigconf]{acmart}
+
+\setcopyright{none}
+\settopmatter{printacmref=false, printccs=false, printfolios=true}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\acmConference[OASIS '26]{OASIS 2026 Student Challenge at ACM SIGSPATIAL 2026}{November 3, 2026}{Riverside, CA, USA}
+\acmYear{2026}
+\acmDOI{}
+\acmISBN{}
+
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{microtype}
+
+\newcommand{\system}{\textsc{GridGuard}}
+\newcommand{\riskcell}{\ensuremath{C_i}}
+
+\begin{document}
+
+\title{GridGuard: A Human-in-the-Loop GeoAI Agent for Multi-Hazard Urban Resilience Planning}
+
+\author{flags}
+\renewcommand{\shortauthors}{flags}
+
+\begin{abstract}
+\system{} is a human-in-the-loop GeoAI agent that turns heterogeneous urban evidence into an inspectable multi-hazard exercise plan. A deterministic geospatial engine constructs a 1 km by 1 km grid, evaluates fire, flood, earthquake, and storm vulnerability, and optimizes response levels, capacity-aware evacuation routes, resources, and facility actions. A language-model agent reads exact session state through allow-listed tools and explains results without changing decisions. In a reproducible Somerset House, London case, \system{} processes 540 buildings, 3,538.4 estimated residents, 1,609 road segments, and 1,047 prior fires in a 2 km context. The combined screening score is 56.8 (High). A human choice to protect people, prioritize Somerset House, and use balanced tolerance activates Level 3, ranks cell G1-2 first, routes 361 people to three exercise hubs, and allocates six resource types within inventory. A nine-run sensitivity analysis shows that the objective changes priority geography while risk tolerance changes response level and route cost. The run produces eight auditable artifacts.
+\end{abstract}
+
+\keywords{GeoAI agent, human-in-the-loop, multi-hazard vulnerability, evacuation routing, urban resilience}
+
+\maketitle
+
+\section{Problem Statement}
+Urban emergency planners must reconcile hazard evidence, built form, social need, and access constraints that arrive in different files, time windows, and geographic units. A risk score alone does not identify which places should come first, when a response should escalate, where people can assemble, or how limited resources should be assigned. The OASIS 2026 challenge calls for agentic spatial intelligence that links sensing, reasoning, and action \cite{oasis2026}. \system{} addresses this end-to-end gap while reserving value-sensitive choices for a person. It is an exercise and screening tool, not a live dispatch system.
+
+The reference case centers on Somerset House in London. It uses a 1,000 m square in British National Grid (EPSG:27700), divided into sixteen 250 m cells. A 2 km context supplies pre-event fire history, while roads use an 800 m margin so routes can reach hubs outside the grid. We use three operational definitions. \emph{Vulnerability} is a 0--100 screening score for susceptibility and response difficulty under declared assumptions, not a forecast or loss probability. \emph{Equity} means making indicators of greater need visible in prioritization. \emph{Optimality} means minimum hazard-weighted road cost among connected, open, accessible hubs with remaining capacity; it is not a claim of real-world safest passage.
+
+These definitions deliberately separate evidence, values, and computation. Vulnerability provides a common screening scale across otherwise incompatible indicators; equity keeps social need visible rather than hiding it inside physical exposure; and the restricted definition of optimality makes the routing claim testable. A regular grid supports transparent comparison, while the wider fire and road contexts reduce edge effects without changing the declared target area.
+
+We judge the prototype by five exercise criteria: the same frozen inputs must reproduce the same scores; every displayed action must trace to a source, assumption, or human choice; changing a declared choice must visibly change the plan; routes and allocations must respect connectivity, hub capacity, and inventory; and loss of the language model must not corrupt deterministic results. These criteria organize the evaluation in Section~3.
+
+\section{Agent Design}
+\subsection{Orchestration and control boundary}
+The browser calls a Python HTTP backend that maintains isolated session state. Figure~\ref{fig:architecture} shows the four gated stages. Stage 1 builds spatial context, Stage 2 computes vulnerability, Stage 3 records human choices, and Stage 4 generates a plan. Out-of-order requests are rejected. The person selects the objective, priority asset, and risk tolerance; the agent cannot silently infer or approve them.
+
+GeoPandas \cite{geopandas} and NetworkX \cite{networkx} own all spatial calculations, scores, routes, and files. Qwen3.8-Max receives nine allow-listed, JSON-returning read tools grouped into stage state, incident evidence, status, lineage, and artifacts. It can summarize stored state but cannot execute a shell, run the optimizer, write files, or modify decisions. Each approval records the reviewer, time, objective, asset, tolerance, and note before planning is enabled. Thus the backend state, rather than generated prose, remains the source of truth, and a model outage can remove the narrative explanation without changing deterministic results.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/gridguard-architecture.png}
+  \caption{Overall architecture and end-to-end workflow of \system{}. Heterogeneous urban evidence is acquired and aligned into spatial context (Stage 1) and evaluated across physical and social dimensions (Stage 2). The human reviewer gates the transition by declaring planning objectives, priority assets, and risk tolerance (Stage 3), enabling deterministic multi-hazard response planning (Stage 4) and reproducible artifact generation. The LLM agent queries session state strictly via nine allow-listed read-only tools to explain decisions without mutating backend state.}
+  \Description{Overall architecture diagram of GridGuard showing data inputs, four gated workflow stages from spatial context to response plan, deliverable artifacts, and the isolated agent runtime with nine read-only tools.}
+  \label{fig:architecture}
+\end{figure*}
+
+\subsection{Data acquisition, spatial alignment, and recovery}
+Acquisition scripts retrieve date-stamped London Fire Brigade (LFB) \cite{lfb}, Census 2021 through ONS/Nomis \cite{nomis}, Transport for London \cite{tfl}, and OpenStreetMap \cite{osm} snapshots. The replay excludes records at or after the scenario time and removes the focal incident from its own 24-month history. Checks cover bounds, time order, missing values, geometry validity, and duplicates. Every input keeps a role label: \emph{published snapshot}, \emph{local case input}, or \emph{exercise input}. Soil, hazard intensity, hub capacity, resources, and protected assets are exercise assumptions and remain separate from observations.
+
+All geometry is normalized to EPSG:27700. Polygon intersections and clipping expose partial support; Census values are area-weighted estimates rather than person-level counts. Points on cell boundaries use polygon coverage, and outside points fall back to the nearest cell. Routing uses the largest connected road component, filters closed or inaccessible hubs, and skips candidates with no path.
+
+Recovery is explicit at each boundary. OpenStreetMap polygon relations are reconstructed by member role and invalid polygon outputs are repaired with Shapely's \texttt{make\_valid}; open or non-polygon features are excluded. Schema, timestamp, and geometry failures stop acquisition before scoring. Missing workflow stages return a conflict response rather than running with incomplete state. A language-model provider error returns a redacted gateway error while the previously computed deterministic state remains unchanged.
+
+\subsection{Vulnerability and decision logic}
+For cell $i$, physical $P_i$, social $S_i$, evacuation $E_i$, and rescue-gap $R_i$ components are combined as
+\begin{equation}
+  \riskcell=0.55P_i+0.28S_i+0.11E_i+0.06R_i.
+\end{equation}
+The area score is
+\begin{equation}
+  A=0.72\,\overline{C}_{\mathrm{pop}+1}+0.28\max_i C_i,
+\end{equation}
+where $\overline{C}_{\mathrm{pop}+1}$ is the cell mean weighted by estimated population plus one. The weights are declared heuristics, kept visible so that users can challenge them. The human objective changes the priority formula; tolerance changes response thresholds and the road-risk multiplier. A completed run writes a dashboard, two JSON results, a Level 1--4 guide, two GeoJSON files, a ten-layer GeoPackage, and a hash manifest.
+
+The objective-specific rank is another transparent linear score. Protect People weights composite, social, evacuation, and fire scores by 0.48, 0.24, 0.16, and 0.12; Protect Assets adds fire, economic exposure, and proximity to the selected asset; Maintain Access emphasizes evacuation, rescue gaps, flood, and storm. The decision score is $D=0.70A+0.30\max_i Q_i$, where $Q_i$ is the selected priority score. Cautious, Balanced, and Rapid use thresholds $(25,42,58)$, $(32,50,68)$, and $(40,58,75)$, respectively.
+
+For road edge $e$, routing minimizes
+\begin{equation}
+  w_e=\ell_e\left(1+\lambda C(e)/100\right),
+\end{equation}
+where $\ell_e$ is length, $C(e)$ is the midpoint cell score, and $\lambda$ is 2.2, 1.2, or 0.45 for Cautious, Balanced, or Rapid. For cell $i$, estimated exercise demand is
+\begin{equation}
+  d_i=\max\{24,\operatorname{round}(0.22N_i+0.35S_i)\},
+\end{equation}
+where $N_i$ is estimated population and $S_i$ is social score. The planner visits the four highest-ranked cells, chooses the least-cost feasible hub, decrements capacity, and scales inventory requests by response level.
+
+\section{Results and Analysis}
+\subsection{Evaluation protocol}
+We replay the frozen London case under one reference decision and a $3\times3$ factorial crossing three objectives with three tolerances. We then recompute the vulnerability surface under three alternative component-weight profiles without changing source data. Evaluation checks numerical identities, rank stability, capacity and inventory feasibility, layer and file completeness, and expected failures. This is an internal evaluation of a planning exercise, not validation against emergency outcomes.
+
+\subsection{Complete London demonstration}
+The reference run contains 16 cells, 540 buildings, 316,904.1 m$^2$ of clipped footprint area, 3,334,681.6 m$^3$ of estimated building volume, 3,538.4 estimated residents, 1,609 road segments, 125 fires inside the target, and 1,047 prior fires within 2 km. Mean hazard scores are 51.0 for fire, 59.4 for flood, 47.5 for earthquake, and 55.9 for storm. Physical, social, evacuation, and rescue-gap means are 54.0, 49.9, 53.7, and 45.8; the combined area score is 56.8 (High).
+
+The reference human decision is \emph{Protect people + Somerset House + Balanced}. It yields a decision score of 59.0, activates Level 3, and ranks G1-2 first. Table~\ref{tab:routes} lists all four routes. In total, 361 people are assigned to North, East, and South exercise hubs. North begins with capacity 210, receives 184 people, and retains 26 places. East and South retain 262 and 441 places. All six resource classes remain within inventory, and three critical facilities receive protection actions. However, five resource classes consume their full exercise inventory; only fire response retains one of eight teams. Feasibility therefore does not imply operational slack. Figure~\ref{fig:map} combines the complete spatial output with the assumption trade-off curves.
+
+\begin{table}[t]
+  \caption{Capacity-aware routes in the reference decision.}
+  \label{tab:routes}
+  \centering
+  \small
+  \begin{tabular}{@{}cllrr@{}}
+    \toprule
+    Route & Cell & Hub & People & Distance (m) \\
+    \midrule
+    1 & G1-2 & North & 91 & 427.5 \\
+    2 & G3-1 & North & 93 & 811.0 \\
+    3 & G1-1 & East  & 98 & 1,250.5 \\
+    4 & G2-2 & South & 79 & 835.2 \\
+    \midrule
+      & \multicolumn{2}{l}{Total} & 361 & 3,324.2 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/gridguard-results-map-tradeoffs.png}
+  \caption{Spatial output and decision trade-offs. (a) The reference map uses the joint extent of cells, routes, hubs, and facilities, so all four routes and three endpoints remain visible. (b) Weighted route cost falls as tolerance relaxes, while the selected objective changes priority geography and routed demand. The vertical guide marks the Balanced setting used by the reference decision.}
+  \Description{Left: a London risk grid with four numbered evacuation routes to three hubs. Right: three descending lines showing route cost for People, Assets, and Access objectives under Cautious, Balanced, and Rapid tolerance.}
+  \label{fig:map}
+\end{figure*}
+
+\subsection{Sensitivity and verification}
+We executed all nine combinations of three objectives and three tolerances (Table~\ref{tab:sensitivity} and Figure~\ref{fig:map}(b)). Objective changes the priority geography and routed demand: People selects G1-2 and 361 people, Assets selects G2-2 and 241, while Access selects G1-3 and 272. Cautious activates Level 4 in every objective, whereas Balanced and Rapid activate Level 3. Within each objective, weighted route cost decreases monotonically as the road-risk multiplier relaxes. Rapid also reduces the hubs used for Assets and Access from three to two.
+
+\begin{table}[t]
+  \caption{Nine-run sensitivity analysis. Cost is summed hazard-weighted route cost.}
+  \label{tab:sensitivity}
+  \centering
+  \scriptsize
+  \resizebox{\columnwidth}{!}{%
+  \begin{tabular}{@{}llccrrr@{}}
+    \toprule
+    Objective & Tolerance & Cell & Level & People & Hubs & Cost \\
+    \midrule
+    People & Cautious & G1-2 & 4 & 361 & 3 & 7,391.8 \\
+    People & Balanced & G1-2 & 3 & 361 & 3 & 5,542.9 \\
+    People & Rapid    & G1-2 & 3 & 361 & 3 & 4,156.2 \\
+    Assets & Cautious & G2-2 & 4 & 241 & 3 & 5,934.3 \\
+    Assets & Balanced & G2-2 & 3 & 241 & 3 & 4,523.9 \\
+    Assets & Rapid    & G2-2 & 3 & 241 & 2 & 3,435.1 \\
+    Access & Cautious & G1-3 & 4 & 272 & 3 & 6,449.5 \\
+    Access & Balanced & G1-3 & 3 & 272 & 3 & 4,845.8 \\
+    Access & Rapid    & G1-3 & 3 & 272 & 2 & 3,636.4 \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+Verification checks seven output hashes against the manifest, confirms ten named GeoPackage layers, validates capacities and resource inventories, and runs 59 automated tests, including real HTTP requests and a complete four-stage session. Route assignments sum to $91+93+98+79=361$, and North receives $91+93=184\leq210$, matching both the plan and map. The successful run produces eight reviewer-readable artifacts.
+
+Table~\ref{tab:weights} stresses a different assumption: the relative importance of the four vulnerability components. Equal weighting lowers the area score from 56.8 (High) to 54.6 (Moderate) and moves the leading cell from G2-2 to G1-3. Social emphasis selects G1-2, while Access emphasis again selects G1-3. Despite these local changes, rank correlation with the declared profile remains 0.826--0.976. The exercise-level label is therefore boundary-sensitive, and a single top cell should not be interpreted without its component scores and chosen weights.
+
+\begin{table}[t]
+  \caption{Component-weight stress test. $\rho$ is Spearman rank correlation with the declared cell ordering.}
+  \label{tab:weights}
+  \centering
+  \scriptsize
+  \begin{tabular}{@{}lcccccc@{}}
+    \toprule
+    Profile & $P$ & $S$ & $E$ & $R$ & Area / top & $\rho$ \\
+    \midrule
+    Declared & .55 & .28 & .11 & .06 & 56.8 / G2-2 & 1.000 \\
+    Equal & .25 & .25 & .25 & .25 & 54.6 / G1-3 & .826 \\
+    Social & .35 & .45 & .15 & .05 & 57.0 / G1-2 & .976 \\
+    Access & .35 & .15 & .30 & .20 & 55.4 / G1-3 & .879 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+A distance-only baseline sets $\lambda=0$ while preserving the reference cell order and capacity rule. It selects the same four hub assignments and totals 3,324.2 m, identical to the network distance of the hazard-weighted reference plan. In this local topology, the risk penalty changes reported cost but not the selected paths; this stability is useful, but it also means the reference case alone does not demonstrate hazard-induced rerouting. The Assets and Access runs partially address that gap: their Rapid settings use two hubs rather than three.
+
+\subsection{Failure behavior}
+Missing prerequisite stages return HTTP 409, and invalid choices return 400. No-path hubs are skipped. A fully disconnected or zero-capacity scenario can fail plan generation; the current partial-capacity fallback also lacks a dedicated unassigned-demand field. Consequently, a reviewer must inspect capacity residuals rather than infer complete coverage from the presence of routes. These are explicit failure modes rather than silently fabricated routes. If the language model is unavailable, deterministic scoring, planning, files, and the map remain available; only the explanation is absent. Corrupt schemas, invalid geometries that cannot be repaired, and future-dated evidence stop the workflow before scoring.
+
+\subsection{Audit trail and reproducibility}
+The manifest records byte length, SHA-256 digest, role, and evidence kind for eight inputs, and hashes seven generated outputs. The manifest itself is the eighth reviewer-facing artifact. Table~\ref{tab:artifacts} summarizes the audit surface. Hashes establish package integrity, not cross-run equality, because each generation records a timestamp. We test reproducibility by requiring frozen evidence, configuration, and human choices to yield the same spatial measures, ranks, routes, and allocations.
+
+\begin{table}[t]
+  \caption{Audit surface produced by one completed run.}
+  \label{tab:artifacts}
+  \centering
+  \scriptsize
+  \begin{tabular}{@{}p{0.29\columnwidth}p{0.31\columnwidth}p{0.31\columnwidth}@{}}
+    \toprule
+    Artifact & Contents & Automated check \\
+    \midrule
+    Vulnerability GeoJSON & 16 scored cells & CRS, IDs, required scores \\
+    Route GeoJSON & 4 route geometries & people, distance, hub \\
+    Result and plan JSON & state and decisions & four stages complete \\
+    Action guide & Levels 1--4 & active level and thresholds \\
+    GeoPackage & 10 analysis layers & open and named layers \\
+    HTML dashboard & map and controls & file present and readable \\
+    Run manifest & 8 inputs, 7 outputs & bytes and SHA-256 digests \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Social Impact and Reflection}
+\subsection{Social value and governance}
+\system{} links source role, cell score, and response action in a form that planners and community reviewers can inspect. Its intended social value is faster, more legible comparison during preparedness exercises, especially where physical hazards overlap with age, disability, low car access, or weak transport accessibility. The human controls the value-sensitive choices, component scores remain inspectable, and the manifest supports result-level audit. The interface also exposes alternatives rather than presenting one machine recommendation as inevitable.
+
+Likely users include municipal planners, site managers, transport coordinators, and community representatives; affected people include residents, visitors, disabled travelers, emergency workers, and custodians of cultural assets. Their interests are not interchangeable. A planner should therefore review at least the People, Assets, and Access alternatives, record why one was selected, inspect unserved demand and saturated resources, and retain authority to reject the generated plan. Human presence alone is not a fairness mechanism; meaningful oversight requires understandable alternatives, recorded rationale, and a path for affected groups to challenge assumptions.
+
+\subsection{Ethical risks and safeguards}
+The same design can still cause harm if screening outputs are treated as operational truth. Composite scores can hide normative weights and data gaps. Historical fire density is descriptive, the population is area-interpolated, and the rounded LFB point is not an incident perimeter. Exercise hubs, capacities, hazards, resources, and facilities are not verified live conditions. Routes do not replace emergency services, accessibility consultation, or field checks. We therefore label provenance and assumptions at the point of use and avoid forecast, dispatch, and safety guarantees.
+
+Aggregation creates additional risks. A 250 m grid can split a neighborhood or combine unlike populations, while area weighting transfers LSOA averages to places where the true distribution may differ. Age, disability, car access, and public-transport accessibility are incomplete proxies for need and omit language, sensory, cognitive, and temporary mobility barriers. Publishing fine-grained priority maps can also stigmatize places. The prototype uses aggregated rather than person-level records, but deployments should minimize exported attributes, control map access, document missing groups, and conduct participatory review before operational use.
+
+\subsection{Lessons and limitations}
+Two lessons shaped the system. First, human control is meaningful only when the selected objective changes a visible downstream result, which motivated the nine-run analysis rather than a cosmetic confirmation step. Second, map extent is part of correctness: calculating it from the union of cells, routes, hubs, and facilities prevents valid off-grid destinations from appearing missing. Separating deterministic planning from language-model explanation also made graceful degradation testable.
+
+Evaluation covers one fixed exercise and no operational ground truth. Roads omit live closures, direction, and turn constraints. Greedy assignment depends on cell order and may be inferior to a joint flow optimization. Heuristic weights lack calibration, uncertainty intervals, and group-level fairness audits. The weight stress test shows that even a stable overall score can conceal a different leading cell, while resource saturation shows that a feasible plan can still be brittle. Future work should add user-selected areas, authoritative live feeds, uncertainty propagation, explicit unassigned demand, joint routing, comparative baselines, and participatory review of weights and hub accessibility.
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{gridguard-oasis-2026}
+
+\end{document}

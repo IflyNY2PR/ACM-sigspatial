@@ -22,7 +22,7 @@ The deterministic workflow produces the values and files. Qwen reads the current
 
 | Tool | Reads |
 | --- | --- |
-| `get_spatial_context` | 1 km grid, soil, buildings, people, economy, transport, fire history and source roles |
+| `get_spatial_context` | 1 km square with sixteen 250 m cells; soil, buildings, people, economy, transport, fire history and source roles |
 | `get_multihazard_assessment` | fire, flood, earthquake, storm, physical, social, evacuation and rescue-access scores |
 | `get_response_plan` | human decision, response level, routes, hubs, resources and facilities |
 | `list_evidence_artifacts` | generated session files, sizes and SHA-256 values |
@@ -34,9 +34,20 @@ The deterministic workflow produces the values and files. Qwen reads the current
 
 ## Run locally
 
+From the application directory, start the four deterministic stages with:
+
+```bash
+python3 app/server.py
+```
+
+No AI key is required for spatial processing, assessment, human decisions or
+output generation. The compact bundled inputs avoid large data downloads.
+To enable explanations and chat, set your provider configuration before
+starting the server:
+
 ```bash
 export GRIDGUARD_PROVIDER=qwen
-export QWEN_API_KEY="your-workspace-key"
+export QWEN_API_KEY="YOUR_API_KEY"
 export QWEN_BASE_URL="https://YOUR_WORKSPACE_ID.cn-beijing.maas.aliyuncs.com/compatible-mode/v1"
 export QWEN_MODEL="qwen3.8-max"
 python3 app/server.py
@@ -89,11 +100,10 @@ outputs/agent-sessions/<session_id>/
 
 The artifact route accepts only the eight workflow filenames declared by the backend.
 
-## Verification
+## Optional checks
 
 ```bash
 python3 -m unittest discover -s tests -v
-make frontend-check
 python3 scripts/run_resilience_demo.py
 ```
 
@@ -103,4 +113,6 @@ With Qwen configured on the running server, verify native function calls as well
 python3 scripts/smoke_resilience_workflow.py
 ```
 
-The full acceptance case checks stage ordering, all score families, decision-dependent response thresholds, road routes, capacity allocation, resources, facilities and the complete artifact set.
+Inspect the command output for your environment. The provider smoke check
+requires an active server and access to the configured model. For the exact
+frontend sequence, use the [operator guide](operator-guide.md).

@@ -23,6 +23,7 @@ from typing import Any, Protocol
 import certifi
 
 try:
+    from .lineage import verify_manifests
     from .resilience_workflow import (
         assess_multi_hazard,
         decision_options,
@@ -30,6 +31,7 @@ try:
         run_response_plan,
     )
 except ImportError:  # direct execution: python3 app/server.py
+    from lineage import verify_manifests
     from resilience_workflow import (
         assess_multi_hazard,
         decision_options,
@@ -51,6 +53,7 @@ MANIFEST_PATHS = [
     ROOT / "data" / "external" / "lfb" / "manifest.json",
     ROOT / "data" / "external" / "lfb" / "planning-context-manifest.json",
     ROOT / "data" / "external" / "osm" / "manifest.json",
+    ROOT / "data" / "reviewer-demo" / "manifest.json",
 ]
 SESSION_ID = re.compile(r"^[A-Za-z0-9_-]{8,64}$")
 
@@ -77,17 +80,6 @@ def sha256_file(path: Path) -> str:
 
 def relative(path: Path) -> str:
     return str(path.resolve().relative_to(ROOT.resolve()))
-
-
-def manifest_entries(document: dict[str, Any]) -> list[dict[str, Any]]:
-    entries: list[dict[str, Any]] = []
-    for key in ("sources", "derived", "inputs", "outputs"):
-        value = document.get(key, [])
-        if isinstance(value, dict):
-            entries.append(value)
-        elif isinstance(value, list):
-            entries.extend(item for item in value if isinstance(item, dict))
-    return entries
 
 
 class AgentRuntimeError(RuntimeError):
@@ -461,7 +453,7 @@ class GridGuardTools:
             "type": "function",
             "function": {
                 "name": "verify_data_lineage",
-                "description": "Recompute local source and derived-file SHA-256 checks against all five manifests.",
+                "description": "Verify bundled derived data and required reviewer inputs against six manifests; separately report source downloads omitted from the release.",
                 "parameters": {"type": "object", "properties": {}, "additionalProperties": False},
             },
         },
@@ -568,47 +560,7 @@ class GridGuardTools:
         }
 
     def verify_lineage(self) -> dict[str, Any]:
-        checked: dict[str, dict[str, Any]] = {}
-        manifest_errors: list[str] = []
-        for manifest_path in MANIFEST_PATHS:
-            if not manifest_path.is_file():
-                manifest_errors.append(f"Missing {relative(manifest_path)}")
-                continue
-            document = load_json(manifest_path)
-            for entry in manifest_entries(document):
-                path_value = entry.get("local_path") or entry.get("path")
-                expected = entry.get("sha256")
-                if not path_value or not expected:
-                    continue
-                path = ROOT / str(path_value)
-                key = str(path.resolve())
-                if key in checked:
-                    continue
-                exists = path.is_file()
-                actual = sha256_file(path) if exists else None
-                size_matches = exists and (
-                    entry.get("bytes") is None or path.stat().st_size == int(entry["bytes"])
-                )
-                checked[key] = {
-                    "path": relative(path),
-                    "exists": exists,
-                    "checksum_matches": actual == expected,
-                    "size_matches": size_matches,
-                }
-        failures = [
-            item["path"]
-            for item in checked.values()
-            if not item["exists"] or not item["checksum_matches"] or not item["size_matches"]
-        ]
-        return {
-            "status": "passed" if not manifest_errors and not failures else "failed",
-            "manifest_count": len(MANIFEST_PATHS),
-            "checked_file_count": len(checked),
-            "failure_count": len(failures) + len(manifest_errors),
-            "failed_files": failures,
-            "manifest_errors": manifest_errors,
-            "verified_at_utc": utc_now(),
-        }
+        return verify_manifests(ROOT, MANIFEST_PATHS)
 
     def artifacts(self, output: Path = DEFAULT_OUTPUT) -> dict[str, Any]:
         if (output / "workflow-result.json").is_file():
@@ -750,7 +702,7 @@ class GridGuardAgent:
         return f"""You are GridGuard, a GeoAI resilience-planning agent for OASIS 2026.
 Use the supplied tools before stating scenario facts, counts, gates, provenance, or artifact details.
 Ground every numeric claim in a tool result and name the relevant local artifact when useful.
-Answer in the user's language and write for someone with no GIS, emergency-planning, or software background.
+Always answer in English and write for someone with no GIS, emergency-planning, or software background.
 Use short sentences and everyday words. If a necessary term such as analytical proxy, lineage,
 artifact, PTAL, or deterministic appears, explain it immediately in plain language.
 Organize answers around the requested workflow stage: spatial context, multi-hazard assessment,

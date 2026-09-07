@@ -1,2 +1,10 @@
 .DS_Store
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+.venv/
+tmp/
+dist/
 dataset/raw/

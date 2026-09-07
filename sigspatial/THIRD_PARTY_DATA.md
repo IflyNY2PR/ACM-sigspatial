@@ -50,9 +50,9 @@ Required attribution used by this project:
 - WebCAT terms: <https://tfl.gov.uk/corporate/terms-and-conditions/webcat>
 - Manifest: `data/external/tfl/manifest.json`
 
-## OpenStreetMap (optional context snapshot)
+## OpenStreetMap context snapshot
 
-When present, the building and tagged land/surface context is derived from
+The bundled building and tagged land/surface context is derived from
 OpenStreetMap through the public Overpass API. OpenStreetMap data are available
 under the Open Database License (ODbL) 1.0.
 
@@ -64,11 +64,13 @@ Required attribution:
 - ODbL 1.0: <https://opendatacommons.org/licenses/odbl/1-0/>
 - Manifest after retrieval: `data/external/osm/manifest.json`
 
-## Legacy local layers
+## Local case inputs and omitted legacy layers
 
 The original building, land-use, road, rail, station, water and borough
-Shapefiles arrived without a verified upstream URL, date or licence. They are
-excluded from the release archive. The runtime can still use legacy building
+Shapefiles arrived without a verified upstream URL, date or licence. Full copies are
+excluded from the reviewer repository. A bounded road subset and intersecting housing-table rows are included for exact reference-case reproduction in `data/reviewer-demo/`. Their provenance and unverified redistribution terms are recorded in that directory's README and manifest. The software's MIT licence does not grant rights over those inputs; their redistribution permissions still require confirmation before public publication.
+
+The runtime can still use legacy building
 and land-use geometry as an explicitly labelled local fallback when the pinned
 OSM snapshot is unavailable; such fallback output must not be redistributed as
 if its licence or provenance had been established.

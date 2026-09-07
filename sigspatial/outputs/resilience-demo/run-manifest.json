@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "scenario_id": "somerset-house-resilience-demo",
+  "generated_at_utc": "2026-09-06T11:17:24+00:00",
+  "human_decision": {
+    "reviewer": "Demo Reviewer",
+    "approved_at_utc": "2026-09-06T11:17:24+00:00",
+    "objective": "protect_people",
+    "objective_label": "Protect people first",
+    "priority_asset_id": "A-SOMERSET",
+    "priority_asset_name": "Somerset House",
+    "risk_tolerance": "balanced",
+    "risk_tolerance_label": "Balanced",
+    "note": "Protect visitors first and keep access to Somerset House clear."
+  },
+  "inputs": [
+    {
+      "path": "data/scenarios/somerset-house-resilience-demo.json",
+      "role": "scenario, soil, hazards, hubs, resources and assets",
+      "input_kind": "exercise_input",
+      "bytes": 3829,
+      "sha256": "6b3e95417f88280e5ef2aefe21c229bc30c51133a917f697817f9435d1760e56"
+    },
+    {
+      "path": "data/reviewer-demo/osm-context.gpkg",
+      "role": "buildings and land surfaces",
+      "input_kind": "published_snapshot",
+      "bytes": 466944,
+      "sha256": "1ee6d4b7be9a240adb49a6cfa4ac9e425ef18506563b60357299bdbe31015cf6"
+    },
+    {
+      "path": "data/reviewer-demo/lsoa-boundaries.gpkg",
+      "role": "statistical-area geometry",
+      "input_kind": "published_snapshot",
+      "bytes": 110592,
+      "sha256": "d8b9db35374de2912dc9a0ba69141bbbd657ab0c80785ba151ea222dd16819e5"
+    },
+    {
+      "path": "data/reviewer-demo/census.csv",
+      "role": "population and social indicators",
+      "input_kind": "published_snapshot",
+      "bytes": 1902,
+      "sha256": "988e8b1a354955630c492d52de2ee58ce84e5b879ca75bb5e3137c71c594d9b6"
+    },
+    {
+      "path": "data/reviewer-demo/transport-access.csv",
+      "role": "public transport accessibility",
+      "input_kind": "published_snapshot",
+      "bytes": 724,
+      "sha256": "2679298a84f744fd33ca3d29e1abf7a12392e50103d18fcd888f8e0ff29bc00b"
+    },
+    {
+      "path": "data/reviewer-demo/historical-fires.gpkg",
+      "role": "historical fire incidents",
+      "input_kind": "published_snapshot",
+      "bytes": 466944,
+      "sha256": "8fcf0d719daac69ac7afa06be44a9cc9419c3a7c1608186b187dcfa9406afdb7"
+    },
+    {
+      "path": "data/reviewer-demo/street-network.shp",
+      "role": "street geometry graph",
+      "input_kind": "local_case_input",
+      "bytes": 141692,
+      "sha256": "3d68c4be344ae9260992a28d6db9a9333a6d30d13a2c2fae7c085f7055de9e53"
+    },
+    {
+      "path": "data/reviewer-demo/housing.csv",
+      "role": "economic exposure indicator",
+      "input_kind": "local_case_input",
+      "bytes": 261,
+      "sha256": "968f0ec4e8f7ca9e98be9da22599153749b9cc6cef417dc2440fb2903e63f3c8"
+    },
+    {
+      "path": "data/reviewer-demo/street-network.dbf",
+      "role": "street-network attributes, projection or index",
+      "input_kind": "local_case_input",
+      "bytes": 30637,
+      "sha256": "c7870ea6ae9c620c8c1360701076e45ccf6752b0d44b3dc1d111b7906b7f3631"
+    },
+    {
+      "path": "data/reviewer-demo/street-network.prj",
+      "role": "street-network attributes, projection or index",
+      "input_kind": "local_case_input",
+      "bytes": 417,
+      "sha256": "d97d276680377a05a19a8b8030ae04c4a87e883a9e5c07d0c646e5402e773a89"
+    },
+    {
+      "path": "data/reviewer-demo/street-network.shx",
+      "role": "street-network attributes, projection or index",
+      "input_kind": "local_case_input",
+      "bytes": 12972,
+      "sha256": "37390af489a4d0260a524e9bf1f235e6527a2d0536a49c0b32c7a00c4d3c4aef"
+    },
+    {
+      "path": "data/reviewer-demo/street-network.cpg",
+      "role": "street-network attributes, projection or index",
+      "input_kind": "local_case_input",
+      "bytes": 5,
+      "sha256": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824"
+    },
+    {
+      "path": "data/reviewer-demo/manifest.json",
+      "role": "case subset provenance and original source hashes",
+      "input_kind": "provenance",
+      "bytes": 8706,
+      "sha256": "b6169967009a73bba27f2b2109c0d2fc8f994b3da01dd3787f67e3dcfa6eb879"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "vulnerability-grid.geojson",
+      "bytes": 36977,
+      "sha256": "48fb2b9309a8a1f1a9fa56b473d005ba22f24928aa9773e3eb5a20e3d45966ac"
+    },
+    {
+      "path": "response-routes.geojson",
+      "bytes": 6696,
+      "sha256": "af5759264006a94b70d6e7c7d3a086f66243c0646203528e5bfefb97b6e6fb92"
+    },
+    {
+      "path": "workflow-result.json",
+      "bytes": 18878,
+      "sha256": "cf35344ccc4984857b505796ff2cecc1eaf35ebb039fede56afe3f443f52137b"
+    },
+    {
+      "path": "response-plan.json",
+      "bytes": 11315,
+      "sha256": "605bd077f66251a7ad0cd918e7c534af38230eeca6cae85af1d321b0f7e2a12a"
+    },
+    {
+      "path": "action-guide.md",
+      "bytes": 2444,
+      "sha256": "b7e139343f808db1b0b3484b9e92c500b4c6fd5989c27878ae14544ba6b6ba50"
+    },
+    {
+      "path": "dashboard.html",
+      "bytes": 296587,
+      "sha256": "64d32e9dcf40b3dce92541d04b0f828666149559253b933fbecf10959e5fc76b"
+    },
+    {
+      "path": "analysis.gpkg",
+      "bytes": 1302528,
+      "sha256": "95083a8792539ca7a66264b5ba11f8699f5fe5f6451e7afd8646797f0b0b4758"
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "schema_version": 1,
+  "scenario_id": "somerset-house-resilience-demo",
+  "scenario_config_sha256": "6b3e95417f88280e5ef2aefe21c229bc30c51133a917f697817f9435d1760e56",
+  "purpose": "Exact compact inputs for the four-stage Somerset House reference case",
+  "crs": "EPSG:27700",
+  "target_bounds": [
+    530250.0,
+    180250.0,
+    531250.0,
+    181250.0
+  ],
+  "road_query_bounds": [
+    529450.0,
+    179450.0,
+    532050.0,
+    182050.0
+  ],
+  "historical_fire_context_radius_m": 2000,
+  "transformations": [
+    "spatial and temporal row selection",
+    "column selection for housing",
+    "file-format serialization"
+  ],
+  "unchanged": [
+    "source geometry coordinates",
+    "source attribute values",
+    "source feature order",
+    "source observation provenance"
+  ],
+  "scenario_assumptions": "data/scenarios/somerset-house-resilience-demo.json",
+  "inputs": [
+    {
+      "path": "osm-context.gpkg",
+      "source_path": "data/external/osm/derived/gridguard_demo_osm_context.gpkg",
+      "source_sha256": "42a1b6bf3a0b895f7c6f31c72934f1a880d98b0675dcfb6c5074fe1701d0114d",
+      "sha256": "1ee6d4b7be9a240adb49a6cfa4ac9e425ef18506563b60357299bdbe31015cf6",
+      "bytes": 466944,
+      "records": 540,
+      "role": "Published building footprints",
+      "selection": "Features intersecting the stated case extent; geometries are not clipped.",
+      "licence_status": "See the source manifest in data/external.",
+      "layer": "buildings"
+    },
+    {
+      "path": "osm-context.gpkg",
+      "source_path": "data/external/osm/derived/gridguard_demo_osm_context.gpkg",
+      "source_sha256": "42a1b6bf3a0b895f7c6f31c72934f1a880d98b0675dcfb6c5074fe1701d0114d",
+      "sha256": "1ee6d4b7be9a240adb49a6cfa4ac9e425ef18506563b60357299bdbe31015cf6",
+      "bytes": 466944,
+      "records": 82,
+      "role": "Published land and water surfaces",
+      "selection": "Features intersecting the stated case extent; geometries are not clipped.",
+      "licence_status": "See the source manifest in data/external.",
+      "layer": "land_surfaces"
+    },
+    {
+      "path": "lsoa-boundaries.gpkg",
+      "source_path": "data/external/ons/derived/london_lsoa_2021_bgc_v5.gpkg",
+      "source_sha256": "e33f259fa674e00520bf5701c95c06a8ff4c843bbf625ca951b1e989b08ece6a",
+      "sha256": "d8b9db35374de2912dc9a0ba69141bbbd657ab0c80785ba151ea222dd16819e5",
+      "bytes": 110592,
+      "records": 11,
+      "role": "Published statistical-area geometry",
+      "selection": "Features intersecting the stated case extent; geometries are not clipped.",
+      "licence_status": "See the source manifest in data/external.",
+      "layer": "lsoa_2021_london"
+    },
+    {
+      "path": "historical-fires.gpkg",
+      "source_path": "data/external/lfb/derived/lfb_fires_2018_onwards.gpkg",
+      "source_sha256": "de43e5582a7423fba65ca55664809be8d3d9dc192a15053ce47863e105edad22",
+      "sha256": "8fcf0d719daac69ac7afa06be44a9cc9419c3a7c1608186b187dcfa9406afdb7",
+      "bytes": 466944,
+      "records": 1047,
+      "role": "Published pre-event historical fire observations",
+      "selection": "Features intersecting the stated case extent; geometries are not clipped. Local call time in [2022-08-17T11:59:27, 2024-08-17T11:59:27); replay event excluded.",
+      "licence_status": "See the source manifest in data/external.",
+      "layer": "fire_incidents"
+    },
+    {
+      "path": "street-network.shp",
+      "source_path": "data/Shapefiles_London/01_LondonStreetNetwork.shp",
+      "source_sha256": "ee923f781827cdf6026bcf41e990744d9f7ebf80518be4ee3c834acca0add451",
+      "sha256": "3d68c4be344ae9260992a28d6db9a9333a6d30d13a2c2fae7c085f7055de9e53",
+      "bytes": 141692,
+      "records": 1609,
+      "role": "Local case street-network geometry",
+      "selection": "Features intersecting the stated case extent; geometries are not clipped.",
+      "licence_status": "Original source and redistribution terms have not been independently verified. This is a subset of the project-provided local case input; the repository code licence does not grant rights to this dataset."
+    },
+    {
+      "path": "street-network.dbf",
+      "source_path": "data/Shapefiles_London/01_LondonStreetNetwork.dbf",
+      "source_sha256": "fd3c135873685f7455119cea95267bd6f894f8a6cf6f61e45d1d1210acf18f1a",
+      "sha256": "c7870ea6ae9c620c8c1360701076e45ccf6752b0d44b3dc1d111b7906b7f3631",
+      "bytes": 30637,
+      "records": 0,
+      "role": "Street-network shapefile companion",
+      "selection": "Companion file for the extracted street-network geometry.",
+      "licence_status": "Original source and redistribution terms have not been independently verified. This is a subset of the project-provided local case input; the repository code licence does not grant rights to this dataset."
+    },
+    {
+      "path": "street-network.prj",
+      "source_path": "data/Shapefiles_London/01_LondonStreetNetwork.prj",
+      "source_sha256": "d97d276680377a05a19a8b8030ae04c4a87e883a9e5c07d0c646e5402e773a89",
+      "sha256": "d97d276680377a05a19a8b8030ae04c4a87e883a9e5c07d0c646e5402e773a89",
+      "bytes": 417,
+      "records": 0,
+      "role": "Street-network shapefile companion",
+      "selection": "Companion file for the extracted street-network geometry.",
+      "licence_status": "Original source and redistribution terms have not been independently verified. This is a subset of the project-provided local case input; the repository code licence does not grant rights to this dataset."
+    },
+    {
+      "path": "street-network.shx",
+      "source_path": "data/Shapefiles_London/01_LondonStreetNetwork.shx",
+      "source_sha256": "3c82f9ec3c0e3e7e31ef8305998c94802ea0b3de414cec56724b283ec9f72c0a",
+      "sha256": "37390af489a4d0260a524e9bf1f235e6527a2d0536a49c0b32c7a00c4d3c4aef",
+      "bytes": 12972,
+      "records": 0,
+      "role": "Street-network shapefile companion",
+      "selection": "Companion file for the extracted street-network geometry.",
+      "licence_status": "Original source and redistribution terms have not been independently verified. This is a subset of the project-provided local case input; the repository code licence does not grant rights to this dataset."
+    },
+    {
+      "path": "street-network.cpg",
+      "source_path": "data/Shapefiles_London/01_LondonStreetNetwork.cpg",
+      "source_sha256": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824",
+      "sha256": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824",
+      "bytes": 5,
+      "records": 0,
+      "role": "Street-network shapefile companion",
+      "selection": "Companion file for the extracted street-network geometry.",
+      "licence_status": "Original source and redistribution terms have not been independently verified. This is a subset of the project-provided local case input; the repository code licence does not grant rights to this dataset."
+    },
+    {
+      "path": "census.csv",
+      "source_path": "data/external/ons/derived/london_census_2021_vulnerability.csv",
+      "source_sha256": "3c1146c1dc348c0517e7fae65cd035ad509e39549747748d0448c7641962dc1d",
+      "sha256": "988e8b1a354955630c492d52de2ee58ce84e5b879ca75bb5e3137c71c594d9b6",
+      "bytes": 1902,
+      "records": 11,
+      "role": "Published population and social indicators",
+      "selection": "Original rows matching the LSOA codes intersecting the 1 km target area.",
+      "licence_status": "See the source manifest in data/external."
+    },
+    {
+      "path": "transport-access.csv",
+      "source_path": "data/external/tfl/derived/london_lsoa_ptal_2023.csv",
+      "source_sha256": "a6cb0520e6a1691d5186f221027b03748d974cd6b392c57983391bce61f3062b",
+      "sha256": "2679298a84f744fd33ca3d29e1abf7a12392e50103d18fcd888f8e0ff29bc00b",
+      "bytes": 724,
+      "records": 11,
+      "role": "Published public transport accessibility",
+      "selection": "Original rows matching the LSOA codes intersecting the 1 km target area.",
+      "licence_status": "See the source manifest in data/external."
+    },
+    {
+      "path": "housing.csv",
+      "source_path": "data/housing.csv",
+      "source_sha256": "2eea9c8802d9c764b18f0df398fee2bfb1766a0c428af4779262146870679285",
+      "sha256": "968f0ec4e8f7ca9e98be9da22599153749b9cc6cef417dc2440fb2903e63f3c8",
+      "bytes": 261,
+      "records": 11,
+      "role": "Local case economic exposure indicator",
+      "selection": "Original rows matching the LSOA codes intersecting the 1 km target area.",
+      "licence_status": "Original source and redistribution terms have not been independently verified. This is a subset of the project-provided local case input; the repository code licence does not grant rights to this dataset."
+    }
+  ]
+}

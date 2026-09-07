@@ -31,13 +31,23 @@ from shapely.ops import transform as transform_geometry
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG_PATH = ROOT / "data" / "scenarios" / "somerset-house-resilience-demo.json"
-OSM_PATH = ROOT / "data" / "external" / "osm" / "derived" / "gridguard_demo_osm_context.gpkg"
-LSOA_PATH = ROOT / "data" / "external" / "ons" / "derived" / "london_lsoa_2021_bgc_v5.gpkg"
-CENSUS_PATH = ROOT / "data" / "external" / "ons" / "derived" / "london_census_2021_vulnerability.csv"
-PTAL_PATH = ROOT / "data" / "external" / "tfl" / "derived" / "london_lsoa_ptal_2023.csv"
-LFB_PATH = ROOT / "data" / "external" / "lfb" / "derived" / "lfb_fires_2018_onwards.gpkg"
-ROAD_PATH = ROOT / "data" / "Shapefiles_London" / "01_LondonStreetNetwork.shp"
-HOUSING_PATH = ROOT / "data" / "housing.csv"
+REVIEWER_DATA = ROOT / "data" / "reviewer-demo"
+
+
+def _case_input(snapshot_name: str, full_relative_path: str) -> Path:
+    """Prefer the exact bundled case subset; retain the full-checkout fallback."""
+
+    snapshot = REVIEWER_DATA / snapshot_name
+    return snapshot if snapshot.is_file() else ROOT / full_relative_path
+
+
+OSM_PATH = _case_input("osm-context.gpkg", "data/external/osm/derived/gridguard_demo_osm_context.gpkg")
+LSOA_PATH = _case_input("lsoa-boundaries.gpkg", "data/external/ons/derived/london_lsoa_2021_bgc_v5.gpkg")
+CENSUS_PATH = _case_input("census.csv", "data/external/ons/derived/london_census_2021_vulnerability.csv")
+PTAL_PATH = _case_input("transport-access.csv", "data/external/tfl/derived/london_lsoa_ptal_2023.csv")
+LFB_PATH = _case_input("historical-fires.gpkg", "data/external/lfb/derived/lfb_fires_2018_onwards.gpkg")
+ROAD_PATH = _case_input("street-network.shp", "data/Shapefiles_London/01_LondonStreetNetwork.shp")
+HOUSING_PATH = _case_input("housing.csv", "data/housing.csv")
 
 OBJECTIVE_LABELS = {
     "protect_people": "Protect people first",
@@ -1756,6 +1766,16 @@ def run_response_plan(
         (ROAD_PATH, "street geometry graph", "local_case_input"),
         (HOUSING_PATH, "economic exposure indicator", "local_case_input"),
     ]
+    if ROAD_PATH.suffix == ".shp":
+        source_files.extend(
+            (companion, "street-network attributes, projection or index", "local_case_input")
+            for suffix in (".dbf", ".prj", ".shx", ".cpg")
+            if (companion := ROAD_PATH.with_suffix(suffix)).is_file()
+        )
+    if any(path.parent == REVIEWER_DATA for path, _, _ in source_files):
+        subset_manifest = REVIEWER_DATA / "manifest.json"
+        if subset_manifest.is_file():
+            source_files.append((subset_manifest, "case subset provenance and original source hashes", "provenance"))
     manifest = {
         "schema_version": 1,
         "scenario_id": config["scenario_id"],

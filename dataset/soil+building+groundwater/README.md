@@ -1,7 +1,10 @@
 # Global Input Dataset Catalog
 
-This directory documents the three global input products used to construct
-natural-background and normal human-activity indicators.
+This optional catalog documents three global products considered for natural
+background and human-activity indicators. It includes metadata, previews and
+download helpers; full source rasters are not included here. These products are
+not prerequisites for the bundled GridGuard London demonstration, whose soil
+values are declared exercise assumptions.
 
 ## Dataset summary
 
@@ -23,10 +26,11 @@ other properties, with mean, quantile, and uncertainty layers. Browse the
 [official data catalog](https://files.isric.org/soilgrids/latest/data/) or
 [documentation](https://docs.isric.org/globaldata/soilgrids/).
 
-Download an AOI as a Cloud Optimized GeoTIFF (requires GDAL):
+From the repository root, optionally download an AOI as a Cloud Optimized
+GeoTIFF (requires GDAL):
 
 ```sh
-bash dataset/download/download-soilgrids-aoi.sh \
+bash "dataset/soil+building+groundwater/download/download-soilgrids-aoi.sh" \
   clay 0-5cm mean 120.08 30.50 121.98 32.71
 ```
 
@@ -50,7 +54,7 @@ shows log-scaled building volume over the Yangtze Delta; the downloaded raster
 stores volume in m³. Download all four global layers (about 10.9 GiB):
 
 ```sh
-bash dataset/download/download-wsf3d.sh
+bash "dataset/soil+building+groundwater/download/download-wsf3d.sh"
 ```
 
 Append `--with-material-stock` to also fetch the companion global total-material
@@ -67,7 +71,7 @@ millimetres equivalent water height. Download the official v1.12 archive
 (about 1.2 GiB):
 
 ```sh
-bash dataset/download/download-g3p.sh
+bash "dataset/soil+building+groundwater/download/download-g3p.sh"
 ```
 
 See the [GFZ product record](https://doi.org/10.5880/G3P.2024.001) and the

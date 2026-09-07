@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at_utc": "2026-09-04T08:15:42+00:00",
+  "generated_at_utc": "2026-09-06T11:17:44+00:00",
   "incident_id": "lfb-136884-17082024",
   "data_inputs": [
     {
@@ -94,8 +94,8 @@
         "path": "scripts/run_scenario.py",
         "role": "executable pipeline source",
         "provenance_status": "local source snapshot",
-        "bytes": 47786,
-        "sha256": "ce1edef0f1da20b2687fb0b1c569cbca1e2d7789a23bb0450a087e49b4d1889d"
+        "bytes": 48688,
+        "sha256": "a384d42ddbd3e72a357da941510b066679ed0ba5eafac24d0cad6a83817340c8"
       },
       {
         "path": "scripts/validate_scenario.py",
@@ -108,8 +108,8 @@
         "path": "scripts/render_dashboard.py",
         "role": "executable pipeline source",
         "provenance_status": "local source snapshot",
-        "bytes": 30023,
-        "sha256": "effb08677ca27838096221be544b9e30a1df508cdfa4f0df4376c082fb9bb6c9"
+        "bytes": 30348,
+        "sha256": "411ac49542aa24388f08e01283bd057966f70632894ab54bf16951b01253148e"
       },
       {
         "path": "scripts/build_lfb_fire_baseline.py",
@@ -126,28 +126,28 @@
       "role": "multi-layer spatial analysis",
       "provenance_status": "derived",
       "bytes": 876544,
-      "sha256": "cb8a3fda33d9d1f4475ae523ee528020128e8112ce060afed8795441e99e543e"
+      "sha256": "7d49b32d91d369e2ee85896745ae2cd64c394a03ddf05f5e7a5600ebd22b1674"
     },
     {
       "path": "outputs/lfb-136884-17082024/summary.json",
       "role": "machine-readable result",
       "provenance_status": "derived",
       "bytes": 9227,
-      "sha256": "19324c6445ccb50fd92e50a91786a1742e011f8119da352feb1347ee742ea892"
+      "sha256": "c690db31aaa9aeeabc38ec6b29b47b5e54ad253ca4b68191df937955337fa42d"
     },
     {
       "path": "outputs/lfb-136884-17082024/report.md",
       "role": "human-readable result",
       "provenance_status": "derived",
-      "bytes": 4197,
-      "sha256": "4624b2e9c7c3272f302bf4f6b5ba2a57e6314d6a3f290a0bea96354ce5522cd5"
+      "bytes": 4601,
+      "sha256": "a2c25f06e926031d7c9a36df4a586dd16d3b0e3329b5438696597c468d031047"
     },
     {
       "path": "outputs/lfb-136884-17082024/dashboard.html",
       "role": "portable interactive evidence dashboard",
       "provenance_status": "derived; embedded GeoJSON; no remote runtime dependencies",
-      "bytes": 697848,
-      "sha256": "156d78151e9dd93823d0508bfd807e9d9afcc1c93f11b4610794e1f7cb0c962c"
+      "bytes": 698173,
+      "sha256": "6b721647ac2f758f6cd574f177b3560d5084daa27d2d6e48f643e0a13d20eebd"
     }
   ],
   "decision_gate": {

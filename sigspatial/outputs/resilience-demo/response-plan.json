@@ -1,0 +1,438 @@
+{
+  "status": "complete",
+  "response_level": 3,
+  "decision_score": 59.0,
+  "decision_thresholds": [
+    32,
+    50,
+    68
+  ],
+  "decision": {
+    "reviewer": "Demo Reviewer",
+    "approved_at_utc": "2026-09-06T11:17:24+00:00",
+    "objective": "protect_people",
+    "objective_label": "Protect people first",
+    "priority_asset_id": "A-SOMERSET",
+    "priority_asset_name": "Somerset House",
+    "risk_tolerance": "balanced",
+    "risk_tolerance_label": "Balanced",
+    "note": "Protect visitors first and keep access to Somerset House clear."
+  },
+  "optimization": {
+    "cell_ranking": "weighted for protect_people",
+    "response_threshold_profile": "balanced",
+    "route_cost": "street length multiplied by the selected risk penalty and each crossed cell's composite score",
+    "route_demand": "22% of the cell population estimate plus 35% of its social score, with a minimum exercise group of 24",
+    "resource_rule": "level-scaled inventory assigned in priority-cell order without exceeding availability",
+    "constraints": [
+      "open exercise hubs",
+      "remaining hub capacity",
+      "connected street graph",
+      "declared resource inventory"
+    ]
+  },
+  "priority_cells": [
+    {
+      "rank": 1,
+      "cell_id": "G1-2",
+      "priority_score": 64.1,
+      "composite_score": 61.8,
+      "population_estimate": 312.4
+    },
+    {
+      "rank": 2,
+      "cell_id": "G3-1",
+      "priority_score": 63.9,
+      "composite_score": 60.9,
+      "population_estimate": 315.4
+    },
+    {
+      "rank": 3,
+      "cell_id": "G1-1",
+      "priority_score": 63.1,
+      "composite_score": 58.9,
+      "population_estimate": 337.3
+    },
+    {
+      "rank": 4,
+      "cell_id": "G2-2",
+      "priority_score": 63.0,
+      "composite_score": 62.1,
+      "population_estimate": 264.9
+    }
+  ],
+  "routes": [
+    {
+      "route_id": "ROUTE-1",
+      "origin_cell": "G1-2",
+      "shelter_id": "S-NORTH",
+      "shelter_name": "North assembly hub",
+      "assigned_people": 91,
+      "network_distance_m": 427.5,
+      "average_route_risk": 59.9,
+      "weighted_route_cost": 734.8,
+      "risk_tolerance": "balanced",
+      "route_kind": "exercise_hazard_weighted_network_route"
+    },
+    {
+      "route_id": "ROUTE-2",
+      "origin_cell": "G3-1",
+      "shelter_id": "S-NORTH",
+      "shelter_name": "North assembly hub",
+      "assigned_people": 93,
+      "network_distance_m": 811.0,
+      "average_route_risk": 59.9,
+      "weighted_route_cost": 1394.4,
+      "risk_tolerance": "balanced",
+      "route_kind": "exercise_hazard_weighted_network_route"
+    },
+    {
+      "route_id": "ROUTE-3",
+      "origin_cell": "G1-1",
+      "shelter_id": "S-EAST",
+      "shelter_name": "East assembly hub",
+      "assigned_people": 98,
+      "network_distance_m": 1250.5,
+      "average_route_risk": 55.7,
+      "weighted_route_cost": 2086.3,
+      "risk_tolerance": "balanced",
+      "route_kind": "exercise_hazard_weighted_network_route"
+    },
+    {
+      "route_id": "ROUTE-4",
+      "origin_cell": "G2-2",
+      "shelter_id": "S-SOUTH",
+      "shelter_name": "South assembly hub",
+      "assigned_people": 79,
+      "network_distance_m": 835.2,
+      "average_route_risk": 49.1,
+      "weighted_route_cost": 1327.4,
+      "risk_tolerance": "balanced",
+      "route_kind": "exercise_hazard_weighted_network_route"
+    }
+  ],
+  "shelters": [
+    {
+      "site_id": "S-NORTH",
+      "name": "North assembly hub",
+      "capacity": 210,
+      "accessible": true,
+      "open": true,
+      "input_kind": "exercise_assumption",
+      "remaining_capacity": 26
+    },
+    {
+      "site_id": "S-EAST",
+      "name": "East assembly hub",
+      "capacity": 360,
+      "accessible": true,
+      "open": true,
+      "input_kind": "exercise_assumption",
+      "remaining_capacity": 262
+    },
+    {
+      "site_id": "S-SOUTH",
+      "name": "South assembly hub",
+      "capacity": 520,
+      "accessible": true,
+      "open": true,
+      "input_kind": "exercise_assumption",
+      "remaining_capacity": 441
+    }
+  ],
+  "resources": {
+    "allocations": [
+      {
+        "resource_id": "R-FIRE",
+        "resource": "Fire response units",
+        "cell_id": "G1-2",
+        "quantity": 2,
+        "unit": "teams"
+      },
+      {
+        "resource_id": "R-FIRE",
+        "resource": "Fire response units",
+        "cell_id": "G3-1",
+        "quantity": 2,
+        "unit": "teams"
+      },
+      {
+        "resource_id": "R-FIRE",
+        "resource": "Fire response units",
+        "cell_id": "G1-1",
+        "quantity": 2,
+        "unit": "teams"
+      },
+      {
+        "resource_id": "R-FIRE",
+        "resource": "Fire response units",
+        "cell_id": "G2-2",
+        "quantity": 1,
+        "unit": "teams"
+      },
+      {
+        "resource_id": "R-MED",
+        "resource": "Medical support units",
+        "cell_id": "G1-2",
+        "quantity": 2,
+        "unit": "teams"
+      },
+      {
+        "resource_id": "R-MED",
+        "resource": "Medical support units",
+        "cell_id": "G3-1",
+        "quantity": 1,
+        "unit": "teams"
+      },
+      {
+        "resource_id": "R-MED",
+        "resource": "Medical support units",
+        "cell_id": "G1-1",
+        "quantity": 1,
+        "unit": "teams"
+      },
+      {
+        "resource_id": "R-MED",
+        "resource": "Medical support units",
+        "cell_id": "G2-2",
+        "quantity": 1,
+        "unit": "teams"
+      },
+      {
+        "resource_id": "R-SEARCH",
+        "resource": "Search and assistance units",
+        "cell_id": "G1-2",
+        "quantity": 1,
+        "unit": "teams"
+      },
+      {
+        "resource_id": "R-SEARCH",
+        "resource": "Search and assistance units",
+        "cell_id": "G3-1",
+        "quantity": 1,
+        "unit": "teams"
+      },
+      {
+        "resource_id": "R-SEARCH",
+        "resource": "Search and assistance units",
+        "cell_id": "G1-1",
+        "quantity": 1,
+        "unit": "teams"
+      },
+      {
+        "resource_id": "R-SEARCH",
+        "resource": "Search and assistance units",
+        "cell_id": "G2-2",
+        "quantity": 1,
+        "unit": "teams"
+      },
+      {
+        "resource_id": "R-TRAFFIC",
+        "resource": "Access-control units",
+        "cell_id": "G1-2",
+        "quantity": 2,
+        "unit": "teams"
+      },
+      {
+        "resource_id": "R-TRAFFIC",
+        "resource": "Access-control units",
+        "cell_id": "G3-1",
+        "quantity": 1,
+        "unit": "teams"
+      },
+      {
+        "resource_id": "R-TRAFFIC",
+        "resource": "Access-control units",
+        "cell_id": "G1-1",
+        "quantity": 1,
+        "unit": "teams"
+      },
+      {
+        "resource_id": "R-TRAFFIC",
+        "resource": "Access-control units",
+        "cell_id": "G2-2",
+        "quantity": 1,
+        "unit": "teams"
+      },
+      {
+        "resource_id": "R-BARRIER",
+        "resource": "Flood barrier kits",
+        "cell_id": "G1-2",
+        "quantity": 4,
+        "unit": "kits"
+      },
+      {
+        "resource_id": "R-BARRIER",
+        "resource": "Flood barrier kits",
+        "cell_id": "G3-1",
+        "quantity": 3,
+        "unit": "kits"
+      },
+      {
+        "resource_id": "R-BARRIER",
+        "resource": "Flood barrier kits",
+        "cell_id": "G1-1",
+        "quantity": 3,
+        "unit": "kits"
+      },
+      {
+        "resource_id": "R-BARRIER",
+        "resource": "Flood barrier kits",
+        "cell_id": "G2-2",
+        "quantity": 2,
+        "unit": "kits"
+      },
+      {
+        "resource_id": "R-HERITAGE",
+        "resource": "Heritage protection kits",
+        "cell_id": "G1-2",
+        "quantity": 2,
+        "unit": "kits"
+      },
+      {
+        "resource_id": "R-HERITAGE",
+        "resource": "Heritage protection kits",
+        "cell_id": "G3-1",
+        "quantity": 1,
+        "unit": "kits"
+      },
+      {
+        "resource_id": "R-HERITAGE",
+        "resource": "Heritage protection kits",
+        "cell_id": "G1-1",
+        "quantity": 1,
+        "unit": "kits"
+      },
+      {
+        "resource_id": "R-HERITAGE",
+        "resource": "Heritage protection kits",
+        "cell_id": "G2-2",
+        "quantity": 1,
+        "unit": "kits"
+      }
+    ],
+    "totals": {
+      "R-FIRE": {
+        "name": "Fire response units",
+        "allocated": 7,
+        "available": 8,
+        "unit": "teams"
+      },
+      "R-MED": {
+        "name": "Medical support units",
+        "allocated": 5,
+        "available": 5,
+        "unit": "teams"
+      },
+      "R-SEARCH": {
+        "name": "Search and assistance units",
+        "allocated": 4,
+        "available": 4,
+        "unit": "teams"
+      },
+      "R-TRAFFIC": {
+        "name": "Access-control units",
+        "allocated": 5,
+        "available": 5,
+        "unit": "teams"
+      },
+      "R-BARRIER": {
+        "name": "Flood barrier kits",
+        "allocated": 12,
+        "available": 12,
+        "unit": "kits"
+      },
+      "R-HERITAGE": {
+        "name": "Heritage protection kits",
+        "allocated": 5,
+        "available": 5,
+        "unit": "kits"
+      }
+    }
+  },
+  "critical_facilities": [
+    {
+      "asset_id": "A-SOMERSET",
+      "name": "Somerset House",
+      "category": "cultural heritage",
+      "selected_priority": true,
+      "grid_cell": "G2-2",
+      "local_composite_score": 62.1,
+      "actions": [
+        "isolate utilities",
+        "protect archive access",
+        "keep appliance approach clear"
+      ]
+    },
+    {
+      "asset_id": "A-STRAND",
+      "name": "Strand public access corridor",
+      "category": "transport access",
+      "selected_priority": false,
+      "grid_cell": "G2-2",
+      "local_composite_score": 62.1,
+      "actions": [
+        "separate pedestrian flow",
+        "reserve emergency access lane",
+        "post wayfinding staff"
+      ]
+    },
+    {
+      "asset_id": "A-EMBANKMENT",
+      "name": "Victoria Embankment access corridor",
+      "category": "riverside access",
+      "selected_priority": false,
+      "grid_cell": "G4-3",
+      "local_composite_score": 45.7,
+      "actions": [
+        "monitor water-side access",
+        "stage flood barriers",
+        "keep south exit clear"
+      ]
+    }
+  ],
+  "action_guide": [
+    {
+      "level": 1,
+      "name": "Monitor",
+      "trigger": "Decision score below 32",
+      "actions": [
+        "Keep data feeds running",
+        "Confirm contact list",
+        "Watch the highest-scoring grid cells"
+      ]
+    },
+    {
+      "level": 2,
+      "name": "Prepare",
+      "trigger": "Decision score from 32 to below 50",
+      "actions": [
+        "Open the coordination desk",
+        "Check assembly-hub capacity",
+        "Pre-position access-control teams"
+      ]
+    },
+    {
+      "level": 3,
+      "name": "Deploy",
+      "trigger": "Decision score from 50 to below 68",
+      "actions": [
+        "Activate assigned hubs",
+        "Deploy resources to priority cells",
+        "Use the generated exercise routes",
+        "Protect the selected critical asset"
+      ]
+    },
+    {
+      "level": 4,
+      "name": "Full response",
+      "trigger": "Decision score of 68 or higher",
+      "actions": [
+        "Activate all coordination functions",
+        "Use all available hub capacity",
+        "Recalculate routes after every hazard update",
+        "Request additional mutual-aid resources"
+      ]
+    }
+  ]
+}

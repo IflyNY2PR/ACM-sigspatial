@@ -1,71 +1,65 @@
 # Society data: NPP-VIIRS-like nighttime lights V2
 
-本目录收录第二版“类 NPP-VIIRS”年度夜间灯光数据（NPP-VIIRS-like NTL Data Version 2）。当前仓库包含 **2020 年**与 **2021 年**两个全球年度产品，采用 Git LFS 保存 ZIP 压缩包。
+This optional research background directory contains the **2020** and **2021** global annual NPP-VIIRS-like nighttime-light products, Version 2. The original ZIP archives are retained with Git LFS tracking. They are not required to run the bundled GridGuard London case.
 
-![2020 and 2021 global NPP-VIIRS-like nighttime lights](previews/nppviirs-like-v2-2020-2021.png)
+![Global nighttime-light preview for 2020 and 2021](previews/nppviirs-like-v2-2020-2021.png)
 
-## 当前文件
+## Retained files
 
-| 年份 | 压缩包 | ZIP 大小 | 内部 GeoTIFF | 投影 |
-|---|---|---:|---:|---|
+| Year | Archive | ZIP size | Contained GeoTIFF size | CRS |
+| --- | --- | ---: | ---: | --- |
 | 2020 | `raw/nppviirs_like_V2_2020.zip` | 82,415,922 bytes | 10,113,341,314 bytes | EPSG:4326 |
 | 2021 | `raw/nppviirs_like_V2_2021.zip` | 85,697,228 bytes | 10,115,810,602 bytes | EPSG:4326 |
 
-两个 GeoTIFF 均为单波段 `float32` 全球栅格，尺寸为 80,149 × 31,392，空间范围约为 180°W–180°E、65°S–76°N。压缩包无需完整解压即可通过 GDAL/Rasterio 的 ZIP 虚拟文件系统读取。
+Both GeoTIFFs are single-band `float32` global rasters with dimensions 80,149 × 31,392 pixels, covering approximately 180°W–180°E and 65°S–76°N. GDAL or Rasterio can read them through a ZIP virtual filesystem without fully extracting the rasters.
 
-## 数据来源
+## Source and attribution
 
-该产品的构建使用了七类输入数据：
+The contributors are Bailang Yu and Zuoqi Chen. The provider is the **National Earth System Science Data Center**, <https://www.geodata.cn>. The full catalog covers 1992–2025. Dataset DOI: [10.12009/YRDR.2026.3001.ver1.db](https://doi.org/10.12009/YRDR.2026.3001.ver1.db).
 
-1. 重采样后的 Landsat 年尺度 EVI 数据（Annual EVI from Landsat）；
-2. 经过过饱和校正和时序校正的 DMSP-OLS 夜间灯光数据（Harmonized DMSP-OLS NTL data）；
-3. NPP-VIIRS 月尺度夜间灯光数据（NPP-VIIRS NTL monthly data）；
-4. 全球水体日数据（The Global Daily Water Body Dataset）；
-5. 第一版“类 NPP-VIIRS”夜间灯光数据（Version 1 NTL data）；
-6. 模拟 NPP-VIIRS 夜间灯光数据（SVNTL data）；
-7. 实验室定标的 DMSP-OLS 夜间灯光产品（DMSP-OLS RNTL Data）。
+The associated methodology paper is [The 1992–2024 Global NPP-VIIRS-like Nighttime Light Annual Data from Deep Learning Super-Resolution Reconstruction](https://doi.org/10.34133/remotesensing.0874).
 
-数据贡献者为余柏蒗、陈佐旗，数据服务由国家地球系统科学数据中心提供。完整产品覆盖 1992–2025 年，数据 DOI 为 [`10.12009/YRDR.2026.3001.ver1.db`](https://doi.org/10.12009/YRDR.2026.3001.ver1.db)。方法和验证详见论文 [*The 1992–2024 Global NPP-VIIRS-like Nighttime Light Annual Data from Deep Learning Super-Resolution Reconstruction*](https://doi.org/10.34133/remotesensing.0874)。
+The provider's data-use statement requires source attribution and citation. The retained metadata do not identify a standard open-source data license; consult the provider's terms for any additional redistribution or commercial use.
 
-按照数据发布页的使用声明，成果中应标注“国家地球系统科学数据中心（https://www.geodata.cn）”作为数据来源并按要求引用。该声明不等同于标准开源许可证；再分发和商业使用前应核对数据中心的最新条款。
+## Product method
 
-## 产生与加工方法
+The source description uses a super-resolution Attention U-Net with skip connections and attention-gated residual features to harmonize DMSP-OLS and NPP-VIIRS observations. Landsat-derived EVI contributes to the EANTLI input. A relationship trained on the 2013 EANTLI and NPP-VIIRS annual product is applied to earlier years; the later sequence is built from NPP-VIIRS monthly products.
 
-研究采用带跳跃连接的超分辨率 Attention U-Net，对 DMSP-OLS 与 NPP-VIIRS 夜间灯光数据进行跨传感器校正。模型包括编码、解码和注意力门残差连接：编码器提取抽象特征，解码器重建高分辨率影像，注意力门用于抑制跳跃连接中的无关信息。
+The documented input families are annual Landsat EVI, harmonized DMSP-OLS nighttime lights, NPP-VIIRS monthly nighttime lights, the Global Daily Water Body Dataset, Version 1 nighttime lights, simulated NPP-VIIRS nighttime lights, and radiance-calibrated DMSP-OLS nighttime lights.
 
-首先由 Landsat EVI 等数据计算 EANTLI，以 2013 年 EANTLI 为输入、同年 NPP-VIIRS 年合成夜间灯光数据为验证目标，训练两套数据之间的关系。随后将 1992–2012 年 EANTLI 依次输入模型，生成对应年份的第二版“类 NPP-VIIRS”数据；2013–2025 年产品则由 NPP-VIIRS 月数据合成为年度产品，从而构成 1992 年以来的连续年度序列。
+## Spatial reference
 
-## 空间参考
+| Property | Value |
+| --- | --- |
+| CRS | WGS 84 / EPSG:4326 |
+| Nominal resolution | 500 m (15 arcsec) |
+| Retained file pixel size | Approximately 0.0044916° |
+| Units | nW·cm⁻²·sr⁻¹ |
+| Type | Single-band `float32` |
+| NoData | `-3.4028235e+38` |
 
-- 坐标参考系统：GCS WGS 1984 / EPSG:4326
-- 标称空间分辨率：500 m（15 arcsec）；当前文件地理变换约为 0.0044916°
-- 单位：nW·cm⁻²·sr⁻¹
-- 当前文件分辨率：约 0.0044916°
-- 数据类型：单波段 `float32`
-- NoData：`-3.4028235e+38`
+## Validation reported by the source
 
-## 质量说明
+The source description compares the 2012 product with NPP-VIIRS annual data at 100,000 random pixels, 34,000 cities and 3,000 provincial regions, including saturated DMSP-OLS areas.
 
-研究使用全球 100,000 个随机像元、34,000 个城市和 3,000 个省级区域，对2012年新产品与 NPP-VIIRS 年合成产品进行验证，并单独检查 DMSP-OLS 饱和区域和 NTL 强度分布。
+| Scale | R² | RMSE |
+| --- | ---: | ---: |
+| Pixels | 0.66 | 2.01 |
+| City total nighttime lights | 0.91 | 4,311 |
+| Provincial total nighttime lights | 0.93 | 39,225 |
+| Saturated DMSP-OLS areas | 0.54 | 20 |
 
-| 验证尺度 | R² | RMSE |
-|---|---:|---:|
-| 像元 | 0.66 | 2.01 |
-| 城市总 NTL | 0.91 | 4,311 |
-| 省级总 NTL | 0.93 | 39,225 |
-| DMSP-OLS 饱和区域 | 0.54 | 20 |
+These are source-reported product validation statistics, not GridGuard evaluation results.
 
-结果显示，新产品与 NPP-VIIRS 年度产品具有接近 1:1 的关系和相似的强度分布，可与 NPP-VIIRS 夜间灯光数据衔接使用。
+## Archive integrity
 
-## 完整性校验
-
-| 文件 | SHA-256 |
-|---|---|
+| File | SHA-256 |
+| --- | --- |
 | `nppviirs_like_V2_2020.zip` | `2443968d95956ca3d97765a78e03aa065fbd47ed1cfd63102b7a5ae159230212` |
 | `nppviirs_like_V2_2021.zip` | `02db58660c323237f2796275cebba8f62bf04387e0d882519847971961b63a0b` |
 
-## 预览图说明
+## Preview generation
 
-预览图直接从两个 ZIP 内的 GeoTIFF 顺序降采样生成，没有完整解压原始栅格。两幅图使用相同的 `log1p` 显示变换与颜色范围；该变换只用于可视化，不修改原始文件。
+The preview is downsampled directly from each archived GeoTIFF without extracting the full source raster. Both years use the same `log1p` display transform and color scale. The visualization does not modify the source files.
 
-机器可读元数据位于 [`metadata/datasets.json`](metadata/datasets.json)，预览生成脚本位于 [`scripts/generate_preview.py`](scripts/generate_preview.py)。
+See [machine-readable metadata](metadata/datasets.json) and the [preview generator](scripts/generate_preview.py).

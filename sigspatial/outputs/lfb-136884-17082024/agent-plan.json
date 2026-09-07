@@ -4,11 +4,11 @@
     "name": "GridGuard deterministic HITL controller",
     "version": "0.1.0",
     "source_path": "scripts/gridguard_agent.py",
-    "source_sha256": "a3b3c322e519d019bddc3128c56e60cfb2ec8b65a71c66e1a700589a39f19118",
+    "source_sha256": "23283b7fb2cf09de2c024b1755bce45dd195fe82db144584927165107644e585",
     "claim_boundary": "Local validation and orchestration scaffold; not an autonomous emergency decision-maker."
   },
-  "plan_id": "gg-7edca3c541aa9b3a",
-  "created_at_utc": "2026-09-04T08:15:43+00:00",
+  "plan_id": "gg-98057656009bdd21",
+  "created_at_utc": "2026-09-06T11:17:46+00:00",
   "status": "awaiting_human_approval",
   "objective": "Generate a reproducible historical fire exposure-screening brief for human review while enforcing geometry and routing safety gates.",
   "inputs": {
@@ -33,16 +33,67 @@
     ],
     "data_lineage": {
       "status": "passed",
+      "verification_scope": "Bundled derived data and required reviewer inputs; original source downloads are checked only when present.",
+      "manifest_count": 6,
       "manifests": [
         "data/external/ons/manifest.json",
         "data/external/tfl/manifest.json",
         "data/external/lfb/manifest.json",
         "data/external/lfb/planning-context-manifest.json",
-        "data/external/osm/manifest.json"
+        "data/external/osm/manifest.json",
+        "data/reviewer-demo/manifest.json"
       ],
-      "checked_file_count": 19,
+      "checked_file_count": 24,
+      "verified_file_count": 24,
+      "omitted_sources_count": 7,
+      "omitted_sources": [
+        {
+          "path": "data/external/ons/raw/census2021-ts007a.zip",
+          "status": "not_bundled",
+          "checksum_matches": null,
+          "expected_sha256": "041e57fa6d3243fd622772767bba08ea64dece3d57de909f1fbcf675f888cad7"
+        },
+        {
+          "path": "data/external/ons/raw/census2021-ts038.zip",
+          "status": "not_bundled",
+          "checksum_matches": null,
+          "expected_sha256": "74d42a2b4138d3182a17e99eba1140d571ee2a48edf4a0210ab525e1aca8bff6"
+        },
+        {
+          "path": "data/external/ons/raw/census2021-ts045.zip",
+          "status": "not_bundled",
+          "checksum_matches": null,
+          "expected_sha256": "95593dcd53247d4458e97edd7454577a63e47fd43be957f0a2460e872efdc070"
+        },
+        {
+          "path": "data/external/lfb/raw/LFB Incident Data from 2018 - 2023.xlsx",
+          "status": "not_bundled",
+          "checksum_matches": null,
+          "expected_sha256": "3248bc20f2bf9bac0c8c17c48d4cabd5a7cc1dc142078d85548b3e12beced9fe"
+        },
+        {
+          "path": "data/external/lfb/raw/LFB Incident data from 2024 onwards.xlsx",
+          "status": "not_bundled",
+          "checksum_matches": null,
+          "expected_sha256": "7375b381eed1f5e1504d355047847ca94dbb1009b9ea7458f558feaab0fdf5d6"
+        },
+        {
+          "path": "data/external/lfb/raw/Metadata.xlsx",
+          "status": "not_bundled",
+          "checksum_matches": null,
+          "expected_sha256": "95de52cfeb4e7a2555c10bac2876bca8a6ab81c97b9105945f9f51dd8944e969"
+        },
+        {
+          "path": "data/external/osm/raw/gridguard_demo_context_overpass.json",
+          "status": "not_bundled",
+          "checksum_matches": null,
+          "expected_sha256": "e93e0a3cbd51921a4b5d4de88be0375e467219d77ff657e31f9a0d33cd362cd8"
+        }
+      ],
+      "failure_count": 0,
+      "failed_files": [],
       "manifest_errors": [],
-      "failed_files": []
+      "verified_at_utc": "2026-09-06T11:17:46+00:00"
     },
     "lfb_snapshot_cutoff": "2026-07-31"
   },

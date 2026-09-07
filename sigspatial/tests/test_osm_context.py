@@ -2,8 +2,14 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import sys
+import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
+
+import geopandas as gpd
+from shapely.geometry import box
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -13,6 +19,8 @@ SPEC = importlib.util.spec_from_file_location(
 assert SPEC is not None and SPEC.loader is not None
 OSM = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(OSM)
+with patch.object(sys, "path", [str(ROOT / "scripts"), *sys.path]):
+    import run_scenario as PIPELINE
 
 
 def ring(west: float, south: float, east: float, north: float) -> list[dict[str, float]]:
@@ -26,7 +34,7 @@ def ring(west: float, south: float, east: float, north: float) -> list[dict[str,
 
 
 class OsmContextTests(unittest.TestCase):
-    def test_cached_snapshot_matches_manifest(self) -> None:
+    def test_derived_snapshot_matches_manifest(self) -> None:
         manifest = json.loads(OSM.MANIFEST.read_text(encoding="utf-8"))
         self.assertEqual(
             manifest["source"]["osm_base_timestamp_utc"],
@@ -36,7 +44,40 @@ class OsmContextTests(unittest.TestCase):
         self.assertEqual(manifest["quality"]["land_surface_features"], 350)
         self.assertEqual(manifest["quality"]["invalid_building_geometries"], 0)
         self.assertEqual(manifest["quality"]["invalid_land_surface_geometries"], 0)
+        for entry in manifest["derived"]:
+            path = ROOT / entry["path"]
+            self.assertTrue(path.is_file(), entry["path"])
+            self.assertEqual(path.stat().st_size, entry["bytes"])
+            self.assertEqual(OSM.sha256_file(path), entry["sha256"])
+        self.assertEqual(set(gpd.list_layers(OSM.OUTPUT)["name"]), {"buildings", "land_surfaces", "query_coverage"})
+
+    def test_original_cached_source_when_download_is_available(self) -> None:
+        if not OSM.RAW.is_file():
+            self.skipTest("Original OSM response is not bundled; raw-source revalidation requires downloading it.")
         self.assertIsNotNone(OSM.verify_cached())
+
+    def test_runtime_coverage_accepts_omitted_raw_but_rejects_corruption(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="gridguard-osm-coverage-") as directory:
+            root = Path(directory)
+            context = root / "context.gpkg"
+            manifest = root / "manifest.json"
+            raw = root / "raw.json"
+            coverage = gpd.GeoDataFrame(geometry=[box(0, 0, 100, 100)], crs=27700)
+            coverage.to_file(context, layer="query_coverage", driver="GPKG")
+            document = {
+                "sources": [{"path": "raw.json", "sha256": "0" * 64}],
+                "derived": [{"path": "context.gpkg", "sha256": OSM.sha256_file(context), "bytes": context.stat().st_size}],
+            }
+            manifest.write_text(json.dumps(document), encoding="utf-8")
+            with patch.object(PIPELINE, "ROOT", root), patch.object(PIPELINE, "OSM_CONTEXT", context), patch.object(PIPELINE, "OSM_MANIFEST", manifest):
+                self.assertTrue(PIPELINE.osm_snapshot_covers(box(10, 10, 20, 20)))
+                self.assertFalse(PIPELINE.osm_snapshot_covers(box(90, 90, 110, 110)))
+                raw.write_text("{}", encoding="utf-8")
+                self.assertFalse(PIPELINE.osm_snapshot_covers(box(10, 10, 20, 20)))
+                raw.unlink()
+                with context.open("ab") as handle:
+                    handle.write(b"modified")
+                self.assertFalse(PIPELINE.osm_snapshot_covers(box(10, 10, 20, 20)))
 
     def test_query_covers_both_fixtures_and_required_tags(self) -> None:
         _, areas = OSM.scenario_coverage()
