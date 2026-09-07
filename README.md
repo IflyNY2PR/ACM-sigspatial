@@ -15,7 +15,7 @@ python3 scripts/run_resilience_demo.py
 python3 app/server.py
 ```
 
-Open <http://127.0.0.1:8765> and follow the four numbered buttons. The bundled demonstration includes the compact spatial inputs needed for a complete run; no large dataset downloads are required. The four deterministic stages work without an AI API key. A configured Qwen key enables the agent's explanations and chat.
+Open <http://127.0.0.1:8765> and follow the four numbered buttons. The bundled demonstration includes the compact spatial inputs needed for a complete run; no large dataset downloads are required. The four deterministic stages work without an AI API key. A configured model API key enables the agent's explanations and chat.
 
 ## Start reviewing
 
@@ -32,19 +32,21 @@ The reference decision, **Protect people first + Somerset House + Balanced**, pr
 
 ## Agent and human responsibilities
 
-The browser runs four backend stages: prepare spatial context, assess vulnerability, record the human decision, and generate the response package. GeoPandas and NetworkX perform the spatial calculations. The Qwen agent uses nine read-only tools to explain the current session and its evidence. The user chooses the objective, priority place and planning style.
+The browser runs four backend stages: prepare spatial context, assess vulnerability, record the human decision, and generate the response package. GeoPandas and NetworkX perform the spatial calculations. The agent uses nine read-only tools to explain the current session and its evidence. The user chooses the objective, priority place and planning style.
 
-To enable chat, configure the server environment before starting it:
+GridGuard supports configurable language models through OpenAI-compatible APIs. Reviewers can use their preferred compatible provider and model; Alibaba Cloud / Qwen is the default configuration, and NVIDIA NIM is also supported.
+
+To enable chat with another provider, configure the server environment before starting it:
 
 ```bash
-export GRIDGUARD_PROVIDER=qwen
-export QWEN_API_KEY="YOUR_API_KEY"
-export QWEN_BASE_URL="https://YOUR_WORKSPACE_ID.cn-beijing.maas.aliyuncs.com/compatible-mode/v1"
-export QWEN_MODEL="qwen3.8-max"
+export GRIDGUARD_PROVIDER=openai-compatible
+export PROVIDER_API_KEY="YOUR_API_KEY"
+export PROVIDER_BASE_URL="https://YOUR_PROVIDER_HOST/v1"
+export PROVIDER_MODEL="YOUR_MODEL_ID"
 python3 app/server.py
 ```
 
-Use an endpoint and model enabled for your own provider account. Keys belong in the server environment.
+Use an HTTPS endpoint and model enabled for your own provider account. The API must support Chat Completions with function calling, bearer authentication, and the `temperature` and `max_tokens` parameters. Set the base URL without `/chat/completions`. Keys belong in the server environment. See the [provider setup instructions](sigspatial/README.md#optional-model-api-for-chat) for Qwen, NVIDIA and custom configuration.
 
 ## Repository layout
 

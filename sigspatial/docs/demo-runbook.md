@@ -14,7 +14,7 @@ python3 scripts/run_resilience_demo.py
 python3 app/server.py
 ```
 
-Open <http://127.0.0.1:8765>. The deterministic workflow uses the bundled inputs and works without an AI key. Configure Qwen using the [application README](../README.md) if you also want explanations and chat.
+Open <http://127.0.0.1:8765>. The deterministic workflow uses the bundled inputs and works without an AI key. Configure a supported model API using the [application README](../README.md) if you also want explanations and chat.
 
 ## Walk through the full product
 
@@ -23,7 +23,7 @@ Open <http://127.0.0.1:8765>. The deterministic workflow uses the bundled inputs
 3. Select **Protect people first**, **Somerset House** and **Balanced**. Enter the reviewer and note, select the checkbox, then click **3 · Confirm parameters**.
 4. Click **4 · Generate outputs**. The reference result is Level 3, four routes, 361 assigned people, six resource types and three protected facilities.
 5. Open **Interactive map**. Change risk layers, click cells, routes, hubs, facilities and buildings, then exercise layer switches, pan, zoom and reset.
-6. With Qwen enabled, use the four question shortcuts and expand **Data read by the agent**.
+6. With a model API configured, use the four question shortcuts and expand **Data read by the agent**.
 7. Open the action guide, JSON, GeoJSON, GeoPackage and manifest.
 8. Save the first result, click **Start over**, and repeat with another goal or planning style.
 
@@ -39,7 +39,7 @@ Run the automated checks from the application directory:
 python3 -m unittest discover -s tests -v
 ```
 
-With a running server and configured Qwen account, run the provider smoke check:
+With a running server and configured model API account, run the provider smoke check:
 
 ```bash
 python3 scripts/smoke_resilience_workflow.py

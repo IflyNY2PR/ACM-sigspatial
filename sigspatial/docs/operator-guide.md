@@ -14,7 +14,7 @@ python3 scripts/run_resilience_demo.py
 python3 app/server.py
 ```
 
-Open <http://127.0.0.1:8765>. The four numbered stages work without an AI key. To enable AI explanations and chat, configure Qwen as described in the [application README](../README.md) and restart the server.
+Open <http://127.0.0.1:8765>. The four numbered stages work without an AI key. To enable AI explanations and chat, configure a supported model API as described in the [application README](../README.md) and restart the server.
 
 The top card identifies a 1 km × 1 km area divided into sixteen 250 m blocks. The progress bar uses **Start**, **Ready**, **Waiting** and **Done**. A disabled button becomes available when its preceding stage is complete.
 
@@ -32,7 +32,7 @@ Click **2 · Run the assessment**.
 
 Read the **Combined area score**, the leading block and the four hazard averages: **Fire**, **Flood**, **Earthquake** and **Storm**. The lower row separates **Physical**, **People**, **Evacuation difficulty** and **Rescue access gaps**.
 
-The assessment ranks the combined vulnerability of blocks. The final response priority can change after your objective is applied in stage 4. With Qwen enabled, a briefing explains the stored stage results.
+The assessment ranks the combined vulnerability of blocks. The final response priority can change after your objective is applied in stage 4. With a model API configured, a briefing explains the stored stage results.
 
 ## 3. Record your planning decision
 
@@ -54,7 +54,7 @@ Click **4 · Generate outputs**.
 
 The backend ranks the sixteen blocks for your objective, sets the active response level, searches the street graph, assigns groups to hubs within capacity, allocates six resource types and prepares actions for three critical facilities. The card displays the response level, route count, assigned people, resource types and protected places.
 
-The generated links open the current session's map, action guide, JSON, GeoJSON, GeoPackage and manifest. With Qwen enabled, the agent can explain the final plan.
+The generated links open the current session's map, action guide, JSON, GeoJSON, GeoPackage and manifest. With a model API configured, the agent can explain the final plan.
 
 ## Explore the map
 

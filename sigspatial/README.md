@@ -48,7 +48,9 @@ Two routes assign 184 people to the North hub, which has capacity 210. The other
 
 ## Optional model API for chat
 
-Set these variables in the same terminal before starting the server:
+GridGuard supports configurable language models through OpenAI-compatible APIs. Reviewers can choose their own compatible provider and model. Alibaba Cloud / Qwen is the default configuration; NVIDIA NIM and custom compatible endpoints are also supported.
+
+For the default Qwen configuration, set these variables in the same terminal before starting the server:
 
 ```bash
 export GRIDGUARD_PROVIDER=qwen
@@ -133,7 +135,7 @@ python3 scripts/check_reviewer_release.py
 
 With Node.js installed, `make verify` also checks frontend JavaScript syntax. `make release` builds a reproducible source-and-evidence ZIP under `dist/`. Three raw-source revalidation tests are explicitly skipped when original downloads are absent; checks of the bundled inputs still run. GitHub Actions runs the same validation on Linux without a provider key.
 
-With a running server and Qwen configured, the provider smoke check is:
+With a running server and a model API configured, the provider smoke check is:
 
 ```bash
 python3 scripts/smoke_resilience_workflow.py

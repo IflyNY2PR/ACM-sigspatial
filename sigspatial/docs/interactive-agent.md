@@ -43,7 +43,8 @@ python3 app/server.py
 No AI key is required for spatial processing, assessment, human decisions or
 output generation. The compact bundled inputs avoid large data downloads.
 To enable explanations and chat, set your provider configuration before
-starting the server:
+starting the server. GridGuard supports Qwen, NVIDIA NIM and custom
+OpenAI-compatible model APIs. The following example uses the default Qwen configuration:
 
 ```bash
 export GRIDGUARD_PROVIDER=qwen
@@ -127,7 +128,7 @@ python3 -m unittest discover -s tests -v
 python3 scripts/run_resilience_demo.py
 ```
 
-With Qwen configured on the running server, verify native function calls as well:
+With a model API configured on the running server, verify native function calls as well:
 
 ```bash
 python3 scripts/smoke_resilience_workflow.py

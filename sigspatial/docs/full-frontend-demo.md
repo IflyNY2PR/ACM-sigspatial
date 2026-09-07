@@ -6,7 +6,7 @@ This example demonstrates all four stages, the result map and the optional agent
 
 Start the application as described in the [operator guide](operator-guide.md), then open <http://127.0.0.1:8765>. If a previous session is displayed, click **Start over**.
 
-The title is **Somerset House · Multi-hazard plan**. Qwen readiness is relevant only to explanations and chat; local assessment and planning can run without it.
+The title is **Somerset House · Multi-hazard plan**. Model API readiness is relevant only to explanations and chat; local assessment and planning can run without it.
 
 ## Prepare spatial context
 

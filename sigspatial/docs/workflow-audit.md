@@ -26,7 +26,7 @@ This document maps the intended four-stage architecture to the bundled `somerset
 
 ## Actual control flow
 
-The browser calls a Python HTTP backend. The backend stores spatial context, assessment, approval and run metadata in isolated session state. GeoPandas and NetworkX perform the calculations. The Qwen agent reads state and evidence through allow-listed tools; it does not independently approve a decision or invoke the planner.
+The browser calls a Python HTTP backend. The backend stores spatial context, assessment, approval and run metadata in isolated session state. GeoPandas and NetworkX perform the calculations. The agent reads state and evidence through allow-listed tools; it does not independently approve a decision or invoke the planner.
 
 The stages must run in order. Missing prerequisites return a conflict response; invalid decision values return a validation error. A model-provider failure leaves deterministic results intact.
 

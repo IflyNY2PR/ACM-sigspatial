@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exercise the complete GridGuard HTTP and Qwen tool workflow."""
+"""Exercise the complete GridGuard HTTP and model tool workflow."""
 
 from __future__ import annotations
 
@@ -51,7 +51,7 @@ def main() -> int:
 
     health = request(args.base_url, "/api/health")
     if not health.get("api_key_configured"):
-        raise RuntimeError("The server reports that the Qwen API key is not configured")
+        raise RuntimeError("The server reports that the selected provider API key is not configured")
 
     context = request(args.base_url, "/api/workflow/context", common)["context"]
     assessment = request(args.base_url, "/api/workflow/assess", common)["assessment"]
