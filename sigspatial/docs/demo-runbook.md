@@ -1,4 +1,4 @@
-# Reviewer runbook
+# Demo runbook
 
 Use the [complete frontend example](full-frontend-demo.md) for a guided case and the [operator guide](operator-guide.md) for all controls.
 
@@ -20,7 +20,7 @@ Open <http://127.0.0.1:8765>. The deterministic workflow uses the bundled inputs
 
 1. Click **1 · Prepare area data** and inspect soil, buildings, population, economy, transport and source roles.
 2. Click **2 · Run the assessment** and inspect the four hazard scores and four vulnerability components.
-3. Select **Protect people first**, **Somerset House** and **Balanced**. Enter the reviewer and note, select the checkbox, then click **3 · Confirm parameters**.
+3. Select **Protect people first**, **Somerset House** and **Balanced**. Enter the decision maker’s name and note, select the checkbox, then click **3 · Confirm parameters**.
 4. Click **4 · Generate outputs**. The reference result is Level 3, four routes, 361 assigned people, six resource types and three protected facilities.
 5. Open **Interactive map**. Change risk layers, click cells, routes, hubs, facilities and buildings, then exercise layer switches, pan, zoom and reset.
 6. With a model API configured, use the four question shortcuts and expand **Data read by the agent**.

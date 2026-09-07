@@ -1,8 +1,8 @@
 # GridGuard — flags
 
-GridGuard is a human-in-the-loop GeoAI agent for the [OASIS 2026 Student Challenge](https://rsvp.withgoogle.com/events/oasis-2026/). The complete Somerset House, London demonstration turns local spatial evidence and a human planning decision into multi-hazard scores, response levels, road routes, hub assignments, resources and an interactive map.
+GridGuard is a human-in-the-loop GeoAI application for exploring local hazards and generating resilience response plans. It was developed for the [OASIS 2026 Student Challenge](https://rsvp.withgoogle.com/events/oasis-2026/). The complete Somerset House, London demonstration turns local spatial evidence and a human planning decision into multi-hazard scores, response levels, road routes, hub assignments, resources and an interactive map.
 
-## Reviewer quickstart
+## Quickstart
 
 From the repository root, run:
 
@@ -17,7 +17,7 @@ python3 app/server.py
 
 Open <http://127.0.0.1:8765> and follow the four numbered buttons. The bundled demonstration includes the compact spatial inputs needed for a complete run; no large dataset downloads are required. The four deterministic stages work without an AI API key. A configured model API key enables the agent's explanations and chat.
 
-## Start reviewing
+## Guides and examples
 
 - [Operator guide](sigspatial/docs/operator-guide.md): exact frontend instructions, controls and troubleshooting.
 - [Complete frontend example](sigspatial/docs/full-frontend-demo.md): one decision and its expected outputs.
@@ -34,7 +34,7 @@ The reference decision, **Protect people first + Somerset House + Balanced**, pr
 
 The browser runs four backend stages: prepare spatial context, assess vulnerability, record the human decision, and generate the response package. GeoPandas and NetworkX perform the spatial calculations. The agent uses nine read-only tools to explain the current session and its evidence. The user chooses the objective, priority place and planning style.
 
-GridGuard supports configurable language models through OpenAI-compatible APIs. Reviewers can use their preferred compatible provider and model; Alibaba Cloud / Qwen is the default configuration, and NVIDIA NIM is also supported.
+GridGuard supports configurable language models through OpenAI-compatible APIs. Users can use their preferred compatible provider and model; Alibaba Cloud / Qwen is the default configuration, and NVIDIA NIM is also supported.
 
 To enable chat with another provider, configure the server environment before starting it:
 

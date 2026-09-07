@@ -507,7 +507,7 @@ resetButton.addEventListener("click", async () => {
     });
     messages.querySelectorAll(".message:not(:first-child)").forEach((node) => node.remove());
     approvalForm.reset();
-    $("#reviewer-input").value = "Demo Reviewer";
+    $("#reviewer-input").value = "Demo User";
     $("#approval-note").value = "Protect visitors first and keep access to Somerset House clear.";
     contextButton.textContent = "1 · Prepare area data";
     assessmentButton.textContent = "2 · Run the assessment";

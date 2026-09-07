@@ -16,7 +16,7 @@ This document maps the intended four-stage architecture to the bundled `somerset
 | 2 | Social and access vulnerability | Social need, evacuation resistance and rescue-access gaps |
 | 2 | Composite profile | Sixteen scored cells, risk bands, leading cells and the overall area score |
 | 2 | Agent interpretation | `get_spatial_context` and `get_multihazard_assessment` expose completed state |
-| 3 | Human decision interface | Goal, priority place, planning style, reviewer and note |
+| 3 | Human decision interface | Goal, priority place, planning style, decision maker and note |
 | 3 | Decision recording | Explicit confirmation stored before response planning is enabled |
 | 3–4 | Choice-dependent recomputation | Objective changes ranking; tolerance changes response thresholds and road-risk penalties |
 | 4 | Response guidance | Level 1–4 threshold profiles and action templates |

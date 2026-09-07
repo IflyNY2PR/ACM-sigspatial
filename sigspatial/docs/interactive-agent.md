@@ -56,7 +56,7 @@ python3 app/server.py
 
 Open <http://127.0.0.1:8765>.
 
-Reviewers can use another model API through the `openai-compatible` provider:
+Users can use another model API through the `openai-compatible` provider:
 
 ```bash
 export GRIDGUARD_PROVIDER=openai-compatible
@@ -104,7 +104,7 @@ curl -X POST http://127.0.0.1:8765/api/workflow/assess \
 
 curl -X POST http://127.0.0.1:8765/api/approve \
   -H 'Content-Type: application/json' \
-  -d '{"session_id":"demo20260904","reviewer":"Demo Reviewer","note":"Protect visitors first","acknowledged":true,"objective":"protect_people","priority_asset":"A-SOMERSET","risk_tolerance":"balanced"}'
+  -d '{"session_id":"demo20260904","reviewer":"Demo User","note":"Protect visitors first","acknowledged":true,"objective":"protect_people","priority_asset":"A-SOMERSET","risk_tolerance":"balanced"}'
 
 curl -X POST http://127.0.0.1:8765/api/workflow/run \
   -H 'Content-Type: application/json' \

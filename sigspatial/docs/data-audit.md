@@ -1,6 +1,6 @@
 # Data inventory and interpretation
 
-The reviewer release includes compact evidence for the Somerset House, London demonstration. Run the default case directly; downloading full London or global products is not a setup requirement.
+The application includes compact evidence for the Somerset House, London demonstration. Run the default case directly; downloading full London or global products is not a setup requirement.
 
 ## Bundled case geometry
 
@@ -31,7 +31,7 @@ Source documentation and manifests are retained under `data/external/`. See [thi
 - Street endpoints form a graph. Routing uses its largest connected component and snaps origins and hubs to graph nodes.
 - Published snapshots, local case inputs and exercise assumptions remain identified in context and manifest outputs.
 
-Acquisition helpers are retained for source refresh and provenance inspection. They are optional and may require network access, larger storage and source-specific dependencies. They are not part of the default reviewer quickstart.
+Acquisition helpers are retained for source refresh and provenance inspection. They are optional and may require network access, larger storage and source-specific dependencies. They are not part of the default quickstart.
 
 ## Derived assessment
 

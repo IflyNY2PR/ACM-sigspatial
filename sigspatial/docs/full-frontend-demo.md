@@ -55,7 +55,7 @@ Set:
 | **Main goal** | Protect people first |
 | **Priority place** | Somerset House |
 | **Planning style** | Balanced |
-| **Decision maker** | Demo Reviewer |
+| **Decision maker** | Demo User |
 | **Plan note** | Protect visitors first and keep access to Somerset House clear. |
 
 Select **Apply these choices to the response plan.** and click **3 · Confirm parameters**.

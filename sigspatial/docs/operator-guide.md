@@ -43,10 +43,10 @@ Fill the fields in **Set the planning priorities**:
 | **Main goal** | **Protect people first** emphasizes population, social need and evacuation difficulty. **Protect cultural assets** emphasizes fire, economic exposure and proximity to the chosen asset. **Keep access routes open** emphasizes evacuation, rescue gaps, flood and storm. |
 | **Priority place** | Somerset House, Strand public access corridor, or Victoria Embankment access corridor. The selected facility leads the protection list and contributes to asset-focused ranking. |
 | **Planning style** | **Cautious — act earlier** uses earlier response thresholds and a stronger road-risk penalty. **Balanced** uses the middle profile. **Rapid — shortest practical routes** reduces the road-risk penalty. |
-| **Decision maker** | Your name or a demonstration reviewer name, 2–100 characters. |
+| **Decision maker** | Your name or a demonstration user name, 2–100 characters. |
 | **Plan note** | Your reason for the decision, up to 500 characters. |
 
-Select **Apply these choices to the response plan.**, then click **3 · Confirm parameters**. The choices are recorded with the reviewer, time and note, and stage 4 becomes available.
+Select **Apply these choices to the response plan.**, then click **3 · Confirm parameters**. The choices are recorded with the decision maker, time and note, and stage 4 becomes available.
 
 ## 4. Generate the response package
 

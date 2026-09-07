@@ -13,7 +13,7 @@ Validation date: 6 September 2026. Team: flags.
 
 ## Scope
 
-Live model API calls (Qwen, NVIDIA, or a configured compatible provider) require the reviewer's own provider credentials; no credentials are shipped. Automated HTTP tests exercise the application and controlled provider responses, not current availability of a paid model endpoint.
+Live model API calls (Qwen, NVIDIA, or a configured compatible provider) require the user's own provider credentials; no credentials are shipped. Automated HTTP tests exercise the application and controlled provider responses, not current availability of a paid model endpoint.
 
 The published-data manifests retain their original source URLs, timestamps and hashes. Compact local street and housing inputs have not had their redistribution permissions established; consult `THIRD_PARTY_DATA.md` before public publication. The MIT licence applies only to the software.
 

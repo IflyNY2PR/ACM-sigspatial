@@ -1,6 +1,6 @@
 # GridGuard
 
-**Team: flags.** GridGuard is a human-in-the-loop GeoAI resilience-planning agent for the [OASIS 2026 challenge](https://rsvp.withgoogle.com/events/oasis-2026/). The bundled Somerset House case connects local evidence, four hazard assessments, a human decision and an inspectable response plan.
+**Team: flags.** GridGuard is a human-in-the-loop GeoAI application for exploring local hazards and generating resilience response plans, developed for the [OASIS 2026 challenge](https://rsvp.withgoogle.com/events/oasis-2026/). The bundled Somerset House case connects local evidence, four hazard assessments, a human decision and an inspectable response plan.
 
 ## Quickstart
 
@@ -48,7 +48,7 @@ Two routes assign 184 people to the North hub, which has capacity 210. The other
 
 ## Optional model API for chat
 
-GridGuard supports configurable language models through OpenAI-compatible APIs. Reviewers can choose their own compatible provider and model. Alibaba Cloud / Qwen is the default configuration; NVIDIA NIM and custom compatible endpoints are also supported.
+GridGuard supports configurable language models through OpenAI-compatible APIs. Users can choose their own compatible provider and model. Alibaba Cloud / Qwen is the default configuration; NVIDIA NIM and custom compatible endpoints are also supported.
 
 For the default Qwen configuration, set these variables in the same terminal before starting the server:
 
@@ -62,7 +62,7 @@ python3 app/server.py
 
 Choose an endpoint and model available to your account. If the provider is unavailable, computed stage results and generated files remain available.
 
-Reviewers can use another model API through the `openai-compatible` provider:
+Users can use another model API through the `openai-compatible` provider:
 
 ```bash
 export GRIDGUARD_PROVIDER=openai-compatible
@@ -121,7 +121,7 @@ See [data documentation](docs/data-audit.md) and [third-party attribution](THIRD
 | `data/` | Bundled demo evidence and scenario configuration |
 | `docs/` | English operator, architecture and data documentation |
 | `tests/` | Automated checks |
-| `outputs/resilience-demo/` | Reviewer-readable reference result |
+| `outputs/resilience-demo/` | Reference result with map and response plan |
 
 ## Local checks
 
